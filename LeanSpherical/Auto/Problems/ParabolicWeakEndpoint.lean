@@ -31,7 +31,7 @@ Weak type `(1, 1)` fails for the following operators along the parabola.
 open Filter MeasureTheory Set
 open scoped ENNReal Interval Topology
 
-namespace Auto.Spherical.Problems.ParabolicWeakEndpoint
+namespace Auto.Problems.ParabolicWeakEndpoint
 
 /-- The parabolic change of coordinates. -/
 noncomputable def pullback (n : ℝ) (g : ℝ × ℝ → ℝ) (z : ℝ × ℝ) : ℝ :=
@@ -2882,4 +2882,4 @@ theorem hilbertPrincipalValue_not_weakTypeOne :
     ¬ WeakTypeOne (fun f z => ENNReal.ofReal |hilbertPrincipalValue f z|) :=
   fun h => hilbertPrincipalValue_not_restrictedWeakTypeOne (restrictedWeakTypeOne_of_weakTypeOne h)
 
-end Auto.Spherical.Problems.ParabolicWeakEndpoint
+end Auto.Problems.ParabolicWeakEndpoint

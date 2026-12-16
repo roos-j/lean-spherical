@@ -44,7 +44,7 @@ public section
 open MeasureTheory Set
 open scoped ENNReal InnerProductSpace NNReal
 
-namespace Auto.Spherical.Problems.LacunarySphericalEndpoint
+namespace Auto.Problems.LacunarySphericalEndpoint
 
 private theorem union_polynomial_bound (z : ℝ) (hz : 0 ≤ z) (hz₁ : z ≤ 1) :
     ∀ m : ℕ, (1 - (1 - z) ^ (m + 1)) * (1 + (m : ℝ) * z / 2) ≤ (m + 1) * z := by
@@ -15172,4 +15172,4 @@ theorem dyadicSphericalMaximal_not_weakTypeOne (d : ℕ) (hd : 2 ≤ d) :
   rw [ENNReal.ofReal_toReal hC] at hlt
   exact hlt.not_ge he
 
-end Auto.Spherical.Problems.LacunarySphericalEndpoint
+end Auto.Problems.LacunarySphericalEndpoint
