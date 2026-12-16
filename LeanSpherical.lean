@@ -14,7 +14,7 @@ public import LeanSpherical.Auto.Spherical.BRRS.TheoremOne
 public import LeanSpherical.Auto.Spherical.BRSRadial.MainTheorems
 public import LeanSpherical.Auto.Spherical.FLLRS.MainTheorems
 public import LeanSpherical.Auto.Spherical.FLLRS.Sec3SequenceBounds
-public import LeanSpherical.Auto.FLLRS.Endpoints
+public import LeanSpherical.Auto.Spherical.FLLRS.Endpoints
 
 /-!
 # LeanSpherical

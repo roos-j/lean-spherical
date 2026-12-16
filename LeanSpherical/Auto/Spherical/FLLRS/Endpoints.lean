@@ -18,9 +18,8 @@ for spherical maximal functions*, Theorem 1.3.
 
 public section
 
-namespace Auto.FLLRS
+namespace Auto.Spherical.FLLRS
 
-open Auto.Spherical.FLLRS
 open Auto.Spherical.PowerWeights
 open Auto.Spherical.SurfaceMeasureDecay (Euclidean sphericalAverage surfaceMass)
 open _root_.Spherical.RestrictedDilations
@@ -5383,4 +5382,4 @@ theorem sequence_theorem_one_three_ii {d : ℕ} (hd : 2 ≤ d) {μ α : ℝ} (h�
       ¬ WeightedMaximalBound d (convexSeq μ) (sequenceCriticalExponent d μ) α) :=
   ⟨fun h => sequence_endpoint_bound hd hμ h.1 h.2, sequence_endpoint_unbounded hd hμ⟩
 
-end Auto.FLLRS
+end Auto.Spherical.FLLRS
