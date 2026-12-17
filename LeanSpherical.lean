@@ -2,6 +2,7 @@ module
 
 public import LeanSpherical.Auto.Problems.LacunarySphericalEndpoint
 public import LeanSpherical.Auto.Problems.ParabolicWeakEndpoint
+public import LeanSpherical.Auto.Problems.FractalLocalSmoothing
 public import LeanSpherical.Auto.ConvexDuality
 public import LeanSpherical.Auto.RadialFourierTransform
 public import LeanSpherical.Auto.Spherical.SphericalMaximal
