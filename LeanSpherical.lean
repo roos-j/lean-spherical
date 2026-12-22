@@ -16,6 +16,14 @@ public import LeanSpherical.Auto.Spherical.BRSRadial.MainTheorems
 public import LeanSpherical.Auto.Spherical.FLLRS.MainTheorems
 public import LeanSpherical.Auto.Spherical.FLLRS.Sec3SequenceBounds
 public import LeanSpherical.Auto.Spherical.FLLRS.Endpoints
+public import LeanSpherical.Auto.Spherical.RSS1.MainTheorem
+public import LeanSpherical.Auto.Spherical.RSS1.AveragesEndpoint
+public import LeanSpherical.Auto.Spherical.RSS1.Averages
+public import LeanSpherical.Auto.Spherical.RSS1.Necessary
+public import LeanSpherical.Auto.Spherical.RSS2.GeneralSetsTheorem
+public import LeanSpherical.Auto.Spherical.RSS2.MainTheorem
+public import LeanSpherical.Auto.Spherical.RSS2.Necessary
+public import LeanSpherical.Auto.Spherical.RSS2.PropQ5
 
 /-!
 # LeanSpherical
