@@ -4,87 +4,74 @@
 
 This repository contains formalizations for some of the basic Lebesgue space theory of spherical maximal functions with an emphasis on restricted dilation sets, as well as related results. It includes in particular a formalization of Bourgain's circular maximal theorem.
 
-Completed:
+Original results that have not previously appeared:
 
-* Stein's spherical maximal theorem and Bourgain's circular maximal theorem: [`Spherical.eLpNorm_sphericalMaximal_le`](https://github.com/roos-j/lean-spherical/blob/4aabd0124fefcdffc1531e3eebb96613f75d8af3/LeanSpherical/Theorems.lean#L17-L21)
-* Lacunary spherical maximal theorem: [`Spherical.RestrictedDilations.eLpNorm_lacunarySphericalMaximal_le`](https://github.com/roos-j/lean-spherical/blob/4aabd0124fefcdffc1531e3eebb96613f75d8af3/LeanSpherical/Theorems.lean#L44-L49)
-* $`L^p \to L^p`$ bounds for restricted dilation sets: [Seeger-Wainger-Wright '08](https://doi.org/10.1017/S0305004100073503): [`Spherical.RestrictedDilations.eLpNorm_restrictedSphericalMaximal_le`](https://github.com/roos-j/lean-spherical/blob/4aabd0124fefcdffc1531e3eebb96613f75d8af3/LeanSpherical/Theorems.lean#L26-L32)
-* Power weights, Thm. 1.1 of [Fraccaroli-Roos-Seeger '26](https://arxiv.org/abs/2602.17613): [`Spherical.PowerWeights.closure_typeSet_eq`](https://github.com/roos-j/lean-spherical/blob/4aabd0124fefcdffc1531e3eebb96613f75d8af3/LeanSpherical/Theorems.lean#L57-L60)
-* $`L^p`$ improving for fractal dilation sets, $`d\ge 2`$, large sets: Thm. 1.1 of [Roos-Seeger' 23](https://arxiv.org/abs/2004.00984)
-* Typeset characterization theorem: Thm. 1.2 of [Roos-Seeger '23](https://arxiv.org/abs/2004.00984)
-* Endpoint power weight estimates, [FLLRS '26](https://arxiv.org/pdf/2610.18316)
+* (Dec 17, 2026) Counterexample for fractal local smoothing, Conjecture 1.6 of [BRRS '25](https://arxiv.org/abs/2501.12805): [`Auto.Problems.FractalLocalSmoothing.theorem_one`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Auto/Problems/FractalLocalSmoothing.lean#L3786-L3794)
+* (Dec 15, 2026) Counterexample for weak (1,1) boundedness of the parabolic maximal function, Remark 2.2 of [Roos-Seeger '25](https://arxiv.org/abs/2511.11283): [`Auto.Problems.ParabolicWeakEndpoint.oneSidedMaximal_not_weakTypeOne`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Auto/Problems/ParabolicWeakEndpoint.lean#L2875-L2876), [`Auto.Problems.ParabolicWeakEndpoint.symmetricMaximal_not_weakTypeOne`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Auto/Problems/ParabolicWeakEndpoint.lean#L2878-L2879)
+* (Dec 15, 2026) Counterexample for weak (1,1) boundedness of the lacunary spherical maximal function, Problem 2.1 of [Roos-Seeger '25](https://arxiv.org/abs/2511.11283): [`Auto.Problems.LacunarySphericalEndpoint.dyadicSphericalMaximal_not_weakTypeOne`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Auto/Problems/LacunarySphericalEndpoint.lean#L15143-L15144)
 
-Completed, not yet in `Theorems.lean`:
-* $`L^p`$ improving for fractal dilation sets: Thm. 1 of [AHRS](https://arxiv.org/abs/1909.05389),
+Completed formalizations with human-written Lean statements:
+
+* (Jul 29, 2026) Stein's spherical maximal theorem: [`Spherical.eLpNorm_sphericalMaximal_le`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Theorems.lean#L38-L45)
+* (Aug 24, 2026) Bourgain's circular maximal theorem: [`Spherical.eLpNorm_sphericalMaximal_le`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Theorems.lean#L38-L45)
+* (Aug 25, 2026) Lacunary spherical maximal theorem: [`Spherical.RestrictedDilations.eLpNorm_lacunarySphericalMaximal_le_schwartzMap`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Theorems.lean#L85-L91)
+* (Aug 25, 2026) $`L^p \to L^p`$ bounds for restricted dilation sets: [Seeger-Wainger-Wright '08](https://doi.org/10.1017/S0305004100073503): [`Spherical.RestrictedDilations.eLpNorm_restrictedSphericalMaximal_le`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Theorems.lean#L66-L75)
+* (Aug 25, 2026) Power weights, Thm. 1.1 of [Fraccaroli-Roos-Seeger '26](https://arxiv.org/abs/2602.17613): [`Spherical.PowerWeights.closure_typeSet_eq`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Theorems.lean#L123-L127)
+* (Aug 28, 2026) $`L^p`$ improving for fractal dilation sets, $`d\ge 2`$, large sets: Thm. 1.1 of [Roos-Seeger '23](https://arxiv.org/abs/2004.00984)
+* (Aug 28, 2026) Typeset characterization theorem: Thm. 1.2 of [Roos-Seeger '23](https://arxiv.org/abs/2004.00984)
+* (Oct 15, 2026) Endpoint power weight estimates, [FLLRS '26](https://arxiv.org/pdf/2610.18316)
+
+Completed formalizations with machine-generated Lean statements:
+
+* (Aug 26, 2026) $`L^p`$ improving for fractal dilation sets: Thm. 1 of [AHRS](https://arxiv.org/abs/1909.05389),
 and Thm. 2 of [AHRS](https://arxiv.org/abs/1909.05389) (sharpness examples)
-* Legendre-Assouad function characterization: Thm. 1.2 of [BRRS '25](https://arxiv.org/abs/2501.12805)
-* Fractal local smoothing on radial functions: Thm. 1.1 of [BRRS '25](https://arxiv.org/abs/2501.12805)
-* Spherical maximal functions on radial functions: Thm. 1.1 of [BRS '24](https://arxiv.org/abs/2412.09390)
+* (Sep 1, 2026) Legendre-Assouad function characterization: Thm. 1.2 of [BRRS '25](https://arxiv.org/abs/2501.12805)
+* (Sep 3, 2026) Fractal local smoothing on radial functions: Thm. 1.1 of [BRRS '25](https://arxiv.org/abs/2501.12805)
+* (Sep 6, 2026) Spherical maximal functions on radial functions [BRS '24](https://arxiv.org/abs/2412.09390)
 
 ### Palomar
 
-The formalizations of Stein's spherical maximal theorem and Bourgain's circular maximal theorem in this repository are registered in Palomar as [PALOMAR-2026-09-06-000003](https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-06-000003&version=1), through the [Stein-Bourgain wrapper repository](https://github.com/roos-j/lean-stein-bourgain-palomar).
+Some of the results in this repository have been registered on Palomar:
 
-Palomar is a public, searchable registry of Lean formalizations whose proofs have been machine-checked. Each entry points to an immutable version of a public repository and records the exact formal statement that was checked, its dependencies, the result of the proof check, and the findings of a documented editorial review.
-
-### Verification / build instructions
-
-To build and verify the formalization locally follow these steps:
-
-* Install Lean 4 following instructions [here](https://lean-lang.org/install/).
-
-* Clone this repository using
-
-`git clone https://github.com/roos-j/lean-spherical`
-
-* Open the repository folder in VSCode, open a terminal and run
-  
-  `lake exe cache get!`
-
-This is not strictly necessary, but will significantly speed up the build process by fetching pre-built dependencies such as Mathlib.
-
-* Open the file `LeanSpherical.lean` in VSCode. To verify a theorem move your cursor to the corresponding line, e.g. for Stein's spherical maximal theorem
-  
-`#print axioms eLpNorm_sphericalMaximal_le`
-
-After some time, the Lean InfoView window should then display the message
-
-```'Spherical.eLpNorm_sphericalMaximal_le' depends on axioms: [propext, Classical.choice, Quot.sound]```
-
-This means that Lean has successfully certified correctness of the theorem assuming only the standard set of axioms.
-
-Alternatively, run 
-`lake build`
-from the terminal in VSCode.
+* (Oct 20, 2026) Endpoint power weight inequalities for spherical maximal functions in Lean: [PALOMAR-2026-10-20-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-20-000016&version=1)
+* (Sep 8, 2026) Formalization of power weight inequalities for spherical maximal functions: [PALOMAR-2026-09-07-000007](https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-07-000007&version=3)
+* (Sep 6, 2026) Spherical maximal functions: theorems of Stein and Bourgain: [PALOMAR-2026-09-06-000003](https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-06-000003&version=1)
 
 ### Autoformalization
 
-Almost all of the ~555k lines of code in this project were machine-generated by coding agents, mainly Codex/gpt-5.6-terra-ultra, Claude/opus-5-high (Summer 2026), and recently (October 2026) Claude/Opus 5.5 Medium, Codex/GPT-6 Astra Light, Codex/GPT-6.1 Sol Ultra.
+Almost all of the ~581k lines of code in this project were machine-generated by coding agents, mainly:
+
+* (Jul/Aug 2026) Codex/gpt-5.6-terra-ultra, Claude/opus-5-high
+* (Oct 2026) Claude/Opus 5.5 Medium, Codex/GPT-6 Astra Light, Codex/GPT-6.1 Sol Ultra
+* (Nov 2026) Codex/GPT-6.2 Sol Light
+* (Dec 2026) Claude/Sonnet 5.6 Medium
 
 This project maintains strict separation of machine-generated code from human-generated code. All machine-generated code is located in the `Auto` subfolder and lives in the `Auto` namespace in Lean.
 
-Only the definitions necessary to state the main theorems and the statements of the main theorems were human generated.
+The only human-generated code consists of definitions and main theorem statements. 
 These are located in [`Definitions.lean`](https://github.com/roos-j/lean-spherical/blob/master/LeanSpherical/Definitions.lean).
 and [`Theorems.lean`](https://github.com/roos-j/lean-spherical/blob/master/LeanSpherical/Theorems.lean), respectively.
 
-Stein's theorem:
-The formalization proceeded in several stages. First, Stein's spherical maximal theorem and its necessary prerequisites were formalized. Many of these prerequisites are not currently in Mathlib, though some of them are contained in existing projects such as the [Carleson project](https://github.com/fpvandoorn/carleson). These include Marcinkiewicz interpolation, weak (1,1) boundedness of the Hardy-Littlewood maximal function, Fourier decay of the surface measure of the sphere, and other basic things.
+(Dec 2026) Initially, the plan was to keep this consistent for all main results, but with recent advances in AI this appears no longer necessary. AI-generated theorem statements are reviewed both by a human and by the next tier AI relative to what generated them.
 
-AHRS: The next stage began an attempt to autoformalize arXiv:1909.05389 and successfully finished the lower bounds Thm. 2. The process was paused before Thm. 1 could be finished, but Thm. 1 of arXiv:1909.05389 was completed in a later session with Claude/opus-5. 
+(Oct 15, 2026) FLLRS: The bulk of the paper was formalized by Claude Opus 5.5 Medium, but it was not able to complete the case `d = 2, gamma = 1` which requires local smoothing and is not detailed in the source paper. This estimate was originally proved in  an earlier paper by J. Lee. The remaining task was completed by Codex/GPT-6.1 Sol Ultra, which was instructed to follow a certain simplification of the original argument. (Likely the Ultra setting was not needed for this task.)
 
-FRS, `d >= 3`: In the next stage, the main theorem of [arXiv:2602.17613](https://arxiv.org/abs/2602.17613) was formalized, with the additional assumption `d >= 3`. This took a single session with Codex/gpt-5.6-terra-ultra that ran for ~25h.
+(Aug 25, 2026) FRS, `d=2`: In a final stage, the remaining theorems in the repository were also generalized to the planar case. The main obstruction here was the type set characterization theorem of Fraccaroli-Roos-Seeger which relies on an input from an older paper of Duoandikoetxea-Vega that had to be formalized as well to fully finish the planar case. This was done using Claude/opus-5-high and took about 6 hours. 
+
+(Aug 25, 2026) Bourgain: In the next stage, Bourgain's circular maximal theorem was formalized. This is a significantly deeper result than anything that had been done so far in this repository. The first step was to generate a blueprint using gpt-5.6-sol-pro. It was given the instructions to follow the standard argument via Mockenhaupt-Seeger-Sogge's local smoothing estimate for the wave equation. It then took several days worth of running Codex/5.6-terra-ultra continuously before the MSS theorem, and Bourgain's theorem were both formalized. Perhaps unsurprisingly, the main bottleneck were the combinatorial Kakeya-type estimates for plates.
+
+(Aug 25, 2026) AHRS: The next stage began an attempt to autoformalize arXiv:1909.05389 and successfully finished the lower bounds Thm. 2. The process was paused before Thm. 1 could be finished, but Thm. 1 of arXiv:1909.05389 was completed in a later session with Claude/opus-5. 
+
+(Aug 2, 2026) FRS, `d >= 3`: In the next stage, the main theorem of [arXiv:2602.17613](https://arxiv.org/abs/2602.17613) was formalized, with the additional assumption `d >= 3`. This took a single session with Codex/gpt-5.6-terra-ultra that ran for ~25h.
 
 At this point the formalization had grown to about ~180k lines of code.
 
-Bourgain: In the next stage, Bourgain's circular maximal theorem was formalized. This is a significantly deeper result than anything that had been done so far in this repository. The first step was to generate a blueprint using gpt-5.6-sol-pro. It was given the instructions to follow the standard argument via Mockenhaupt-Seeger-Sogge's local smoothing estimate for the wave equation. It then took several days worth of running Codex/5.6-terra-ultra continuously before the MSS theorem, and Bourgain's theorem were both formalized. Perhaps unsurprisingly, the main bottleneck were the combinatorial Kakeya-type estimates for plates.
+(Aug 2, 2026) Stein's theorem:
+The formalization proceeded in several stages. First, Stein's spherical maximal theorem and its necessary prerequisites were formalized. Many of these prerequisites are not currently in Mathlib, though some of them are contained in existing projects such as the [Carleson project](https://github.com/fpvandoorn/carleson). These include Marcinkiewicz interpolation, weak (1,1) boundedness of the Hardy-Littlewood maximal function, Fourier decay of the surface measure of the sphere, and other basic things.
 
-FRS, `d=2`: In a final stage, the remaining theorems in the repository were also generalized to the planar case. The main obstruction here was the type set characterization theorem of Fraccaroli-Roos-Seeger which relies on an input from an older paper of Duoandikoetxea-Vega that had to be formalized as well to fully finish the planar case. This was done using Claude/opus-5-high and took about 6 hours. 
+### Prerequisite results
 
-FLLRS: The bulk of the paper was formalized by Claude Opus 5.5 Medium, but it was not able to complete the case `d = 2, gamma = 1` which requires local smoothing and is not detailed in the source paper. This estimate was originally proved in  an earlier paper by J. Lee. The remaining task was completed by Codex/GPT-6.1 Sol Ultra, which was instructed to follow a certain simplification of the original argument. (Likely the Ultra setting was not needed for this task.)
-
-### ToDo
-
-* Many standard theorems in harmonic analysis are contained in this project. They should be cleaned up and presented in convenient, reusable form:
+Many standard theorems in harmonic analysis are contained in this project. They could be cleaned up and presented in convenient, reusable form:
   - Mikhlin multiplier theorem
   - Hardy-Littlewood maximal function
   - Rademacher functions / Khinchine's inequality
