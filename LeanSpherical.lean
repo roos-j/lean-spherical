@@ -14,6 +14,7 @@ public import LeanSpherical.Auto.Spherical.RS.TypeSetCharacterization
 public import LeanSpherical.Auto.Spherical.LegendreAssouad
 public import LeanSpherical.Auto.Spherical.BRRS.TheoremOne
 public import LeanSpherical.Auto.Spherical.BRRS.Endpoints
+public import LeanSpherical.Auto.Spherical.BRRS.StrichartzFractal
 public import LeanSpherical.Auto.Spherical.BRSRadial.MainTheorems
 public import LeanSpherical.Auto.Spherical.BRSRadial.Endpoints
 public import LeanSpherical.Auto.Spherical.FLLRS.MainTheorems

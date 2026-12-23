@@ -1487,3 +1487,13 @@ dependency cone.
 | Lemma `lem:lambdaq`: shell sum | Lemma `sqfct-smallbds` | replaced | 2026-12-23T00:17:43-05:00 | Not formalized as an L^q statement. The shells are summed at level-set level (`exists_sum_min_bound`, inside `exists_weak_bound`). |
 | Proposition `prop:Str-Assouad` (ii): weak bound at q = q∘ | shell bounds | complete | 2026-12-23T00:17:43-05:00 | `strichartz_weak_of_characteristic`; statement as in the draft; axioms `propext, Classical.choice, Quot.sound`; module build passes. |
 | Proposition `prop:Str-Assouad` (i): q > q∘ | (ii) at a larger γ, L^∞ bound | complete | 2026-12-23T00:17:43-05:00 | `strichartz_of_assouadDimension`; statement as in the draft; axioms `propext, Classical.choice, Quot.sound`; module build passes. |
+
+## Theorem 1.5 (`thm:sqfct`)
+
+| Source item | Immediate prerequisites | Status | Status timestamp (ET) | Lean evidence / exact remaining point |
+| --- | --- | --- | --- | --- |
+| Interval counts from `ν_E^♯` | definition of `ν_E^♯` | complete | 2026-12-23T10:49:00-05:00 | `BRRS/StrichartzFractal.lean`: `exists_card_window_bound` (above), `exists_dense_scales` (below). |
+| Shell estimates on level sets | kernel bounds of `prop:Str-Assouad` | complete | 2026-12-23T10:49:00-05:00 | `BRRS/Endpoints.lean`: `exists_level_bound`. |
+| Theorem `thm:sqfct`, upper bound | interval counts, shell estimates | complete | 2026-12-23T10:49:00-05:00 | `BRRS/StrichartzFractal.lean`: `strichartz_fractal`; axioms `propext, Classical.choice, Quot.sound`. |
+| Proposition `prop:LpLqlower`, `p = 2` | interval counts | complete (as used for sharpness) | 2026-12-23T10:49:00-05:00 | `BRRS/StrichartzFractal.lean`: `exists_sector_packet`, `exists_sector_mass`, `half_integral_le_norm`, used inside `strichartz_fractal_sharp`. Not stated separately; general `p` not formalized. |
+| Theorem `thm:sqfct`, sharpness | `p = 2` lower bound | complete | 2026-12-23T10:49:00-05:00 | `BRRS/StrichartzFractal.lean`: `strichartz_fractal_sharp`; axioms `propext, Classical.choice, Quot.sound`; full `lake build` passes. |

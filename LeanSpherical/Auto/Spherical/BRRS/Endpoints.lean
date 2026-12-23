@@ -599,7 +599,7 @@ private lemma exists_level_sum_bound {d : ℕ} (hd : 2 ≤ d) (Φ : BRRSAnnularC
 /-! ## Levels of pairs of times -/
 
 /-- `0` on the diagonal, and `m` if `2^{m-1} ≤ 2^j |t - t'| < 2^m`. -/
-private def timeLevel (j : ℕ) (t t' : ℝ) : ℕ :=
+def timeLevel (j : ℕ) (t t' : ℝ) : ℕ :=
   if t = t' then 0 else Nat.log 2 ⌊(2 : ℝ) ^ j * |t - t'|⌋₊ + 1
 
 private lemma timeLevel_comm (j : ℕ) (t t' : ℝ) : timeLevel j t t' = timeLevel j t' t := by
@@ -608,7 +608,7 @@ private lemma timeLevel_comm (j : ℕ) (t t' : ℝ) : timeLevel j t t' = timeLev
   · rw [h]
   · rw [if_neg h, if_neg (Ne.symm h), abs_sub_comm]
 
-private lemma timeLevel_spec {j : ℕ} {t t' : ℝ} (hsep : t ≠ t' → dyadicTimeScale j ≤ |t - t'|)
+theorem timeLevel_spec {j : ℕ} {t t' : ℝ} (hsep : t ≠ t' → dyadicTimeScale j ≤ |t - t'|)
     {m : ℕ} (h : timeLevel j t t' = m) :
     (m = 0 → t = t') ∧
       (1 ≤ m → (2 : ℝ) ^ (m - 1) ≤ 2 ^ j * |t - t'| ∧ (2 : ℝ) ^ j * |t - t'| < 2 ^ m) := by
@@ -1215,15 +1215,15 @@ noncomputable def endpointSquareFunction {d : ℕ} (Φ : BRRSAnnularCutoff) (j :
     (T : Finset ℝ) (r : ℝ) (f : BRRSSchwartz d) (x : BRRSSpace d) : ℝ :=
   (∑ t ∈ T, ‖brrsDyadicHalfWave Φ j (-t) f x‖ ^ r) ^ (1 / r)
 
-private def quadFn {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ) (T : Finset ℝ)
+def quadFn {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ) (T : Finset ℝ)
     (f : BRRSSchwartz d) (x : Euclidean d) : ℝ :=
   Real.sqrt (∑ t ∈ T, ‖brrsDyadicHalfWave Φ j (-t) f x‖ ^ 2)
 
-private lemma continuous_quadFn {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ) (T : Finset ℝ)
+theorem continuous_quadFn {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ) (T : Finset ℝ)
     (f : BRRSSchwartz d) : Continuous (quadFn Φ j T f) :=
   (continuous_finset_sum _ fun t _ => (continuous_halfWave Φ j (-t) f).norm.pow 2).sqrt
 
-private lemma quadFn_sq {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ) (T : Finset ℝ)
+theorem quadFn_sq {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ) (T : Finset ℝ)
     (f : BRRSSchwartz d) (x : Euclidean d) :
     quadFn Φ j T f x ^ 2 = ∑ t ∈ T, ‖brrsDyadicHalfWave Φ j (-t) f x‖ ^ 2 :=
   Real.sq_sqrt (Finset.sum_nonneg fun _ _ => by positivity)
@@ -1235,13 +1235,13 @@ private lemma norm_le_quadFn {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ) {T : F
   exact Finset.single_le_sum (f := fun t => ‖brrsDyadicHalfWave Φ j (-t) f x‖ ^ 2)
     (fun _ _ => by positivity) ht
 
-private lemma endpointSquareFunction_nonneg {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ)
+theorem endpointSquareFunction_nonneg {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ)
     (T : Finset ℝ) (r : ℝ) (f : BRRSSchwartz d) (x : Euclidean d) :
     0 ≤ endpointSquareFunction Φ j T r f x :=
   Real.rpow_nonneg (Finset.sum_nonneg fun _ _ => by positivity) _
 
 /-- The `ℓ^r` sum is dominated by the `ℓ^2` sum for `r ≥ 2`. -/
-private lemma endpointSquareFunction_le {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ)
+theorem endpointSquareFunction_le {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ)
     (T : Finset ℝ) {r : ℝ} (hr : 2 ≤ r) (f : BRRSSchwartz d) (x : Euclidean d) :
     endpointSquareFunction Φ j T r f x ≤ quadFn Φ j T f x := by
   set F := quadFn Φ j T f x with hF
@@ -1260,7 +1260,7 @@ private lemma endpointSquareFunction_le {d : ℕ} (Φ : BRRSAnnularCutoff) (j : 
     (by positivity)) (le_of_eq ?_)
   rw [← Real.rpow_mul hF0, mul_one_div_cancel hr0.ne', Real.rpow_one]
 
-private lemma continuous_endpointSquareFunction {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ)
+theorem continuous_endpointSquareFunction {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ)
     (T : Finset ℝ) {r : ℝ} (hr : 2 ≤ r) (f : BRRSSchwartz d) :
     Continuous fun x => endpointSquareFunction Φ j T r f x := by
   unfold endpointSquareFunction
@@ -1268,7 +1268,7 @@ private lemma continuous_endpointSquareFunction {d : ℕ} (Φ : BRRSAnnularCutof
     fun _ => Or.inr (by positivity)
   exact (continuous_halfWave Φ j (-t) f).norm.rpow_const fun _ => Or.inr (by linarith)
 
-private lemma integrable_quadFn_sq {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ) (T : Finset ℝ)
+theorem integrable_quadFn_sq {d : ℕ} (Φ : BRRSAnnularCutoff) (j : ℕ) (T : Finset ℝ)
     (f : BRRSSchwartz d) :
     Integrable (fun x => quadFn Φ j T f x ^ 2) volume ∧
       ∫ x, quadFn Φ j T f x ^ 2 ≤
@@ -1374,6 +1374,322 @@ private lemma exists_sum_min_bound {α γ : ℝ} (hα : 0 < α) (hγ : 0 < γ) :
     exact ENNReal.sum_le_tsum _
   exact (ENNReal.ofReal_le_iff_le_toReal (geomConst_ne_top hε0)).mp h
 
+/-- The level decomposition of the `TT*` argument.  If `N1 m` bounds the number of times in each
+row of level `m`, then the level set `{quadFn > s}`, of measure `M`, obeys
+`(sM)^2 ≤ ‖f‖₂^2 ∑_m min (R 2^{jd} 2^{-m(d-1)/2} M^2) (c^2 N1(m) M)`. -/
+theorem exists_level_bound {d : ℕ} (hd : 2 ≤ d) {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2)
+    (Φ : BRRSAnnularCutoff) :
+    ∃ R : ℝ, 0 < R ∧ ∀ (j : ℕ) (T : Finset ℝ), IsDyadicDiscretization E j T →
+      ∀ (f : BRRSSchwartz d) (s : ℝ), 0 < s → ∀ N1 : ℕ → ℝ, (∀ m, 0 ≤ N1 m) →
+        (∀ t ∈ T, ∀ m : ℕ,
+          (({t' ∈ T | timeLevel j t t' = m} : Finset ℝ).card : ℝ) ≤ N1 m) →
+        ∀ M : ℝ, M = volume.real {x | s < quadFn Φ j T f x} →
+        volume {x | s < quadFn Φ j T f x} ≠ ⊤ →
+          (s * M) ^ 2 ≤ (∫ x, ‖f x‖ ^ 2) *
+            ∑ m ∈ Finset.range (j + 2),
+              min (R * ((2 : ℝ) ^ j) ^ d * M ^ 2 *
+                  (2 : ℝ) ^ (-((m : ℝ) * (((d : ℝ) - 1) / 2))))
+                ((SchwartzMap.seminorm ℂ 0 0 Φ.symbol) ^ 2 * N1 m * M) := by
+  obtain ⟨R, hR, hrow⟩ := exists_row_bound hd (brrsTTStarAnnularCutoff Φ)
+  set c : ℝ := SchwartzMap.seminorm ℂ 0 0 Φ.symbol with hc
+  have hc0 : 0 ≤ c := apply_nonneg _ _
+  set α : ℝ := ((d : ℝ) - 1) / 2 with hα
+  refine ⟨R, hR, fun j T hT f s hs N1 hN1 hcount M hM hfin => ?_⟩
+  set A : Set (Euclidean d) := {x | s < quadFn Φ j T f x} with hAdef
+  have hAm : MeasurableSet A :=
+    measurableSet_lt measurable_const (continuous_quadFn Φ j T f).measurable
+  haveI : IsFiniteMeasure (volume.restrict A) := ⟨by
+    rw [Measure.restrict_apply_univ]; exact hfin.lt_top⟩
+  set μ := volume.restrict A with hμ
+  have hμM : μ.real univ = M := by rw [hM, hμ, measureReal_restrict_apply_univ]
+  have hM0 : 0 ≤ M := by rw [hM]; exact measureReal_nonneg
+  set u : ℝ → Euclidean d → ℂ := fun t x => brrsDyadicHalfWave Φ j (-t) f x with hu
+  set F : Euclidean d → ℝ := quadFn Φ j T f with hF
+  set g : ℝ → Euclidean d → ℂ := fun t x => u t x / (F x : ℂ) with hg
+  have hgm : ∀ t, Measurable (g t) := fun t =>
+    (continuous_halfWave Φ j (-t) f).measurable.div
+      (Complex.continuous_ofReal.comp (continuous_quadFn Φ j T f)).measurable
+  have hF0 : ∀ x, 0 ≤ F x := fun x => Real.sqrt_nonneg _
+  have hgnorm : ∀ t x, ‖g t x‖ = ‖u t x‖ / F x := fun t x => by
+    simp only [hg]
+    rw [norm_div, Complex.norm_real, Real.norm_of_nonneg (hF0 x)]
+  have hgsum : ∀ x, ∑ t ∈ T, ‖g t x‖ ^ 2 ≤ 1 := by
+    intro x
+    simp only [hgnorm, div_pow]
+    rw [← Finset.sum_div]
+    simp only [hu]
+    rw [← quadFn_sq Φ j T f x, ← hF]
+    exact div_self_le_one _
+  have hg1 : ∀ t ∈ T, ∀ x, ‖g t x‖ ≤ 1 := by
+    intro t ht x
+    rw [hgnorm]
+    exact div_le_one_of_le₀ (norm_le_quadFn Φ j f x ht) (hF0 x)
+  have hg1' : ∀ t, ∀ x, t ∈ T → ‖g t x‖ ≤ 1 := fun t x ht => hg1 t ht x
+  set v : ℝ → Euclidean d → ℂ := fun t => adjointPiece Φ j t A (g t) with hv
+  have hvLp : ∀ t ∈ T, MemLp (v t) 2 volume := fun t ht =>
+    memLp_adjointPiece Φ j t (hgm t) (hg1 t ht)
+  set V : Euclidean d → ℂ := fun y => ∑ t ∈ T, v t y with hV
+  have hVLp : MemLp V 2 volume := memLp_finset_sum _ hvLp
+  set I : ℝ → ℝ → ℂ := fun t t' => ∫ y, v t y * (starRingEnd ℂ) (v t' y) with hI
+  have hsepT : ∀ a ∈ T, ∀ b ∈ T, a ≠ b → dyadicTimeScale j ≤ |a - b| :=
+    fun a ha b hb hab => hT.separated (Finset.mem_coe.mpr ha) (Finset.mem_coe.mpr hb) hab
+  have hTE : ∀ t ∈ T, t ∈ E := fun t ht => hT.subset (Finset.mem_coe.mpr ht)
+  -- the `L²` norm of the sum of the adjoints
+  have hVI : ∫ y, ‖V y‖ ^ 2 ≤ ∑ t ∈ T, ∑ t' ∈ T, ‖I t t'‖ := by
+    have hprod : ∀ t ∈ T, ∀ t' ∈ T,
+        Integrable (fun y => v t y * (starRingEnd ℂ) (v t' y)) volume := by
+      intro t ht t' ht'
+      exact (hvLp t ht).integrable_mul (hvLp t' ht').star
+    have h1 : ((∫ y, ‖V y‖ ^ 2 : ℝ) : ℂ) = ∑ t ∈ T, ∑ t' ∈ T, I t t' := by
+      rw [← integral_complex_ofReal]
+      have e : ∀ y, ((‖V y‖ ^ 2 : ℝ) : ℂ) =
+          ∑ t ∈ T, ∑ t' ∈ T, v t y * (starRingEnd ℂ) (v t' y) := by
+        intro y
+        rw [Complex.ofReal_pow, ← Complex.mul_conj']
+        simp only [hV, map_sum, Finset.sum_mul_sum]
+      simp only [e]
+      rw [integral_finset_sum _ fun t ht => integrable_finset_sum _ fun t' ht' =>
+        hprod t ht t' ht']
+      exact Finset.sum_congr rfl fun t ht =>
+        integral_finset_sum _ fun t' ht' => hprod t ht t' ht'
+    have h2 := congrArg norm h1
+    rw [Complex.norm_real, Real.norm_of_nonneg
+      (integral_nonneg fun _ => by positivity)] at h2
+    rw [h2]
+    exact le_trans (norm_sum_le _ _) (Finset.sum_le_sum fun t _ => norm_sum_le _ _)
+  set P : ℝ := R * ((2 : ℝ) ^ j) ^ d * M ^ 2 with hP
+  have hP0 : 0 ≤ P := by rw [hP]; positivity
+  -- kernel bound on one level
+  have hB1 : ∀ m : ℕ, ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, ‖I t t'‖ ≤
+      P * (2 : ℝ) ^ (-((m : ℝ) * α)) := by
+    intro m
+    set R' : ℝ := R * ((2 : ℝ) ^ j) ^ d * (2 : ℝ) ^ (-((m : ℝ) * α)) with hR'
+    have hR'0 : 0 ≤ R' := by rw [hR']; positivity
+    set k : ℝ → ℝ → Euclidean d × Euclidean d → ℝ := fun t t' p =>
+      ‖(brrsDyadicHalfWaveKernel (brrsTTStarAnnularCutoff Φ) j (t - t') :
+        Euclidean d → ℂ) (p.2 - p.1)‖ with hk
+    set h : ℝ → ℝ → Euclidean d × Euclidean d → ℝ := fun t t' p =>
+      ‖g t p.1‖ * ‖g t' p.2‖ * k t t' p with hh
+    have hhm : ∀ t t', Measurable (h t t') := fun t t' => by
+      simp only [hh, hk]
+      exact (((hgm t).comp measurable_fst).norm.mul ((hgm t').comp measurable_snd).norm).mul
+        ((brrsDyadicHalfWaveKernel (brrsTTStarAnnularCutoff Φ) j
+          (t - t')).continuous.comp (continuous_snd.sub continuous_fst)).norm.measurable
+    have hhi : ∀ t ∈ T, ∀ t' ∈ T, Integrable (h t t') (μ.prod μ) := by
+      intro t ht t' ht'
+      refine (integrable_const (SchwartzMap.seminorm ℂ 0 0
+        (brrsDyadicHalfWaveKernel (d := d) (brrsTTStarAnnularCutoff Φ) j (t - t')))).mono'
+        (hhm t t').aestronglyMeasurable (Eventually.of_forall fun p => ?_)
+      simp only [hh, hk]
+      rw [Real.norm_of_nonneg (by positivity)]
+      refine le_trans (mul_le_of_le_one_left (norm_nonneg _)
+        (mul_le_one₀ (hg1 t ht _) (norm_nonneg _) (hg1 t' ht' _))) ?_
+      exact SchwartzMap.norm_le_seminorm ℂ _ _
+    have hIh : ∀ t ∈ T, ∀ t' ∈ T, ‖I t t'‖ ≤ ∫ p, h t t' p ∂μ.prod μ := by
+      intro t ht t' ht'
+      have e := integral_adjointPiece_mul_conj Φ j (A := A) t t' (hgm t) (hg1 t ht)
+        (hgm t') (hg1 t' ht')
+      simp only [hI, hv]
+      rw [e]
+      refine le_trans (norm_integral_le_integral_norm _) (le_of_eq ?_)
+      refine integral_congr_ae (Eventually.of_forall fun p => ?_)
+      simp only [hh, hk, norm_mul, RCLike.norm_conj, ← hμ]
+    have hpt : ∀ p : Euclidean d × Euclidean d,
+        ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, h t t' p ≤ R' := by
+      intro p
+      have hle : ∀ t t', h t t' p ≤ ‖g t p.1‖ ^ 2 / 2 * k t t' p +
+          ‖g t' p.2‖ ^ 2 / 2 * k t t' p := by
+        intro t t'
+        rw [← add_mul]
+        refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+        nlinarith [sq_nonneg (‖g t p.1‖ - ‖g t' p.2‖)]
+      refine le_trans (Finset.sum_le_sum fun t _ => Finset.sum_le_sum fun t' _ =>
+        hle t t') ?_
+      simp only [Finset.sum_add_distrib]
+      have h1 : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m,
+          ‖g t p.1‖ ^ 2 / 2 * k t t' p ≤ R' / 2 := by
+        have h1a : ∀ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m,
+            ‖g t p.1‖ ^ 2 / 2 * k t t' p ≤ ‖g t p.1‖ ^ 2 / 2 * R' := by
+          intro t ht
+          rw [← Finset.mul_sum]
+          exact mul_le_mul_of_nonneg_left (hrow j m T hT.separated t ht (p.2 - p.1)).1
+            (by positivity)
+        refine le_trans (Finset.sum_le_sum h1a) ?_
+        rw [← Finset.sum_mul, ← Finset.sum_div]
+        have := mul_le_mul_of_nonneg_right (hgsum p.1) hR'0
+        linarith
+      have h2 : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m,
+          ‖g t' p.2‖ ^ 2 / 2 * k t t' p ≤ R' / 2 := by
+        have e : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m,
+            ‖g t' p.2‖ ^ 2 / 2 * k t t' p =
+            ∑ t' ∈ T, ∑ t ∈ T with timeLevel j t' t = m,
+              ‖g t' p.2‖ ^ 2 / 2 * k t t' p := by
+          simp only [Finset.sum_filter]
+          rw [Finset.sum_comm]
+          simp only [timeLevel_comm j]
+        rw [e]
+        have h2a : ∀ t' ∈ T, ∑ t ∈ T with timeLevel j t' t = m,
+            ‖g t' p.2‖ ^ 2 / 2 * k t t' p ≤ ‖g t' p.2‖ ^ 2 / 2 * R' := by
+          intro t' ht'
+          rw [← Finset.mul_sum]
+          exact mul_le_mul_of_nonneg_left (hrow j m T hT.separated t' ht' (p.2 - p.1)).2
+            (by positivity)
+        refine le_trans (Finset.sum_le_sum h2a) ?_
+        rw [← Finset.sum_mul, ← Finset.sum_div]
+        have := mul_le_mul_of_nonneg_right (hgsum p.2) hR'0
+        linarith
+      linarith
+    have hfi : ∀ t ∈ T, Integrable (fun p => ∑ t' ∈ T with timeLevel j t t' = m, h t t' p)
+        (μ.prod μ) := fun t ht => integrable_finset_sum _ fun t' ht' =>
+      hhi t ht t' (Finset.mem_filter.mp ht').1
+    have hstep : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, ‖I t t'‖ ≤
+        ∫ p, (∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, h t t' p) ∂μ.prod μ := by
+      rw [integral_finset_sum _ hfi]
+      refine Finset.sum_le_sum fun t ht => ?_
+      rw [integral_finset_sum _ fun t' ht' => hhi t ht t' (Finset.mem_filter.mp ht').1]
+      exact Finset.sum_le_sum fun t' ht' => hIh t ht t' (Finset.mem_filter.mp ht').1
+    refine le_trans hstep (le_trans (integral_mono (integrable_finset_sum _ hfi)
+      (integrable_const R') hpt) (le_of_eq ?_))
+    have huniv : (μ.prod μ).real univ = M ^ 2 := by
+      rw [← univ_prod_univ, measureReal_prod_prod, hμM, pow_two]
+    rw [integral_const, huniv, smul_eq_mul, hP, hR']
+    ring
+  -- almost orthogonality on one level
+  have hB2 : ∀ m : ℕ, ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, ‖I t t'‖ ≤
+      c ^ 2 * N1 m * M := by
+    intro m
+    set b : ℝ → ℝ := fun t => ∫ x, ‖g t x‖ ^ 2 ∂μ with hb
+    have hb0 : ∀ t, 0 ≤ b t := fun t => integral_nonneg fun _ => by positivity
+    have hbi : ∀ t ∈ T, Integrable (fun x => ‖g t x‖ ^ 2) μ := fun t ht =>
+      (integrable_const (1 : ℝ)).mono' ((hgm t).norm.pow_const 2).aestronglyMeasurable
+        (Eventually.of_forall fun x => by
+          rw [Real.norm_of_nonneg (by positivity)]
+          exact pow_le_one₀ (norm_nonneg _) (hg1 t ht x))
+    have hbsum : ∑ t ∈ T, b t ≤ M := by
+      rw [← integral_finset_sum _ hbi]
+      refine le_trans (integral_mono (integrable_finset_sum _ hbi)
+        (integrable_const (1 : ℝ)) hgsum) (le_of_eq ?_)
+      rw [integral_const, hμM, smul_eq_mul, mul_one]
+    have hIb : ∀ t ∈ T, ∀ t' ∈ T, ‖I t t'‖ ≤ c ^ 2 / 2 * b t + c ^ 2 / 2 * b t' := by
+      intro t ht t' ht'
+      have hsq : ∀ s ∈ T, Integrable (fun y => ‖v s y‖ ^ 2) volume := fun s hs =>
+        (memLp_two_iff_integrable_sq_norm (hvLp s hs).aestronglyMeasurable).mp (hvLp s hs)
+      have hn : ∀ s ∈ T, ∫ y, ‖v s y‖ ^ 2 ≤ c ^ 2 * b s := fun s hs =>
+        integral_norm_sq_adjointPiece_le Φ j s (hgm s) (hg1 s hs)
+      have h1 : ‖I t t'‖ ≤ ∫ y, (‖v t y‖ ^ 2 / 2 + ‖v t' y‖ ^ 2 / 2) := by
+        refine norm_integral_le_of_norm_le (((hsq t ht).div_const 2).add
+          ((hsq t' ht').div_const 2)) (Eventually.of_forall fun y => ?_)
+        rw [norm_mul, RCLike.norm_conj]
+        nlinarith [sq_nonneg (‖v t y‖ - ‖v t' y‖)]
+      rw [integral_add ((hsq t ht).div_const 2) ((hsq t' ht').div_const 2),
+        integral_div, integral_div] at h1
+      have h2 := hn t ht
+      have h3 := hn t' ht'
+      linarith
+    have hN10 : 0 ≤ N1 m := hN1 m
+    have hcount' : ∀ t ∈ T, (({t' ∈ T | timeLevel j t t' = m} : Finset ℝ).card : ℝ) ≤ N1 m :=
+      fun t ht => hcount t ht m
+    have hrowb : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, c ^ 2 / 2 * b t ≤
+        c ^ 2 / 2 * N1 m * M := by
+      have h1a : ∀ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, c ^ 2 / 2 * b t ≤
+          c ^ 2 / 2 * N1 m * b t := by
+        intro t ht
+        rw [Finset.sum_const, nsmul_eq_mul]
+        have := mul_le_mul_of_nonneg_right (hcount' t ht)
+          (mul_nonneg (by positivity : (0 : ℝ) ≤ c ^ 2 / 2) (hb0 t))
+        linarith
+      refine le_trans (Finset.sum_le_sum h1a) ?_
+      rw [← Finset.mul_sum]
+      exact mul_le_mul_of_nonneg_left hbsum (by positivity)
+    have hcolb : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, c ^ 2 / 2 * b t' ≤
+        c ^ 2 / 2 * N1 m * M := by
+      have e : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, c ^ 2 / 2 * b t' =
+          ∑ t' ∈ T, ∑ t ∈ T with timeLevel j t' t = m, c ^ 2 / 2 * b t' := by
+        simp only [Finset.sum_filter]
+        rw [Finset.sum_comm]
+        simp only [timeLevel_comm j]
+      rw [e]
+      exact hrowb
+    refine le_trans (Finset.sum_le_sum fun t ht => Finset.sum_le_sum fun t' ht' =>
+      hIb t ht t' (Finset.mem_filter.mp ht').1) ?_
+    simp only [Finset.sum_add_distrib]
+    refine le_trans (add_le_add hrowb hcolb) (le_of_eq ?_)
+    ring
+  -- summation over the levels
+  have hlevels : ∑ t ∈ T, ∑ t' ∈ T, ‖I t t'‖ =
+      ∑ m ∈ Finset.range (j + 2), ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, ‖I t t'‖ := by
+    rw [Finset.sum_comm (s := Finset.range (j + 2))]
+    refine Finset.sum_congr rfl fun t ht => ?_
+    refine (Finset.sum_fiberwise_of_maps_to (fun t' ht' => ?_) _).symm
+    have h1 := hE (hTE t ht)
+    have h2 := hE (hTE t' ht')
+    have habs : |t - t'| ≤ 1 :=
+      abs_le.mpr ⟨by linarith [h1.1, h2.2], by linarith [h1.2, h2.1]⟩
+    rw [Finset.mem_range]
+    exact Nat.lt_succ_of_le (timeLevel_le habs (hsepT t ht t' ht'))
+  have hVsq : ∫ y, ‖V y‖ ^ 2 ≤
+      ∑ m ∈ Finset.range (j + 2), min (P * (2 : ℝ) ^ (-((m : ℝ) * α))) (c ^ 2 * N1 m * M) := by
+    refine le_trans hVI ?_
+    rw [hlevels]
+    exact Finset.sum_le_sum fun m _ => le_min (hB1 m) (hB2 m)
+  -- duality
+  have hdual : s * M ≤ Real.sqrt (∫ x, ‖f x‖ ^ 2) * Real.sqrt (∫ y, ‖V y‖ ^ 2) := by
+    obtain ⟨hint, -⟩ := integrable_quadFn_sq Φ j T f
+    have hFLp : MemLp F 2 μ :=
+      ((memLp_two_iff_integrable_sq
+        (continuous_quadFn Φ j T f).aestronglyMeasurable).mpr hint).restrict A
+    have hFint : Integrable F μ := hFLp.integrable one_le_two
+    have h1 : s * M ≤ ∫ x, F x ∂μ := by
+      have h := integral_mono_ae (integrable_const s) hFint
+        ((ae_restrict_iff' hAm).mpr (Eventually.of_forall fun x hx => le_of_lt hx))
+      rw [integral_const, hμM, smul_eq_mul, mul_comm] at h
+      exact h
+    have hug : ∀ t ∈ T, Integrable (fun x => u t x * (starRingEnd ℂ) (g t x)) μ := by
+      intro t ht
+      have hui : Integrable (u t) μ :=
+        ((memLp_halfWave Φ j (-t) f).restrict A).integrable one_le_two
+      refine hui.norm.mono' ?_ (Eventually.of_forall fun x => ?_)
+      · exact ((continuous_halfWave Φ j (-t) f).measurable.mul
+          (Complex.continuous_conj.measurable.comp (hgm t))).aestronglyMeasurable
+      · rw [norm_mul, RCLike.norm_conj]
+        exact mul_le_of_le_one_right (norm_nonneg _) (hg1 t ht x)
+    have hFsum : ∀ x, ∑ t ∈ T, u t x * (starRingEnd ℂ) (g t x) = (F x : ℂ) := by
+      intro x
+      have e : ∀ t, u t x * (starRingEnd ℂ) (g t x) =
+          ((‖u t x‖ ^ 2 : ℝ) : ℂ) / (F x : ℂ) := by
+        intro t
+        simp only [hg]
+        rw [map_div₀, Complex.conj_ofReal, mul_div_assoc', Complex.mul_conj',
+          Complex.ofReal_pow]
+      simp only [e]
+      rw [← Finset.sum_div, ← Complex.ofReal_sum]
+      simp only [hu]
+      rw [← quadFn_sq Φ j T f x, ← hF, Complex.ofReal_pow, pow_two, mul_self_div_self]
+    have hfv : ∀ t ∈ T, Integrable (fun y => f y * (starRingEnd ℂ) (v t y)) volume :=
+      fun t ht => (f.memLp 2 volume).integrable_mul (hvLp t ht).star
+    have h2 : ((∫ x, F x ∂μ : ℝ) : ℂ) = ∫ y, f y * (starRingEnd ℂ) (V y) := by
+      rw [← integral_complex_ofReal]
+      simp only [← hFsum]
+      rw [integral_finset_sum _ hug]
+      have e : ∀ y, f y * (starRingEnd ℂ) (V y) =
+          ∑ t ∈ T, f y * (starRingEnd ℂ) (v t y) := fun y => by
+        simp only [hV, map_sum, Finset.mul_sum]
+      simp only [e]
+      rw [integral_finset_sum _ hfv]
+      refine Finset.sum_congr rfl fun t ht => ?_
+      exact (integral_mul_conj_adjointPiece Φ j t (A := A) (hgm t) (hg1 t ht) f).symm
+    have h3 : ∫ x, F x ∂μ ≤ ∫ y, ‖f y‖ * ‖V y‖ := by
+      have h4 := congrArg norm h2
+      rw [Complex.norm_real, Real.norm_of_nonneg (integral_nonneg hF0)] at h4
+      rw [h4]
+      refine le_trans (norm_integral_le_integral_norm _) (le_of_eq ?_)
+      simp only [norm_mul, RCLike.norm_conj]
+    exact le_trans h1 (le_trans h3 (integral_norm_mul_norm_le (f.memLp 2 volume) hVLp))
+  have h2 := pow_le_pow_left₀ (mul_nonneg hs.le hM0) hdual 2
+  rw [mul_pow (Real.sqrt _), Real.sq_sqrt (integral_nonneg fun _ => by positivity),
+    Real.sq_sqrt (integral_nonneg fun _ => by positivity)] at h2
+  exact le_trans h2 (mul_le_mul_of_nonneg_left hVsq (integral_nonneg fun _ => by positivity))
+
 set_option maxHeartbeats 1600000 in
 -- the elaboration of this long proof exceeds the default heartbeat limit
 /-- The weak bound for the `ℓ^2` square function at the critical exponent. -/
@@ -1387,7 +1703,7 @@ private lemma exists_weak_bound {d : ℕ} (hd : 2 ≤ d) {E : Set ℝ} (hE : E �
         s * volume.real {x | s < quadFn Φ j T f x} ^ q⁻¹ ≤
           C * (2 : ℝ) ^ ((j : ℝ) * d * (1 / 2 - 1 / q)) * Real.sqrt (∫ x, ‖f x‖ ^ 2) := by
   obtain ⟨CA, hCA, hcov⟩ := hA
-  obtain ⟨R, hR, hrow⟩ := exists_row_bound hd (brrsTTStarAnnularCutoff Φ)
+  obtain ⟨R, hR, hlev⟩ := exists_level_bound hd hE Φ
   set c : ℝ := SchwartzMap.seminorm ℂ 0 0 Φ.symbol with hc
   have hc0 : 0 ≤ c := apply_nonneg _ _
   set α : ℝ := ((d : ℝ) - 1) / 2 with hα
@@ -1456,301 +1772,22 @@ private lemma exists_weak_bound {d : ℕ} (hd : 2 ≤ d) {E : Set ℝ} (hE : E �
       set K' : ℝ := K * (R ^ θ * (c ^ 2 * N0) ^ κ) with hK'
       have hK'0 : 0 ≤ K' := by rw [hK']; positivity
       refine ⟨Real.sqrt K' + 1, by positivity, fun j T hT f s hs M hM hfin => ?_⟩
-      set A : Set (Euclidean d) := {x | s < quadFn Φ j T f x} with hAdef
-      have hAm : MeasurableSet A :=
-        measurableSet_lt measurable_const (continuous_quadFn Φ j T f).measurable
-      haveI : IsFiniteMeasure (volume.restrict A) := ⟨by
-        rw [Measure.restrict_apply_univ]; exact hfin.lt_top⟩
-      set μ := volume.restrict A with hμ
-      have hμM : μ.real univ = M := by rw [hM, hμ, measureReal_restrict_apply_univ]
       have hM0 : 0 ≤ M := by rw [hM]; exact measureReal_nonneg
-      set u : ℝ → Euclidean d → ℂ := fun t x => brrsDyadicHalfWave Φ j (-t) f x with hu
-      set F : Euclidean d → ℝ := quadFn Φ j T f with hF
-      set g : ℝ → Euclidean d → ℂ := fun t x => u t x / (F x : ℂ) with hg
-      have hgm : ∀ t, Measurable (g t) := fun t =>
-        (continuous_halfWave Φ j (-t) f).measurable.div
-          (Complex.continuous_ofReal.comp (continuous_quadFn Φ j T f)).measurable
-      have hF0 : ∀ x, 0 ≤ F x := fun x => Real.sqrt_nonneg _
-      have hgnorm : ∀ t x, ‖g t x‖ = ‖u t x‖ / F x := fun t x => by
-        simp only [hg]
-        rw [norm_div, Complex.norm_real, Real.norm_of_nonneg (hF0 x)]
-      have hgsum : ∀ x, ∑ t ∈ T, ‖g t x‖ ^ 2 ≤ 1 := by
-        intro x
-        simp only [hgnorm, div_pow]
-        rw [← Finset.sum_div]
-        simp only [hu]
-        rw [← quadFn_sq Φ j T f x, ← hF]
-        exact div_self_le_one _
-      have hg1 : ∀ t ∈ T, ∀ x, ‖g t x‖ ≤ 1 := by
-        intro t ht x
-        rw [hgnorm]
-        exact div_le_one_of_le₀ (norm_le_quadFn Φ j f x ht) (hF0 x)
-      have hg1' : ∀ t, ∀ x, t ∈ T → ‖g t x‖ ≤ 1 := fun t x ht => hg1 t ht x
-      set v : ℝ → Euclidean d → ℂ := fun t => adjointPiece Φ j t A (g t) with hv
-      have hvLp : ∀ t ∈ T, MemLp (v t) 2 volume := fun t ht =>
-        memLp_adjointPiece Φ j t (hgm t) (hg1 t ht)
-      set V : Euclidean d → ℂ := fun y => ∑ t ∈ T, v t y with hV
-      have hVLp : MemLp V 2 volume := memLp_finset_sum _ hvLp
-      set I : ℝ → ℝ → ℂ := fun t t' => ∫ y, v t y * (starRingEnd ℂ) (v t' y) with hI
-      have hsepT : ∀ a ∈ T, ∀ b ∈ T, a ≠ b → dyadicTimeScale j ≤ |a - b| :=
-        fun a ha b hb hab => hT.separated (Finset.mem_coe.mpr ha) (Finset.mem_coe.mpr hb) hab
-      have hTE : ∀ t ∈ T, t ∈ E := fun t ht => hT.subset (Finset.mem_coe.mpr ht)
-      -- the `L²` norm of the sum of the adjoints
-      have hVI : ∫ y, ‖V y‖ ^ 2 ≤ ∑ t ∈ T, ∑ t' ∈ T, ‖I t t'‖ := by
-        have hprod : ∀ t ∈ T, ∀ t' ∈ T,
-            Integrable (fun y => v t y * (starRingEnd ℂ) (v t' y)) volume := by
-          intro t ht t' ht'
-          exact (hvLp t ht).integrable_mul (hvLp t' ht').star
-        have h1 : ((∫ y, ‖V y‖ ^ 2 : ℝ) : ℂ) = ∑ t ∈ T, ∑ t' ∈ T, I t t' := by
-          rw [← integral_complex_ofReal]
-          have e : ∀ y, ((‖V y‖ ^ 2 : ℝ) : ℂ) =
-              ∑ t ∈ T, ∑ t' ∈ T, v t y * (starRingEnd ℂ) (v t' y) := by
-            intro y
-            rw [Complex.ofReal_pow, ← Complex.mul_conj']
-            simp only [hV, map_sum, Finset.sum_mul_sum]
-          simp only [e]
-          rw [integral_finset_sum _ fun t ht => integrable_finset_sum _ fun t' ht' =>
-            hprod t ht t' ht']
-          exact Finset.sum_congr rfl fun t ht =>
-            integral_finset_sum _ fun t' ht' => hprod t ht t' ht'
-        have h2 := congrArg norm h1
-        rw [Complex.norm_real, Real.norm_of_nonneg
-          (integral_nonneg fun _ => by positivity)] at h2
-        rw [h2]
-        exact le_trans (norm_sum_le _ _) (Finset.sum_le_sum fun t _ => norm_sum_le _ _)
       set P : ℝ := R * ((2 : ℝ) ^ j) ^ d * M ^ 2 with hP
       set Q : ℝ := c ^ 2 * N0 * M with hQ
       have hP0 : 0 ≤ P := by rw [hP]; positivity
       have hQ0 : 0 ≤ Q := by rw [hQ]; positivity
-      -- kernel bound on one level
-      have hB1 : ∀ m : ℕ, ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, ‖I t t'‖ ≤
-          P * (2 : ℝ) ^ (-((m : ℝ) * α)) := by
-        intro m
-        set R' : ℝ := R * ((2 : ℝ) ^ j) ^ d * (2 : ℝ) ^ (-((m : ℝ) * α)) with hR'
-        have hR'0 : 0 ≤ R' := by rw [hR']; positivity
-        set k : ℝ → ℝ → Euclidean d × Euclidean d → ℝ := fun t t' p =>
-          ‖(brrsDyadicHalfWaveKernel (brrsTTStarAnnularCutoff Φ) j (t - t') :
-            Euclidean d → ℂ) (p.2 - p.1)‖ with hk
-        set h : ℝ → ℝ → Euclidean d × Euclidean d → ℝ := fun t t' p =>
-          ‖g t p.1‖ * ‖g t' p.2‖ * k t t' p with hh
-        have hhm : ∀ t t', Measurable (h t t') := fun t t' => by
-          simp only [hh, hk]
-          exact (((hgm t).comp measurable_fst).norm.mul ((hgm t').comp measurable_snd).norm).mul
-            ((brrsDyadicHalfWaveKernel (brrsTTStarAnnularCutoff Φ) j
-              (t - t')).continuous.comp (continuous_snd.sub continuous_fst)).norm.measurable
-        have hhi : ∀ t ∈ T, ∀ t' ∈ T, Integrable (h t t') (μ.prod μ) := by
-          intro t ht t' ht'
-          refine (integrable_const (SchwartzMap.seminorm ℂ 0 0
-            (brrsDyadicHalfWaveKernel (d := d) (brrsTTStarAnnularCutoff Φ) j (t - t')))).mono'
-            (hhm t t').aestronglyMeasurable (Eventually.of_forall fun p => ?_)
-          simp only [hh, hk]
-          rw [Real.norm_of_nonneg (by positivity)]
-          refine le_trans (mul_le_of_le_one_left (norm_nonneg _)
-            (mul_le_one₀ (hg1 t ht _) (norm_nonneg _) (hg1 t' ht' _))) ?_
-          exact SchwartzMap.norm_le_seminorm ℂ _ _
-        have hIh : ∀ t ∈ T, ∀ t' ∈ T, ‖I t t'‖ ≤ ∫ p, h t t' p ∂μ.prod μ := by
-          intro t ht t' ht'
-          have e := integral_adjointPiece_mul_conj Φ j (A := A) t t' (hgm t) (hg1 t ht)
-            (hgm t') (hg1 t' ht')
-          simp only [hI, hv]
-          rw [e]
-          refine le_trans (norm_integral_le_integral_norm _) (le_of_eq ?_)
-          refine integral_congr_ae (Eventually.of_forall fun p => ?_)
-          simp only [hh, hk, norm_mul, RCLike.norm_conj, ← hμ]
-        have hpt : ∀ p : Euclidean d × Euclidean d,
-            ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, h t t' p ≤ R' := by
-          intro p
-          have hle : ∀ t t', h t t' p ≤ ‖g t p.1‖ ^ 2 / 2 * k t t' p +
-              ‖g t' p.2‖ ^ 2 / 2 * k t t' p := by
-            intro t t'
-            rw [← add_mul]
-            refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
-            nlinarith [sq_nonneg (‖g t p.1‖ - ‖g t' p.2‖)]
-          refine le_trans (Finset.sum_le_sum fun t _ => Finset.sum_le_sum fun t' _ =>
-            hle t t') ?_
-          simp only [Finset.sum_add_distrib]
-          have h1 : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m,
-              ‖g t p.1‖ ^ 2 / 2 * k t t' p ≤ R' / 2 := by
-            have h1a : ∀ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m,
-                ‖g t p.1‖ ^ 2 / 2 * k t t' p ≤ ‖g t p.1‖ ^ 2 / 2 * R' := by
-              intro t ht
-              rw [← Finset.mul_sum]
-              exact mul_le_mul_of_nonneg_left (hrow j m T hT.separated t ht (p.2 - p.1)).1
-                (by positivity)
-            refine le_trans (Finset.sum_le_sum h1a) ?_
-            rw [← Finset.sum_mul, ← Finset.sum_div]
-            have := mul_le_mul_of_nonneg_right (hgsum p.1) hR'0
-            linarith
-          have h2 : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m,
-              ‖g t' p.2‖ ^ 2 / 2 * k t t' p ≤ R' / 2 := by
-            have e : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m,
-                ‖g t' p.2‖ ^ 2 / 2 * k t t' p =
-                ∑ t' ∈ T, ∑ t ∈ T with timeLevel j t' t = m,
-                  ‖g t' p.2‖ ^ 2 / 2 * k t t' p := by
-              simp only [Finset.sum_filter]
-              rw [Finset.sum_comm]
-              simp only [timeLevel_comm j]
-            rw [e]
-            have h2a : ∀ t' ∈ T, ∑ t ∈ T with timeLevel j t' t = m,
-                ‖g t' p.2‖ ^ 2 / 2 * k t t' p ≤ ‖g t' p.2‖ ^ 2 / 2 * R' := by
-              intro t' ht'
-              rw [← Finset.mul_sum]
-              exact mul_le_mul_of_nonneg_left (hrow j m T hT.separated t' ht' (p.2 - p.1)).2
-                (by positivity)
-            refine le_trans (Finset.sum_le_sum h2a) ?_
-            rw [← Finset.sum_mul, ← Finset.sum_div]
-            have := mul_le_mul_of_nonneg_right (hgsum p.2) hR'0
-            linarith
-          linarith
-        have hfi : ∀ t ∈ T, Integrable (fun p => ∑ t' ∈ T with timeLevel j t t' = m, h t t' p)
-            (μ.prod μ) := fun t ht => integrable_finset_sum _ fun t' ht' =>
-          hhi t ht t' (Finset.mem_filter.mp ht').1
-        have hstep : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, ‖I t t'‖ ≤
-            ∫ p, (∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, h t t' p) ∂μ.prod μ := by
-          rw [integral_finset_sum _ hfi]
-          refine Finset.sum_le_sum fun t ht => ?_
-          rw [integral_finset_sum _ fun t' ht' => hhi t ht t' (Finset.mem_filter.mp ht').1]
-          exact Finset.sum_le_sum fun t' ht' => hIh t ht t' (Finset.mem_filter.mp ht').1
-        refine le_trans hstep (le_trans (integral_mono (integrable_finset_sum _ hfi)
-          (integrable_const R') hpt) (le_of_eq ?_))
-        have huniv : (μ.prod μ).real univ = M ^ 2 := by
-          rw [← univ_prod_univ, measureReal_prod_prod, hμM, pow_two]
-        rw [integral_const, huniv, smul_eq_mul, hP, hR']
+      have hdual : (s * M) ^ 2 ≤ (∫ x, ‖f x‖ ^ 2) * (K * (P ^ θ * Q ^ κ)) := by
+        refine le_trans (hlev j T hT f s hs (fun m => N0 * (2 : ℝ) ^ ((m : ℝ) * γ))
+          (fun m => mul_nonneg hN00 (by positivity))
+          (fun t ht m => card_level_le hE hγ hCA hcov
+            (fun u hu => hT.subset (Finset.mem_coe.mpr hu)) hT.separated ht m) M hM hfin)
+          (mul_le_mul_of_nonneg_left ?_ (integral_nonneg fun _ => by positivity))
+        refine le_trans (le_of_eq (Finset.sum_congr rfl fun m _ => ?_))
+          (hsum (j + 2) P Q hP0 hQ0)
+        congr 1
+        rw [hQ]
         ring
-      -- almost orthogonality on one level
-      have hB2 : ∀ m : ℕ, ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, ‖I t t'‖ ≤
-          Q * (2 : ℝ) ^ ((m : ℝ) * γ) := by
-        intro m
-        set b : ℝ → ℝ := fun t => ∫ x, ‖g t x‖ ^ 2 ∂μ with hb
-        have hb0 : ∀ t, 0 ≤ b t := fun t => integral_nonneg fun _ => by positivity
-        have hbi : ∀ t ∈ T, Integrable (fun x => ‖g t x‖ ^ 2) μ := fun t ht =>
-          (integrable_const (1 : ℝ)).mono' ((hgm t).norm.pow_const 2).aestronglyMeasurable
-            (Eventually.of_forall fun x => by
-              rw [Real.norm_of_nonneg (by positivity)]
-              exact pow_le_one₀ (norm_nonneg _) (hg1 t ht x))
-        have hbsum : ∑ t ∈ T, b t ≤ M := by
-          rw [← integral_finset_sum _ hbi]
-          refine le_trans (integral_mono (integrable_finset_sum _ hbi)
-            (integrable_const (1 : ℝ)) hgsum) (le_of_eq ?_)
-          rw [integral_const, hμM, smul_eq_mul, mul_one]
-        have hIb : ∀ t ∈ T, ∀ t' ∈ T, ‖I t t'‖ ≤ c ^ 2 / 2 * b t + c ^ 2 / 2 * b t' := by
-          intro t ht t' ht'
-          have hsq : ∀ s ∈ T, Integrable (fun y => ‖v s y‖ ^ 2) volume := fun s hs =>
-            (memLp_two_iff_integrable_sq_norm (hvLp s hs).aestronglyMeasurable).mp (hvLp s hs)
-          have hn : ∀ s ∈ T, ∫ y, ‖v s y‖ ^ 2 ≤ c ^ 2 * b s := fun s hs =>
-            integral_norm_sq_adjointPiece_le Φ j s (hgm s) (hg1 s hs)
-          have h1 : ‖I t t'‖ ≤ ∫ y, (‖v t y‖ ^ 2 / 2 + ‖v t' y‖ ^ 2 / 2) := by
-            refine norm_integral_le_of_norm_le (((hsq t ht).div_const 2).add
-              ((hsq t' ht').div_const 2)) (Eventually.of_forall fun y => ?_)
-            rw [norm_mul, RCLike.norm_conj]
-            nlinarith [sq_nonneg (‖v t y‖ - ‖v t' y‖)]
-          rw [integral_add ((hsq t ht).div_const 2) ((hsq t' ht').div_const 2),
-            integral_div, integral_div] at h1
-          have h2 := hn t ht
-          have h3 := hn t' ht'
-          linarith
-        set N1 : ℝ := N0 * (2 : ℝ) ^ ((m : ℝ) * γ) with hN1
-        have hN10 : 0 ≤ N1 := by rw [hN1]; positivity
-        have hcount : ∀ t ∈ T, (({t' ∈ T | timeLevel j t t' = m} : Finset ℝ).card : ℝ) ≤ N1 :=
-          fun t ht => card_level_le hE hγ hCA hcov hTE hT.separated ht m
-        have hrowb : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, c ^ 2 / 2 * b t ≤
-            c ^ 2 / 2 * N1 * M := by
-          have h1a : ∀ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, c ^ 2 / 2 * b t ≤
-              c ^ 2 / 2 * N1 * b t := by
-            intro t ht
-            rw [Finset.sum_const, nsmul_eq_mul]
-            have := mul_le_mul_of_nonneg_right (hcount t ht)
-              (mul_nonneg (by positivity : (0 : ℝ) ≤ c ^ 2 / 2) (hb0 t))
-            linarith
-          refine le_trans (Finset.sum_le_sum h1a) ?_
-          rw [← Finset.mul_sum]
-          exact mul_le_mul_of_nonneg_left hbsum (by positivity)
-        have hcolb : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, c ^ 2 / 2 * b t' ≤
-            c ^ 2 / 2 * N1 * M := by
-          have e : ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, c ^ 2 / 2 * b t' =
-              ∑ t' ∈ T, ∑ t ∈ T with timeLevel j t' t = m, c ^ 2 / 2 * b t' := by
-            simp only [Finset.sum_filter]
-            rw [Finset.sum_comm]
-            simp only [timeLevel_comm j]
-          rw [e]
-          exact hrowb
-        refine le_trans (Finset.sum_le_sum fun t ht => Finset.sum_le_sum fun t' ht' =>
-          hIb t ht t' (Finset.mem_filter.mp ht').1) ?_
-        simp only [Finset.sum_add_distrib]
-        refine le_trans (add_le_add hrowb hcolb) (le_of_eq ?_)
-        rw [hQ, hN1]
-        ring
-      -- summation over the levels
-      have hlevels : ∑ t ∈ T, ∑ t' ∈ T, ‖I t t'‖ =
-          ∑ m ∈ Finset.range (j + 2), ∑ t ∈ T, ∑ t' ∈ T with timeLevel j t t' = m, ‖I t t'‖ := by
-        rw [Finset.sum_comm (s := Finset.range (j + 2))]
-        refine Finset.sum_congr rfl fun t ht => ?_
-        refine (Finset.sum_fiberwise_of_maps_to (fun t' ht' => ?_) _).symm
-        have h1 := hE (hTE t ht)
-        have h2 := hE (hTE t' ht')
-        have habs : |t - t'| ≤ 1 :=
-          abs_le.mpr ⟨by linarith [h1.1, h2.2], by linarith [h1.2, h2.1]⟩
-        rw [Finset.mem_range]
-        exact Nat.lt_succ_of_le (timeLevel_le habs (hsepT t ht t' ht'))
-      have hVsq : ∫ y, ‖V y‖ ^ 2 ≤ K * (P ^ θ * Q ^ κ) := by
-        refine le_trans hVI ?_
-        rw [hlevels]
-        refine le_trans (Finset.sum_le_sum fun m _ => le_min (hB1 m) (hB2 m)) ?_
-        exact hsum (j + 2) P Q hP0 hQ0
-      -- duality
-      have hdual : s * M ≤ Real.sqrt (∫ x, ‖f x‖ ^ 2) * Real.sqrt (∫ y, ‖V y‖ ^ 2) := by
-        obtain ⟨hint, -⟩ := integrable_quadFn_sq Φ j T f
-        have hFLp : MemLp F 2 μ :=
-          ((memLp_two_iff_integrable_sq
-            (continuous_quadFn Φ j T f).aestronglyMeasurable).mpr hint).restrict A
-        have hFint : Integrable F μ := hFLp.integrable one_le_two
-        have h1 : s * M ≤ ∫ x, F x ∂μ := by
-          have h := integral_mono_ae (integrable_const s) hFint
-            ((ae_restrict_iff' hAm).mpr (Eventually.of_forall fun x hx => le_of_lt hx))
-          rw [integral_const, hμM, smul_eq_mul, mul_comm] at h
-          exact h
-        have hug : ∀ t ∈ T, Integrable (fun x => u t x * (starRingEnd ℂ) (g t x)) μ := by
-          intro t ht
-          have hui : Integrable (u t) μ :=
-            ((memLp_halfWave Φ j (-t) f).restrict A).integrable one_le_two
-          refine hui.norm.mono' ?_ (Eventually.of_forall fun x => ?_)
-          · exact ((continuous_halfWave Φ j (-t) f).measurable.mul
-              (Complex.continuous_conj.measurable.comp (hgm t))).aestronglyMeasurable
-          · rw [norm_mul, RCLike.norm_conj]
-            exact mul_le_of_le_one_right (norm_nonneg _) (hg1 t ht x)
-        have hFsum : ∀ x, ∑ t ∈ T, u t x * (starRingEnd ℂ) (g t x) = (F x : ℂ) := by
-          intro x
-          have e : ∀ t, u t x * (starRingEnd ℂ) (g t x) =
-              ((‖u t x‖ ^ 2 : ℝ) : ℂ) / (F x : ℂ) := by
-            intro t
-            simp only [hg]
-            rw [map_div₀, Complex.conj_ofReal, mul_div_assoc', Complex.mul_conj',
-              Complex.ofReal_pow]
-          simp only [e]
-          rw [← Finset.sum_div, ← Complex.ofReal_sum]
-          simp only [hu]
-          rw [← quadFn_sq Φ j T f x, ← hF, Complex.ofReal_pow, pow_two, mul_self_div_self]
-        have hfv : ∀ t ∈ T, Integrable (fun y => f y * (starRingEnd ℂ) (v t y)) volume :=
-          fun t ht => (f.memLp 2 volume).integrable_mul (hvLp t ht).star
-        have h2 : ((∫ x, F x ∂μ : ℝ) : ℂ) = ∫ y, f y * (starRingEnd ℂ) (V y) := by
-          rw [← integral_complex_ofReal]
-          simp only [← hFsum]
-          rw [integral_finset_sum _ hug]
-          have e : ∀ y, f y * (starRingEnd ℂ) (V y) =
-              ∑ t ∈ T, f y * (starRingEnd ℂ) (v t y) := fun y => by
-            simp only [hV, map_sum, Finset.mul_sum]
-          simp only [e]
-          rw [integral_finset_sum _ hfv]
-          refine Finset.sum_congr rfl fun t ht => ?_
-          exact (integral_mul_conj_adjointPiece Φ j t (A := A) (hgm t) (hg1 t ht) f).symm
-        have h3 : ∫ x, F x ∂μ ≤ ∫ y, ‖f y‖ * ‖V y‖ := by
-          have h4 := congrArg norm h2
-          rw [Complex.norm_real, Real.norm_of_nonneg (integral_nonneg hF0)] at h4
-          rw [h4]
-          refine le_trans (norm_integral_le_integral_norm _) (le_of_eq ?_)
-          simp only [norm_mul, RCLike.norm_conj]
-        exact le_trans h1 (le_trans h3 (integral_norm_mul_norm_le (f.memLp 2 volume) hVLp))
-      -- conclusion
       set N : ℝ := Real.sqrt (∫ x, ‖f x‖ ^ 2) with hN
       have hN0' : 0 ≤ N := Real.sqrt_nonneg _
       have hq0 : q⁻¹ = κ / 2 := by
@@ -1788,11 +1825,11 @@ private lemma exists_weak_bound {d : ℕ} (hd : 2 ≤ d) {E : Set ℝ} (hE : E �
           linear_combination hθκ
         rw [mul_pow, mul_pow, Real.sq_sqrt hK'0, hK', e1, e2, e3, ← e4]
         ring
-      have h1 : Real.sqrt (∫ y, ‖V y‖ ^ 2) ≤ Real.sqrt K' * D * W := by
-        refine le_trans (Real.sqrt_le_sqrt (hVsq.trans_eq hbound)) (le_of_eq ?_)
-        exact Real.sqrt_sq (by positivity)
-      have h2 : s * M ≤ N * (Real.sqrt K' * D * W) :=
-        le_trans hdual (mul_le_mul_of_nonneg_left h1 hN0')
+      have h2 : s * M ≤ N * (Real.sqrt K' * D * W) := by
+        have h9 : (s * M) ^ 2 ≤ (N * (Real.sqrt K' * D * W)) ^ 2 := by
+          rw [mul_pow N, hN, Real.sq_sqrt (integral_nonneg fun _ => by positivity), ← hbound]
+          exact hdual
+        exact (sq_le_sq₀ (mul_nonneg hs.le hM0) (by positivity)).mp h9
       have hsplit : M = M ^ q⁻¹ * W := by
         rw [hW, ← Real.rpow_add hMpos,
           show q⁻¹ + (1 + θ) / 2 = 1 by rw [hq0]; linear_combination (1 / 2 : ℝ) * hθκ,
@@ -1819,7 +1856,7 @@ private lemma exists_weak_bound {d : ℕ} (hd : 2 ≤ d) {E : Set ℝ} (hE : E �
 
 set_option maxHeartbeats 1600000 in
 -- the elaboration of this long proof exceeds the default heartbeat limit
-private lemma exists_sup_bound {d : ℕ} (hd : 2 ≤ d) {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2)
+theorem exists_sup_bound {d : ℕ} (hd : 2 ≤ d) {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2)
     (Φ : BRRSAnnularCutoff) :
     ∃ C : ℝ, 0 < C ∧ ∀ (j : ℕ) (T : Finset ℝ), IsDyadicDiscretization E j T →
       ∀ f : BRRSSchwartz d, ∀ x : Euclidean d,

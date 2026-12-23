@@ -179,7 +179,8 @@ Statement drafts: `sources/EndpointsStatements.lean` (drafts vetted, 2026-12-22T
 
 **Source note.** In the display `eq:Sjmbd` of the proof the term `+2γ/q` in the exponent should be `−2γ/q`.
 
-**Not a target here.** Theorem `thm:sqfct` itself (not an endpoint result) has no Lean counterpart that was found.
+**Not a target of this request.** Theorem `thm:sqfct` itself (not an endpoint result); it was formalized later, see
+"Theorem 1.5" below.
 
 **Conventions (user, 2026-12-22T03:39:27-05:00).** Schwartz-function versions of bounds and nonemptiness assumptions are acceptable.
 
@@ -189,3 +190,32 @@ testing against the normalised square function on its level sets, so no Lorentz-
 part (i) follows by layer cake from (ii) at a slightly larger `γ` and the `L^∞` bound.
 
 **Next step.** None for this proposition (no full-project build was run; the module is not imported by the root).
+
+## Theorem 1.5
+
+Recorded 2026-12-23T10:52:00-05:00. New request: formalize Theorem 1.5 (`thm:sqfct`, fractal Strichartz estimate).
+
+**Target.** Upper bound for `s > s_E(q)` and failure for `s < s_E(q)`, `2 ≤ r ≤ q < ∞`, `E ⊆ [1,2]`.
+
+**File.** `LeanSpherical/Auto/Spherical/BRRS/StrichartzFractal.lean` (`strichartz_fractal`,
+`strichartz_fractal_sharp`). In `BRRS/Endpoints.lean` the level decomposition was extracted as
+`exists_level_bound` and some helpers were made public; no theorem statement changed.
+
+**Route, upper bound (differs from the paper).** Only the `ℓ^2` sum is estimated. For `q > 2` there is no
+interpolation on the pieces: on each level set and each dyadic level of `|t-t'|`, the minimum of the kernel
+bound and the almost-orthogonality bound (with the row count from `ν_E^♯`) gives a weak bound at the same `q`
+with a loss `j^(1/2)`; the layer cake formula gives the strong bound with a further loss polynomial in `j`,
+absorbed by `s > s_E(q)`. For `q = 2`: Plancherel.
+
+**Route, sharpness (differs from the paper).** Same sectorial example with `p = 2`, but the Fourier transform
+of the test function carries the conjugate annular symbol and an angular bump, so the amplitude is nonnegative
+and the phase is bounded by `1` on the boxes. This replaces the splitting into main and error terms; no
+Seeger--Sogge--Stein decomposition is needed (`‖f‖₂` is Plancherel). `q = 2` is not a separate case.
+
+**Source typo.** In the last display of the upper-bound proof the exponent of `|I|` should be
+`-(d-1)/2 (q/2-1)` (factor `1/2` missing).
+
+**Conventions.** As for the endpoint proposition: Schwartz `f`, `E` nonempty, `j ≥ 1`, any annular cutoff.
+
+**Outcome.** Both halves are proved; full `lake build` succeeds; axioms
+`propext, Classical.choice, Quot.sound`.
