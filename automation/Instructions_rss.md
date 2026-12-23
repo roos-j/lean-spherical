@@ -108,3 +108,20 @@ Distilled from the raw prompt of 2026-12-21 in `automation/raw.md` (recorded 202
   With `greenleaf_seeger` only its application (hypothesis `hT`) and the statements of thm:sphmeans (iii), cor:sphmeans (ii) are left. `exists_dyadicPiece_eq_oscOp` does the same for the pieces (prop:q5).
 * Commit authorization (user, 2026-12-21T20:29:06-05:00, raw log): once RSS is completely finished (all rows complete, full `lake build`, axiom audit), exactly ONE commit
   for the whole RSS work and one push of it. Nothing before that, and no other commit or push. Message format as in `AGENTS.md`.
+
+## Endpoints
+
+Recorded 2026-12-22T03:24:00-05:00. New request: supply the endpoint results of the introductions; this includes the one remark below.
+RSS2 has none missing.
+
+**Target.** RSS1, remark (iii) after `thm:main`, proved in `rem:antidiag-max`: without the smallness condition on Λ,
+`M : L^q' → L^q` for `2 ≤ q < 2(n+m)/(m+1)` if `m+3 ≤ 2n`, and `L^(q0',1) → L^(q0,∞)` at `q0 = (d+m)/(m+1)` if
+`m+3 < 2n`.
+
+**File.** Only `LeanSpherical/Auto/Spherical/RSS1/Endpoints.lean`, namespace `Auto.Spherical.RSS1`.
+Statement drafts: `sources/EndpointsStatements.lean` (drafts vetted, 2026-12-22T03:27:42-05:00).
+
+**Conventions (user, 2026-12-22T03:39:27-05:00).** Schwartz-function versions of bounds and nonemptiness assumptions are acceptable.
+
+**Next step.** Check which dyadic bounds of `RSS1/Averages.lean` are free of the smallness condition, then prove the
+`L^q' → L^q` estimate for the dyadic pieces (`eq:interpol-allp-max`).

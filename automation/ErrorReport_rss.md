@@ -38,3 +38,13 @@ Line numbers refer to `sources/rss1.tex` (arXiv:2103.09734v2) and `sources/rss2.
   2^(-l n(2n-3)/(2n^2+3n+2gamma)), still summable for n >= 2. The proposition as stated (all b_1 > n(1-gamma)/(2(n+gamma))) follows with the fixed-time bound 2^(-l/2) 2^(-kd/q),
   q = 2d/(d-2), d = 2n+1, from the Greenleaf-Seeger argument: interpolated at q_5 it gives n(1-2gamma)/(2(n+gamma)).
 * 2026-12-21T22:20:11-05:00 — RSS2, `eqn: sklj L2` (misprint). The number of points in Z^j(t) is O(2^(j gamma) 2^(nu gamma l)); the second factor is missing there, but present in `eqn:Q5OIOsingle` and `eqn:skl`. Harmless.
+
+* 2026-12-22T03:24:00-05:00 — RSS1, remark (iii) after `thm:main` and `rem:antidiag-max` (misprints). The endpoint of `rem:antidiag-max`,
+  `L^(q0',1) → L^(q0,∞)` with `q0 = (d+m)/(m+1)`, is the point `Q_3`, not `Q_2`. The second expression
+  `(2n+m)/(m+1)` for `q0` is wrong since `d+m = 2n+2m`; the condition `m+3 < 2n` agrees with `(d+m)/(m+1) > 3`.
+
+* 2026-12-22T23:56:21-05:00 — RSS1, `rem:antidiag-max` (details not spelled out, not errors). At `m+3 = 2n` one has `q0 = 3`, so the whole range has `q < 3`, where the sum over `l` costs `2^(k(1/q-1/3))`; the resulting exponent `m+2/3-(d+m-1)/q` is still negative. The endpoint `q = 2` of the strong type range is obtained in Lean by interpolating the trivial `L^infty` bound with a diagonal restricted weak type bound at some `p < 2`, which follows from the fixed time fold estimate and needs no condition on Λ.
+
+* 2026-12-23T00:17:46-05:00 — AHRS (arXiv:1909.05389), Lemma `pqrwtlemma` (hypothesis narrower than its use; no effect on the theorem). The lemma assumes `0 < β < 1`, while
+  Theorem `pqthmendpt` (i) allows `0 ≤ β ≤ 1`. For `β = 0` the set `E` is finite, so `Q_2 = (1,1)` is immediate and the two dyadic bounds still give `Q_3`;
+  for `β = 1`, `d ≥ 3`, the same argument applies. Both cases are covered in `AHRS/Endpoints.lean`. Resolved.

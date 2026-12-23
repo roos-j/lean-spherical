@@ -165,3 +165,27 @@ Only after those are closed may work continue through (5.4), the actual-kernel r
 For the lower-bound stream, first finish the conventional ordinary-Bessel/surface-Fourier bridge and literal asymptotic (3.3); only then proceed through the packet norm and decomposition/error chain (3.2), (3.4)--(3.7), (3.1), and the sharpness deduction. The existing `RadialFourierTransform.lean` Bessel series/Beta/Gamma groundwork is reusable, but no ordinary-Bessel-to-sphere-Fourier identification is proved yet.
 
 After both streams close, complete the fixed-time/interpolation portion of Theorem 1.1. Preserve the paper's intended mathematical meaning; document any genuine source typo before repairing it.
+
+## Endpoints
+
+Recorded 2026-12-22T03:24:00-05:00. New request: supply the endpoint results of the BRRS introduction that are not yet formalized.
+
+**Target.** Proposition `prop:Str-Assouad` (announced in the introduction after Theorem `thm:sqfct`): (i) the
+Strichartz bound without ε-loss for `q > q∘`, `γ∘ = dim_A E`; (ii) the `L^(q∘,∞)` bound under a bounded Assouad
+characteristic.
+
+**File.** Only `LeanSpherical/Auto/Spherical/BRRS/Endpoints.lean`, namespace `Auto.Spherical.BRRS`.
+Statement drafts: `sources/EndpointsStatements.lean` (drafts vetted, 2026-12-22T03:27:42-05:00).
+
+**Source note.** In the display `eq:Sjmbd` of the proof the term `+2γ/q` in the exponent should be `−2γ/q`.
+
+**Not a target here.** Theorem `thm:sqfct` itself (not an endpoint result) has no Lean counterpart that was found.
+
+**Conventions (user, 2026-12-22T03:39:27-05:00).** Schwartz-function versions of bounds and nonemptiness assumptions are acceptable.
+
+**Outcome (2026-12-23T00:17:43-05:00).** Both parts of `prop:Str-Assouad` are proved in `BRRS/Endpoints.lean`.
+**Route (differs from the paper).** The TT* kernel is split dyadically in `2^j|t-t'|`. Part (ii) is obtained by
+testing against the normalised square function on its level sets, so no Lorentz-space interpolation is used;
+part (i) follows by layer cake from (ii) at a slightly larger `γ` and the `L^∞` bound.
+
+**Next step.** None for this proposition (no full-project build was run; the module is not imported by the root).

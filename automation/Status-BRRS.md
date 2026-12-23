@@ -1478,3 +1478,12 @@ With this, every row of the ledger that Theorem 1.1 depends on is complete, and
 the theorem itself is `brrsTheoremOneWithSharpnessStatement_of_two_le`.  The two
 rows still marked `not started`, U2.Q and Corollary 1.3, are outside its
 dependency cone.
+
+## Endpoints -- Proposition `prop:Str-Assouad`
+
+| Source item | Immediate prerequisites | Status | Status timestamp (ET) | Lean evidence / exact remaining point |
+| --- | --- | --- | --- | --- |
+| Lemma `sqfct-smallbds`: fixed-shell TT* bounds | -- | complete (matrix form) | 2026-12-23T00:17:43-05:00 | `BRRS/Endpoints.lean`: `exists_row_bound` (rows `≲ 2^(jd) 2^(-m(d-1)/2)`), `card_level_le` (`≲ 2^(mγ)` entries), `integral_norm_sq_adjointPiece_le` (L²). The interpolated L^q statement of the lemma is not stated: not needed. |
+| Lemma `lem:lambdaq`: shell sum | Lemma `sqfct-smallbds` | replaced | 2026-12-23T00:17:43-05:00 | Not formalized as an L^q statement. The shells are summed at level-set level (`exists_sum_min_bound`, inside `exists_weak_bound`). |
+| Proposition `prop:Str-Assouad` (ii): weak bound at q = q∘ | shell bounds | complete | 2026-12-23T00:17:43-05:00 | `strichartz_weak_of_characteristic`; statement as in the draft; axioms `propext, Classical.choice, Quot.sound`; module build passes. |
+| Proposition `prop:Str-Assouad` (i): q > q∘ | (ii) at a larger γ, L^∞ bound | complete | 2026-12-23T00:17:43-05:00 | `strichartz_of_assouadDimension`; statement as in the draft; axioms `propext, Classical.choice, Quot.sound`; module build passes. |

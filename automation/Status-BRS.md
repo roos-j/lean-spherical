@@ -116,6 +116,17 @@ complete | §2 Corollary 1.3(i) 2γ − β ≤ 1 gives 𝒯^rad_E = Δ_β | 2026
 complete | §2 Corollary 1.3(ii) 2γ − β > 1 gives 𝒬^rad_{β,γ} ⊆ 𝒯^rad_E ⊆ Δ_β | 2026-09-08T01:05:00-04:00
 complete | §2 Corollary 1.3(ii) sharpness example | 2026-09-08T04:30:00-04:00
 
+## Section 5 — Endpoints
+
+complete | §1 Theorems 1.1, 1.4 transfer from continuous radial profiles to L^p_rad | 2026-12-22T23:57:51-05:00
+complete | §1 Theorem 1.1 set equalities on L^p_rad | 2026-12-22T23:57:51-05:00
+complete | §1 Theorem 1.4(i) equivalence, γ = dim_A E | 2026-12-22T23:57:51-05:00
+complete | §1 Theorem 1.4(ii) inclusions Δ_β∖{P₃} ⊆ 𝒯 ⊆ Δ_β, γ = dim_A E | 2026-12-22T23:57:51-05:00
+complete | §1 Theorem 1.4(iii) set equality, γ = dim_A E | 2026-12-22T23:57:51-05:00
+complete | §1 Theorem 1.4(iv) segment [P₁,P₄), γ = dim_A E | 2026-12-22T23:57:51-05:00
+complete | §1 remark after Corollary 1.3, segment [P₂,P₅) | 2026-12-22T23:57:51-05:00
+
 ## Verification
 
 complete | full `lake build` with all BRS rows complete | 2026-09-06T17:55:00-04:00
+complete | `lake build LeanSpherical.Auto.Spherical.BRSRadial.Endpoints`; axioms of the nine endpoint declarations are propext, Classical.choice, Quot.sound | 2026-12-22T23:57:51-05:00

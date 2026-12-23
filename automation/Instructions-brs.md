@@ -4269,3 +4269,44 @@ halves are on the continuous-profile core `radialTypeSetCont`; the ideal vertex
 exponent pair cannot name it, as is `z.1 = 1` (`p = 1`).  Part (iii)'s
 "only if" is stated as: every point of the radial type set on the line
 `1/p = (D-1)/D` satisfies `HasLogEntropyBound E (q/D)`.
+
+## Endpoints
+
+Recorded 2026-12-22T03:24:00-05:00. New request: supply the endpoint results of the BRS introduction that are not yet fully formalized.
+
+**File.** Only `LeanSpherical/Auto/Spherical/BRSRadial/Endpoints.lean`, namespace `Auto.Spherical.BRSRadial`.
+Statement drafts: `sources/EndpointsStatements.lean` (corrected after review).
+
+**Targets** (drafts corrected after review, 2026-12-22T03:27:42-05:00).
+1. Sufficiency in Theorems `thm:highdim` and `thm:2dendpoint` is proved on continuous radial profiles
+   (`radialTypeSetCont`); the paper states it on `L^p_rad` (`radialTypeSet`). Prove the upgrade
+   `HasRadialStrongTypeCont` implies `HasRadialStrongType` for finite `p`, then state the set equalities
+   (including `p = 1` when `β = 0`).
+2. `thm:2dendpoint` with `γ = dim_A E` (the Lean (ii)-(iv) assume `HasAssouadExponent E γ`): (i) as an equivalence;
+   (ii) only the two inclusions `Δ_β \ {P₃} ⊆ T ⊆ Δ_β`; (iii) as an equality; (iv) the half-open segment `[P₁,P₄)`.
+   `β < 1` is a hypothesis in (ii) only; in (i), (iii), (iv) it follows. `HasUpperMinkowskiExponent E β` follows from
+   `upperMinkowskiDimension E = β` (`hasUpperMinkowskiExponent_add_of_upperMinkowskiDimension_eq`).
+3. Remark after Corollary `cor:d=2`: the whole segment `[P₂,P₅)` when `2γ − β > 1`, `β < 1`, finite entropy, with
+   `γ` the quasi-Assouad dimension. The paper leaves this open. It is a target, not yet proved: use
+   `hasRadialStrongTypeCont_two_nu_closed` and `lemma21_brs`. Along the edge the `ν♯` condition is affine, strict at
+   `P₂` and an equality at `P₅`. The point `1/p = 1` occurs only for `β = 0`, which contradicts `2γ − β > 1`.
+
+**Proof route for the upgrade lemma.** Majorize `|f₀|` by a lower semicontinuous `g` of nearly the same norm, with `g`
+an increasing limit of continuous profiles; then `M_E g` is bounded by monotone convergence and finite a.e. Take
+continuous `f_k → f` in `L^p` with `|f − f_k| ≤ g_k`, `‖g_k‖ → 0`; then `M_E f_k → M_E f` a.e. along a subsequence,
+which also gives measurability for uncountable `E`. At `p = q = ∞` the bound is trivial; measurability is local, and
+a bounded radial function cut off to a ball lies in `L^p` for a large finite `p` with `(1/p,1/p)` in the type set.
+
+**Source note.** The remark after `thm:highdim` states the `β = 1` condition as
+`sup (log 1/δ)^(1/d) N(E,δ)^(1/q) < ∞`; a factor `δ^(1/q)` is missing (Theorem (iii) has it, and Lean follows the theorem).
+
+**Conventions (user, 2026-12-22T03:39:27-05:00).** Schwartz-function versions of bounds and nonemptiness assumptions are acceptable.
+
+**Outcome (2026-12-22T23:57:51-05:00).** All targets are proved in `Endpoints.lean`, with the statements of the drafts.
+The upgrade needs no restriction beyond `1 ≤ p, q < ∞`; `p = q = ∞` is treated in the same file. The whole
+segment `[P₂,P₅)` of target 3 follows: on it `q/p = q/2 − 1 + (3−β)/2 < 2`, and the Lemma 2.1 bound for `ν♯`
+is strict exactly up to `P₅`. So the question left open in the remark after Corollary `cor:d=2` has a positive
+answer under the stated hypotheses (`β = 0` cannot occur there, since a finite entropy bound then forces
+quasi-Assouad dimension `0`).
+
+**Next step.** None; the endpoint targets are complete (module build only, no full `lake build`).

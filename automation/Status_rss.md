@@ -206,3 +206,11 @@ Justification (candidate, library coverage to be confirmed on opening; 2026-12-2
 | complete | 2026-12-21T21:57:33-05:00 | RSS2 thm:generalE (iii) | dim_M E <= b and dim_qA E <= g if R(b,g) is contained in the closure of the type set |
 | complete | 2026-12-21T23:37:00-05:00 | RSS2 thm:generalE (iii) | Reverse inequalities for the dimensions and assembly |
 
+
+### RSS1: endpoints
+
+| Status | Timestamp | Source location | Mathematical step |
+| --- | --- | --- | --- |
+| complete | 2026-12-22T23:56:21-05:00 | RSS1 `eq:interpol-allp-max` | Maximal L^q' to L^q bound for the dyadic pieces without the smallness condition |
+| complete | 2026-12-22T23:56:21-05:00 | RSS1 `rem:antidiag-max` | Bound for M for 2 <= q < (d+m)/(m+1), m+3 <= 2n |
+| complete | 2026-12-22T23:56:21-05:00 | RSS1 `rem:antidiag-max` | Restricted weak type at q0 = (d+m)/(m+1), m+3 < 2n |

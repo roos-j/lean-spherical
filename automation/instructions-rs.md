@@ -125,3 +125,40 @@ for `d = 2`, `Q₄,γ = (1/p₄, 1/q₄)` with `q₄ = 3 + 2γ`, `p₄ = (3+2γ)
 5. **Corollary 2.6 + Theorem 1.1.** Interpolate `thm:Q4` with the `L²` bound
    `(2.9)`/`(2.10)` and the `Q₁,Q₂,Q₃` bounds already in the repository, then sum over `j`
    using `χ^E_{A,γ}(δ) ≤ 2δ^{-ε} + C(ε,ε₁)δ^{-ε₁}` (which is where `dim_qA E = γ` enters).
+
+## Endpoints (AHRS, arXiv:1909.05389)
+
+Recorded 2026-12-22T03:24:00-05:00. The companion paper AHRS has no record file of its own, so it is recorded here.
+
+**Target.** Theorem `pqthmendpt` of the introduction, parts (i)-(iii) (restricted weak type at `Q₂(β)`, `Q₃(β)`,
+`Q₄(γ)`; strong type on the open segment `(Q₂,Q₃)`; strong type on `Q(β,γ)` without the three vertices).
+Theorems `pqthm` and `thm:lowerbd` are already formalized.
+
+**File.** Only `LeanSpherical/Auto/Spherical/AHRS/Endpoints.lean`, namespace `Auto.Spherical.AHRS`.
+Statement drafts: `sources/EndpointsStatements.lean` (drafts vetted, 2026-12-22T03:27:42-05:00).
+
+**Reuse.** `Auto/RestrictedWeakType.lean` (Bourgain: `hasRestrictedWeakType_tsum`);
+`absolute_dyadic_minkowski_endpoints_of_cover_of_local_l2` (`Q4Interpolation.lean`, exact covering count);
+the radius-gap shell bounds of `Preliminaries.lean` and `q4_active_ltwo_dyadic_rate_of_fixed_normRadial_cutoff`
+(`TheoremOne.lean`), which accept `HasSubpowerAssouadCoverBound E γ 0 C`; for (iii) the models are
+`restrictedWeakType_of_characteristic`, `boundedLpLq_of_characteristic` in `RSS2/MainTheorem.lean`.
+
+**Source notes.** Lemma `pqrwtlemma` assumes `0 < β < 1`, while (i) allows `0 ≤ β ≤ 1`. The case `β = 0` means `E`
+is finite (`Q₂ = (1,1)` is then immediate); for `β = 1`, `d ≥ 3`, the same two dyadic bounds still have exponents of
+opposite sign, so the argument applies.
+
+**Ledger** (strict forward order):
+
+| Status | Timestamp | Source location | Mathematical step |
+| --- | --- | --- | --- |
+| complete | 2026-12-23T00:17:46-05:00 | `endptminkassu`, Lemmas `pp-lemma`, `pqrwtlemma` | Dyadic L^p and L^q'-to-L^q bounds with exact Minkowski characteristic (`exists_piece_lintegral_bounds`: L^1, L^2; with the L^1-to-L^infty bound) |
+| complete | 2026-12-23T00:17:46-05:00 | Theorem `pqthmendpt` (i) | Restricted weak type at Q2 and Q3 (`restrictedWeakType_Q2_Q3`) |
+| complete | 2026-12-23T00:17:46-05:00 | Proposition `Q4endptprop` | Frequency-localized L^2 to L^(q,infinity) bound with exact Assouad characteristic (`exists_piece_q4_quantile`) |
+| complete | 2026-12-23T00:17:46-05:00 | Theorem `pqthmendpt` (ii) | Restricted weak type at Q4 (`restrictedWeakType_Q4`) |
+| complete | 2026-12-23T00:17:46-05:00 | Theorem `pqthmendpt` (i), (iii) | Real interpolation: open segment (Q2,Q3) and the closed region without the vertices (`strongType_openSegment_Q2_Q3`, `strongType_closedRegion`) |
+
+**Conventions (user, 2026-12-22T03:39:27-05:00).** Schwartz-function versions of bounds and nonemptiness assumptions are acceptable.
+
+**State (2026-12-23T00:17:46-05:00).** All rows complete: `lake build LeanSpherical.Auto.Spherical.AHRS.Endpoints` succeeds, and `#print axioms` of the
+four target theorems reports only `propext, Classical.choice, Quot.sound`. The module is not imported by the root module
+and has no wrapper in `Theorems.lean`; no full-project build was run for it.
