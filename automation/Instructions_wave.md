@@ -4,8 +4,7 @@
 
 ## Current instructions (distilled; raw prompt 2026-12-16T20:10:00-05:00 in automation/raw.md)
 
-* Source: `sources/WaveCounterexamples-Revised.pdf`, "Counterexamples to fractal
-  local smoothing for the half-wave operator" (10 pages, Sections 1-9).
+* Source: a written argument in nine sections, supplied by the user.
 * Destination: the new file `LeanSpherical/Auto/Problems/FractalLocalSmoothing.lean`
   (authorized by the user), namespace `Auto.Problems.FractalLocalSmoothing`
   (repository convention for `Auto/Problems`). Import it from `LeanSpherical.lean`.
@@ -35,7 +34,7 @@ Secondary (after the primary targets): Section 8 (fourth-moment choice of the sh
 
 * The operator `U_R(t)` is the existing literal BRRS realization
   `Auto.Spherical.BRRS.brrsDyadicHalfWave Φ J t f` (Mathlib Fourier normalization; the
-  multiplier is `φ(2π|ξ|/2^J) e^{2πit|ξ|}`, which is the paper's `φ(|η|/R)e^{it|η|}` after
+  multiplier is `φ(2π|ξ|/2^J) e^{2πit|ξ|}`, which is the original `φ(|η|/R)e^{it|η|}` after
   `η = 2πξ`). The cutoff is `BRRSAnnularCutoff` (Schwartz symbol with
   `tsupport ⊆ (1/4,4)`, nonzero), i.e. exactly a nonzero `C_c^∞((1/4,4))` function.
 * `ν_E^♯` is the existing literal BRRS (1.4) function `brrsLegendreAssouadFunction`.

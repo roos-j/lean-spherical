@@ -2,23 +2,23 @@
 
 # Error report: wave counterexample formalization
 
-Discrepancies between `sources/WaveCounterexamples-Revised.pdf` and the formalization.
+Discrepancies between the written argument and the formalization.
 
 * 2026-12-16T21:47:38-05:00 — p. 1 "The estimate" / §4–§6 (convention, resolved). Mathlib's Fourier transform uses
   `e^(-2πi x·ξ)`; the operator is the repository's `brrsDyadicHalfWave` with multiplier
-  `φ(2π|ξ|/R) e^(2πit|ξ|)`. Frequencies are rescaled accordingly: the paper's `λ` becomes
+  `φ(2π|ξ|/R) e^(2πit|ξ|)`. Frequencies are rescaled accordingly: the original `λ` becomes
   `2πμ`, the lattice spacing is `L = √(2μRH)`, the centre is `μR`. No mathematical change.
-* 2026-12-16T21:47:38-05:00 — §4, choice of `λ` (deviation, resolved). The source takes `λ` with `φ(λ) ≠ 0` and
+* 2026-12-16T21:47:38-05:00 — §4, choice of `λ` (deviation, resolved). The original argument takes `λ` with `φ(λ) ≠ 0` and
   uses the real part after a rotation; we pick `μ > 0` with `φ(2πμ) ≠ 0` and rotate by the
   phase of `φ(2πμ)`, using continuity of `φ` instead of a sign assumption.
 * 2026-12-16T21:47:38-05:00 — §4, (9) (route, resolved). The dyadic harmonic bound `Σ_(b<N) 1/b ≤ m + 1` is obtained
-  from Mathlib's `harmonic_le_one_add_log`; the bound `|S_u|² ≤ N(2m+3)` is as in the source.
+  from Mathlib's `harmonic_le_one_add_log`; the bound `|S_u|² ≤ N(2m+3)` is unchanged.
 * 2026-12-16T21:47:38-05:00 — §5–§6 (constants, resolved). Explicit constants: box size `c = 1/(32(3n+1))`,
   explicit radial/phase error functions `errF`, `errG` tending to `0`; all `≲` replaced by
   these explicit choices.
 * 2026-12-16T21:47:38-05:00 — Theorem 2 (strengthening, resolved). The failure statement is proved for all `d ≥ 1`
-  and all `p, q > 0` (`theorem_two_strong`); `theorem_two` specializes to the source range
-  `d ≥ 2`, `2 < p ≤ 4`, `p ≤ q`. The source's `q < ∞` is automatic for real `q`.
+  and all `p, q > 0` (`theorem_two_strong`); `theorem_two` specializes to the original range
+  `d ≥ 2`, `2 < p ≤ 4`, `p ≤ q`. The original `q < ∞` is automatic for real `q`.
 * 2026-12-16T21:47:38-05:00 — §1/§7 (strengthening, resolved). The table rows and the range `11/4 < p < 3` are proved
   for `p ≤ q` (closed at the top), which contains the stated open intervals.
 * 2026-12-16T22:13:02-05:00 — §8, "Summing the periods" (route, resolved). Instead of a product bump
@@ -27,8 +27,8 @@ Discrepancies between `sources/WaveCounterexamples-Revised.pdf` and the formaliz
   at most `3` over unit distances (`lintegral_mul_periodic_le`) instead of comparing a series with
   an integral. Same conclusion `‖f_k‖_p^p ≲ V N^(np/2)`.
 * 2026-12-16T22:13:02-05:00 — §8 (strengthening, resolved). The Section 8 failure is proved for `1 ≤ p ≤ 4` and all
-  `q > 0` (`Data.failsUniformly_fourth`); `section_eight` states the source range `2 < p ≤ 4`,
-  `p ≤ q`. The shift is chosen with `∫₀¹ |S_u|⁴ ≤ 2N²` exactly as in the source.
+  `q > 0` (`Data.failsUniformly_fourth`); `section_eight` states the original range `2 < p ≤ 4`,
+  `p ≤ q`. The shift is chosen with `∫₀¹ |S_u|⁴ ≤ 2N²` as in the original argument.
 * 2026-12-16T22:13:02-05:00 — §1, Theorem 1 (formulation, resolved). Condition (2) is stated literally as
   `2 < q < 2 + 2/n` and `q / (1 + 2X(1-X)/(2(n+2) - nX)) < p ≤ q`; the set `E` does not depend
   on the cutoff, and failure holds for every cutoff.
