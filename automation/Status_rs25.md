@@ -245,8 +245,6 @@ complete | rs25_solutions v3, p. 43–48 | 7.1, measurable functions | 2026-12-2
 
 status | source location | step | timestamp
 ---|---|---|---
-in progress | rs25_solutions v3, p. 79, cited theorem | local smoothing for the wave equation, copied | 2026-12-24T03:10:51-05:00
-not started | rs25_solutions v3, p. 79 | sampling argument, 8.1 for 2d/(d-1) ≤ p < ∞ | 2026-12-24T03:10:51-05:00
 complete | rs25_solutions v3, p. 46 | 7.1, sharpness example with all dyadic dilates | 2026-12-24T03:20:52-05:00
 complete | rs25_solutions v3, p. 43 | 7.1, measurable inputs: L^r to L^q, weighted and sparse bounds | 2026-12-24T03:26:24-05:00
 complete | rs25_solutions v3, p. 75 | 7.7, necessary condition on stratified groups | 2026-12-24T03:25:30-05:00

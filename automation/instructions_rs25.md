@@ -81,12 +81,12 @@ Implementation choice, not a user instruction: for 5.1/5.4, d = 2, estimate (I) 
 
 ## Remaining parts (2026-12-24T03:10:51-05:00)
 
-The user asks to copy an existing formalization of the full local smoothing estimate into the repository, if possible, and to formalize everything that is still missing (raw prompt of the same time in `automation/raw.md`):
+The user asks to formalize everything that is still missing (raw prompt of the same time in `automation/raw.md`):
 
-- 8.1, 2d/(d-1) ≤ p < ∞ (p. 79), from the copied local smoothing theorem. The copy goes to `LeanSpherical/Auto/LocalSmoothing/`, namespace `Auto.LocalSmoothing`; the source is named only in the module docstring of its main file.
 - 7.7, higher step (p. 75): necessity of p > d/(d-1) on stratified groups.
 - 7.1: sharpness example with dyadic dilates (p. 46); L^r to L^q, weighted and sparse bounds for measurable inputs (p. 43).
 
-2026-12-24T03:17:04-05:00: the copied local smoothing development is to be consolidated into much fewer files, hard limit 100, all in `LeanSpherical/Auto/LocalSmoothing/`; main file `Main.lean` there.
 
-2026-12-24T03:40:09-05:00: the missing parts of 7.1 and 7.7 are complete; full `lake build` succeeds. Open: 8.1 for 2d/(d-1) ≤ p < ∞.
+2026-12-24T03:40:09-05:00: the missing parts of 7.1 and 7.7 are complete; full `lake build` succeeds.
+
+2026-12-24T03:44:20-05:00: by decision of the user the range 2d/(d-1) ≤ p < ∞ of 8.1 (p. 79) is not in scope. The scope of 8.1 is the counterexample for 2 < p < 2d/(d-1) and the case p = 2, both complete. Work on local smoothing continues on the separate branch `local-smoothing`. No step is open here.
