@@ -5,7 +5,7 @@
 ## Current instructions (distilled; raw prompt 2026-12-16T20:10:00-05:00 in automation/raw.md)
 
 * Source: a written argument in nine sections, supplied by the user.
-* Destination: the new file `LeanSpherical/Auto/Problems/FractalLocalSmoothing.lean`
+* Destination: the new file `LeanSpherical/Auto/Problems/P8_1_FractalLocalSmoothing.lean`
   (authorized by the user), namespace `Auto.Problems.FractalLocalSmoothing`
   (repository convention for `Auto/Problems`). Import it from `LeanSpherical.lean`.
   If the file would exceed 10,000 lines, split along the source's top-level
@@ -46,7 +46,7 @@ Secondary (after the primary targets): Section 8 (fourth-moment choice of the sh
 
 ## Build
 
-`lake build` (whole project); targeted: `lake build LeanSpherical.Auto.Problems.FractalLocalSmoothing`.
+`lake build` (whole project); targeted: `lake build LeanSpherical.Auto.Problems.P8_1_FractalLocalSmoothing`.
 
 ## Verification record
 

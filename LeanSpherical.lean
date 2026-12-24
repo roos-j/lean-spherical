@@ -1,8 +1,18 @@
 module
 
-public import LeanSpherical.Auto.Problems.LacunarySphericalEndpoint
-public import LeanSpherical.Auto.Problems.ParabolicWeakEndpoint
-public import LeanSpherical.Auto.Problems.FractalLocalSmoothing
+public import LeanSpherical.Auto.Problems.P2_1_LacunarySphericalEndpoint
+public import LeanSpherical.Auto.Problems.P2_2_MomentCurveWeakEndpoint
+public import LeanSpherical.Auto.Problems.P8_1_FractalLocalSmoothing
+public import LeanSpherical.Auto.Problems.P7_1_MultiparameterSpherical
+public import LeanSpherical.Auto.Problems.P7_6_MetivierGroups
+public import LeanSpherical.Auto.Problems.P5_1_TypeSetClosure
+public import LeanSpherical.Auto.Problems.P4_3_EndpointSparseDomination
+public import LeanSpherical.Auto.Problems.P3_2_CoveringNumberEndpoint
+public import LeanSpherical.Auto.Problems.P3_3_CantorSetEndpoint
+public import LeanSpherical.Auto.Problems.P3_4_LogCoveringNumberEndpoint
+public import LeanSpherical.Auto.Problems.P4_1_WeightCharacterization
+public import LeanSpherical.Auto.Problems.P7_7_TwoStepGroups
+public import LeanSpherical.Auto.Problems.P5_10_FractionalEndpoint
 public import LeanSpherical.Auto.ConvexDuality
 public import LeanSpherical.Auto.RadialFourierTransform
 public import LeanSpherical.Auto.Spherical.SphericalMaximal
@@ -29,6 +39,10 @@ public import LeanSpherical.Auto.Spherical.RSS2.GeneralSetsTheorem
 public import LeanSpherical.Auto.Spherical.RSS2.MainTheorem
 public import LeanSpherical.Auto.Spherical.RSS2.Necessary
 public import LeanSpherical.Auto.Spherical.RSS2.PropQ5
+public import LeanSpherical.Auto.Lee.CircularMaximal
+public import LeanSpherical.Auto.Problems.P7_4_HorizontalDimensionTwo
+public import LeanSpherical.Auto.HeisenbergCircular.CircleTheorem
+public import LeanSpherical.Auto.Zahl.Circles
 
 /-!
 # LeanSpherical

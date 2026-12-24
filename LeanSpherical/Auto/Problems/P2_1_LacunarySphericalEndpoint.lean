@@ -37,6 +37,9 @@ import Mathlib.Topology.MetricSpace.CoveringNumbers
 /-!
 The dyadic lacunary spherical maximal operator fails weak type `(1, 1)`
 in every dimension at least two. See `dyadicSphericalMaximal_not_weakTypeOne`.
+
+See also arXiv:2612.26394 (solved by AI on 16 December 2026). The label only records the
+date of first submission.
 -/
 
 public section
