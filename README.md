@@ -6,6 +6,7 @@ This repository contains formalizations for some of the basic Lebesgue space the
 
 Original results that have not previously appeared:
 
+* (Dec 24, 2026) Solutions to remaining problems from [Roos-Seeger '25](https://arxiv.org/abs/2511.11283): [`LeanSpherical/Auto/Problems`](https://github.com/roos-j/lean-spherical/tree/master/LeanSpherical/Auto/Problems)
 * (Dec 17, 2026) Counterexample for fractal local smoothing, Conjecture 1.6 of [BRRS '25](https://arxiv.org/abs/2501.12805): [`Auto.Problems.FractalLocalSmoothing.theorem_one`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Auto/Problems/FractalLocalSmoothing.lean#L3786-L3794)
 * (Dec 15, 2026) Counterexample for weak (1,1) boundedness of the parabolic maximal function, Remark 2.2 of [Roos-Seeger '25](https://arxiv.org/abs/2511.11283): [`Auto.Problems.ParabolicWeakEndpoint.oneSidedMaximal_not_weakTypeOne`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Auto/Problems/ParabolicWeakEndpoint.lean#L2875-L2876), [`Auto.Problems.ParabolicWeakEndpoint.symmetricMaximal_not_weakTypeOne`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Auto/Problems/ParabolicWeakEndpoint.lean#L2878-L2879)
 * (Dec 15, 2026) Counterexample for weak (1,1) boundedness of the lacunary spherical maximal function, Problem 2.1 of [Roos-Seeger '25](https://arxiv.org/abs/2511.11283): [`Auto.Problems.LacunarySphericalEndpoint.dyadicSphericalMaximal_not_weakTypeOne`](https://github.com/roos-j/lean-spherical/blob/bf88443a20179ad9a19bdffc0a6f6a2ec436af82/LeanSpherical/Auto/Problems/LacunarySphericalEndpoint.lean#L15143-L15144)
@@ -30,7 +31,6 @@ and Thm. 2 of [AHRS](https://arxiv.org/abs/1909.05389) (sharpness examples)
 * (Sep 6, 2026) Spherical maximal functions on radial functions [BRS '24](https://arxiv.org/abs/2412.09390)
 * (Dec 22, 2026) Spherical maximal functions on Heisenberg groups: [RSS '22](https://arxiv.org/abs/2103.09734)
 * (Dec 22, 2026) Spherical maximal functions on Heisenberg groups, restricted dilation sets: [RSS '23](https://arxiv.org/abs/2208.02774)
-* (Dec 24, 2026) Solutions to remaining problems from [Roos-Seeger '25](https://arxiv.org/abs/2511.11283): [`LeanSpherical/Auto/Problems`](https://github.com/roos-j/lean-spherical/tree/master/LeanSpherical/Auto/Problems)
 
 ### Palomar
 
