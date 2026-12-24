@@ -12,7 +12,7 @@ public import LeanSpherical.Auto.Spherical.SWW
 public import LeanSpherical.Auto.CalderonZygmund
 public import LeanSpherical.Auto.WhitneyDecomposition
 public import LeanSpherical.Auto.Spherical.BRRS.Basic
-public import LeanSpherical.Auto.Lee.CircularMaximal
+public import LeanSpherical.Auto.LeeCircular
 
 /-!
 # Endpoint sparse domination for spherical maximal functions
@@ -45,7 +45,7 @@ then deduces sparse domination from the affine single scale estimates near `(1/p
 (`Auto.WhitneyDecomposition.exists_whitney`).
 
 In the plane the third vertex of the single scale estimates is the point `(3/8, 5/24)`. It comes
-from Lee's estimate `Auto.Lee.CircularMaximal.circular_maximal_single_scale`.
+from Lee's estimate `Auto.LeeCircular.CircularMaximal.circular_maximal_single_scale`.
 
 For part (ii) see also arXiv:2611.25511 (solved by AI on 19 November 2026). The label only records the
 date of first submission.
@@ -10710,7 +10710,7 @@ theorem exists_piece_lee : ∃ K : ℝ, 0 ≤ K ∧ ∀ i : ℕ, 1 ≤ i → ∀
     rw [notMem_tsupport_iff_eventuallyEq]
     filter_upwards [ball_mem_nhds (0 : Euclidean 2) one_pos] with x hx
     exact bb_zero_near x (mem_ball_zero_iff.1 hx).le
-  obtain ⟨C, hC0, hC⟩ := Auto.Lee.CircularMaximal.circular_maximal_single_scale
+  obtain ⟨C, hC0, hC⟩ := Auto.LeeCircular.CircularMaximal.circular_maximal_single_scale
     (ψ := (bb 2 0 : Euclidean 2 → ℂ)) ((bb 2 0).smooth ⊤) (hasCompactSupport_bb 0) hψ0
     (b := 24 / 5) (by norm_num)
   refine ⟨C, hC0, fun i _ g => ?_⟩
@@ -10718,9 +10718,9 @@ theorem exists_piece_lee : ∃ K : ℝ, 0 ≤ K ∧ ∀ i : ℕ, 1 ≤ i → ∀
     (measurable_fractalDyadicBandpassMaximal (Icc 1 2) (bb 2 i) g).ennreal_ofReal
   have h1 := hC i g
   set P := dyadicBandpassProjection (bb 2 i) g with hP
-  have e1 : Auto.Lee.CircularMaximal.freqProj (bb 2 0 : Euclidean 2 → ℂ) i g = P := by
+  have e1 : Auto.LeeCircular.CircularMaximal.freqProj (bb 2 0 : Euclidean 2 → ℂ) i g = P := by
     rw [hP]
-    unfold Auto.Lee.CircularMaximal.freqProj dyadicBandpassProjection
+    unfold Auto.LeeCircular.CircularMaximal.freqProj dyadicBandpassProjection
     rw [SchwartzMap.fourierInv_coe]
     congr 1
     funext w

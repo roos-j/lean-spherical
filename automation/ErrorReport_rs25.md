@@ -17,7 +17,7 @@ The constant depends on the size of the parameter boxes, which are only said to 
 
 ## rs25_solutions v3, (I), p. 37 (2026-12-23T20:58:13-05:00)
 
-Route, no change to the result: the cited estimate (Z) is replaced by a direct proof of (I) from a bound for the number of tangency rectangles (`sources/planar_tangency_rs25.tex`). Proved in Lean (2026-12-23T23:01:13-05:00): `Auto/Zahl/Incidence.lean`, `volume_le_of_cinematic`.
+Route, no change to the result: the cited estimate (Z) is replaced by a direct proof of (I) from a bound for the number of tangency rectangles (`sources/planar_tangency_rs25.tex`). Proved in Lean (2026-12-23T23:01:13-05:00): `Auto/PYZIncidence.lean`, `volume_le_of_cinematic`.
 
 ## rs25_solutions v3, (H3.6), (H3.7), (H8.2), pp. 52–53, 65–66 (2026-12-23T20:58:13-05:00)
 
@@ -37,7 +37,7 @@ The bound was stated for all s in J with the tangency parameter taken over J; ne
 
 ## rs25_solutions v3, pp. 35–38 (2026-12-24T00:29:30-05:00)
 
-Route, no change to the results: in (I) the loss is δ^(-Ce) with a fixed C instead of δ^(-5e), and the separation of the family is chosen comparable to the width of the strips; the interpolation uses the decaying pair L^(8/3) → L^(24/5) from `Auto/Lee` instead of the local smoothing estimate at p = 4; squares of side 1/32 replace unit squares. No error found.
+Route, no change to the results: in (I) the loss is δ^(-Ce) with a fixed C instead of δ^(-5e), and the separation of the family is chosen comparable to the width of the strips; the interpolation uses the decaying pair L^(8/3) → L^(24/5) from `Auto/LeeCircular.lean` instead of the local smoothing estimate at p = 4; squares of side 1/32 replace unit squares. No error found.
 
 ## rs25_solutions v3, pp. 53–59, 63–64 (2026-12-24T00:50:06-05:00)
 

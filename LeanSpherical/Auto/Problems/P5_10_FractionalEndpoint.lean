@@ -8,7 +8,7 @@ module
 
 public import LeanSpherical.Auto.Spherical.AHRS.Endpoints
 public import LeanSpherical.Auto.Spherical.AHRS.TripleWaveNormalForm
-public import LeanSpherical.Auto.Lee.CircularMaximal
+public import LeanSpherical.Auto.LeeCircular
 public import LeanSpherical.Auto.RestrictedWeakType
 public import LeanSpherical.Auto.Spherical.FLLRS.Sec3SequenceBounds
 public import LeanSpherical.Auto.Problems.P4_1_WeightCharacterization
@@ -31,7 +31,7 @@ maximal functions* (arXiv:2511.11283), about the full operator
 
 The input are two sharp single scale estimates on each segment. For `d ≥ 3` they are the `L²`
 estimate and the `L² → L^{2(d+1)/(d-1)}` estimate. For `d = 2` they come from Lee's estimate
-`Auto.Lee.CircularMaximal.circular_maximal_single_scale`, interpolated with `L²`. The global
+`Auto.LeeCircular.CircularMaximal.circular_maximal_single_scale`, interpolated with `L²`. The global
 operator is then summed directly over the level sets of the input and of a dual function.
 -/
 
@@ -2339,7 +2339,7 @@ theorem ptEst_lee {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) :
     rw [notMem_tsupport_iff_eventuallyEq]
     filter_upwards [ball_mem_nhds (0 : Euclidean 2) one_pos] with x hx
     exact sym1_near x (mem_ball_zero_iff.1 hx).le
-  obtain ⟨CL, hCL0, hL⟩ := Auto.Lee.CircularMaximal.circular_maximal_single_scale
+  obtain ⟨CL, hCL0, hL⟩ := Auto.LeeCircular.CircularMaximal.circular_maximal_single_scale
     (ψ := (sym1 2 : Euclidean 2 → ℂ)) ((sym1 2).smooth ⊤) hψc hψ0 (b := 24 / 5) (by norm_num)
   set CL' : ℝ≥0∞ := ENNReal.ofReal CL with hCL'
   refine PtEst_of_schwartz two_pos one_le_two (by norm_num) hθ0 hθ1 hb1.le
@@ -2362,9 +2362,9 @@ theorem ptEst_lee {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) :
   have hY : (∫⁻ x, U F x ^ (24 / 5 : ℝ)) ^ (24 / 5 : ℝ)⁻¹ ≤
       CL' * two (-((m : ℝ) / 24)) * Nn (8 / 3) m g := by
     have h3 := hL m h
-    have e1 : Auto.Lee.CircularMaximal.freqProj (sym1 2 : Euclidean 2 → ℂ) m h = F := by
+    have e1 : Auto.LeeCircular.CircularMaximal.freqProj (sym1 2 : Euclidean 2 → ℂ) m h = F := by
       rw [e, ← scv_apply, scv_eq_bandpass]
-      unfold Auto.Lee.CircularMaximal.freqProj
+      unfold Auto.LeeCircular.CircularMaximal.freqProj
         Auto.Spherical.SphericalMaximalL2.dyadicBandpassProjection
       rw [SchwartzMap.fourierInv_coe]
       congr 1

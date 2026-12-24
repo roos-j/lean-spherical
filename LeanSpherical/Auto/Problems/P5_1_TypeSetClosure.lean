@@ -10,8 +10,8 @@ public import LeanSpherical.Definitions
 public import LeanSpherical.Auto.Spherical.RS.TypeSetCharacterization
 public import LeanSpherical.Auto.Spherical.BRRS.StrichartzFractal
 public import LeanSpherical.Auto.Spherical.PowerWeights.Basic
-public import LeanSpherical.Auto.Zahl.Circles
-public import LeanSpherical.Auto.Lee.CircularMaximal
+public import LeanSpherical.Auto.PYZIncidence
+public import LeanSpherical.Auto.LeeCircular
 import all LeanSpherical.Auto.Spherical.BRRS.Endpoints
 import all LeanSpherical.Auto.Spherical.BRRS.StrichartzFractal
 
@@ -35,9 +35,9 @@ The necessity of the criterion and the sufficiency in dimensions three and highe
 two for quasi-Assouad dimension at most one half, and at the points with `p ≤ 2`, rest on `L²`
 estimates. The remaining range in the plane, `p > 2`, combines a localized `L²` estimate with
 an incidence bound for thickened circles. The geometric input is the planar tangency estimate
-`Auto.Zahl.Incidence.volume_le_of_cinematic`, after M. Pramanik, T. Yang and J. Zahl
+`Auto.PYZIncidence.Incidence.volume_le_of_cinematic`, after M. Pramanik, T. Yang and J. Zahl
 (arXiv:2207.02259) and the combinatorial bound of A. Marcus and G. Tardos (2006), in the form
-for circles `Auto.Zahl.Circles.volume_le_of_circles`.
+for circles `Auto.PYZIncidence.Circles.volume_le_of_circles`.
 
 See also Hexagon 2612.04588 (solved by AI on 20 December 2026). The label only records the
 date of first submission.
@@ -5198,13 +5198,13 @@ open scoped Classical
 /-- The part over `[-1/2, 1/2]` of the vertical strip of half-width `w` about the upper arc of
 the circle with parameters `a`. -/
 def strip (w : ℝ) (a : ℝ × ℝ × ℝ) : Set (Euclidean 2) :=
-  {y | |y 0| ≤ 1 / 2 ∧ |Auto.Zahl.Circles.arc a (y 0) - y 1| ≤ w}
+  {y | |y 0| ≤ 1 / 2 ∧ |Auto.PYZIncidence.Circles.arc a (y 0) - y 1| ≤ w}
 
 theorem measurableSet_strip (w : ℝ) (a : ℝ × ℝ × ℝ) : MeasurableSet (strip w a) := by
   have h0 : Continuous fun y : Euclidean 2 => y 0 := PiLp.continuous_apply 2 _ 0
   have h1 : Continuous fun y : Euclidean 2 => y 1 := PiLp.continuous_apply 2 _ 1
-  have ha : Continuous (Auto.Zahl.Circles.arc a) := by
-    unfold Auto.Zahl.Circles.arc
+  have ha : Continuous (Auto.PYZIncidence.Circles.arc a) := by
+    unfold Auto.PYZIncidence.Circles.arc
     fun_prop
   refine MeasurableSet.inter ?_ ?_
   · exact (isClosed_le h0.abs continuous_const).measurableSet
@@ -5240,7 +5240,7 @@ private lemma exists_bound_I : ∃ c0 : ℝ, 0 ≤ c0 ∧ ∀ e : ℝ, 0 < e →
     ∃ C : ℝ, 0 < C ∧ ∀ (δ R μ : ℝ) (B : Finset (ℝ × ℝ × ℝ)) (g0 : ℝ × ℝ × ℝ)
       (G : Set (Euclidean 2)),
       0 < δ → δ ≤ 1 / 20 → 3 * δ ≤ R → R ≤ 1000 → 1 ≤ μ →
-      (∀ a ∈ B, Auto.Zahl.Circles.InBox a) → (∀ a ∈ B, dist a g0 ≤ R) →
+      (∀ a ∈ B, Auto.PYZIncidence.Circles.InBox a) → (∀ a ∈ B, dist a g0 ≤ R) →
       (∀ a ∈ B, ∀ b ∈ B, a ≠ b → 3 * δ ≤ dist a b) → MeasurableSet G →
       (∀ y ∈ G, |y 0| ≤ 1 / 2 ∧
         (3 * δ / 2) ^ e * μ ≤ (B.filter fun a => y ∈ strip (3 * δ) a).card ∧
@@ -5250,7 +5250,7 @@ private lemma exists_bound_I : ∃ c0 : ℝ, 0 ≤ c0 ∧ ∀ e : ℝ, 0 < e →
           1000 * (l / R) ^ e * (B.filter fun a => y ∈ strip (3 * δ) a).card) →
       volume G ≤ ENNReal.ofReal (C * δ ^ (-(c0 * e)) * δ ^ (3 / 2 : ℝ) * R ^ (-(1 / 2) : ℝ) *
         (B.card : ℝ) ^ (3 / 2 : ℝ) * μ ^ (-(3 / 2) : ℝ)) := by
-  obtain ⟨C0, hmain⟩ := Auto.Zahl.Circles.volume_le_of_circles
+  obtain ⟨C0, hmain⟩ := Auto.PYZIncidence.Circles.volume_le_of_circles
   refine ⟨max C0 0 + 3, by positivity, fun e he he' => ?_⟩
   obtain ⟨C, hC, hmain⟩ := hmain e he (by linarith)
   obtain ⟨CN, hCN, hcount⟩ := exists_count_le he
@@ -5366,13 +5366,13 @@ private lemma exists_bound_I : ∃ c0 : ℝ, 0 ≤ c0 ∧ ∀ e : ℝ, 0 < e →
     have hvol : volume (S i) = volume (ψ ⁻¹' S i) :=
       (hψmp.measure_preimage hSm.nullMeasurableSet).symm
     have hfil : ∀ z : ℝ × ℝ, |z.1| ≤ 1 / 2 →
-        (B.filter fun a => |Auto.Zahl.Circles.arc a z.1 - z.2| ≤ δ') =
+        (B.filter fun a => |Auto.PYZIncidence.Circles.arc a z.1 - z.2| ≤ δ') =
           B.filter fun a => ψ z ∈ strip δ' a := by
       intro z hz
       refine Finset.filter_congr fun a _ => ?_
       have e0 : (ψ z) 0 = z.1 := by simp [hψ]
       have e1 : (ψ z) 1 = z.2 := by simp [hψ]
-      change _ ↔ |(ψ z) 0| ≤ 1 / 2 ∧ |Auto.Zahl.Circles.arc a ((ψ z) 0) - (ψ z) 1| ≤ δ'
+      change _ ↔ |(ψ z) 0| ≤ 1 / 2 ∧ |Auto.PYZIncidence.Circles.arc a ((ψ z) 0) - (ψ z) 1| ≤ δ'
       rw [e0, e1]
       exact ⟨fun h => ⟨hz, h⟩, fun h => h.2⟩
     have hz12 : ∀ z ∈ ψ ⁻¹' S i, |z.1| ≤ 1 / 2 := by
@@ -5503,7 +5503,8 @@ private lemma exists_bound_II {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2) (hEne :
     ∃ C : ℝ, 0 < C ∧ ∀ (δ R μ : ℝ) (B : Finset (ℝ × ℝ × ℝ)) (g0 : ℝ × ℝ × ℝ)
       (G : Set (Euclidean 2)),
       0 < δ → δ ≤ 1 / 20 → 3 * δ ≤ R → 1 ≤ μ →
-      (∀ a ∈ B, Auto.Zahl.Circles.InBox a) → (∀ a ∈ B, a.2.2 ∈ E) → (∀ a ∈ B, dist a g0 ≤ R) →
+      (∀ a ∈ B, Auto.PYZIncidence.Circles.InBox a) → (∀ a ∈ B, a.2.2 ∈ E) →
+        (∀ a ∈ B, dist a g0 ≤ R) →
       (∀ a ∈ B, ∀ b ∈ B, a ≠ b → 3 * δ ≤ max |a.1 - b.1| |a.2.1 - b.2.1|) → MeasurableSet G →
       (∀ y ∈ G, |y 0| ≤ 1 / 2 ∧
         (3 * δ / 2) ^ e * μ ≤ (B.filter fun a => y ∈ strip (3 * δ) a).card) →
@@ -5619,7 +5620,7 @@ private lemma exists_bound_II {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2) (hEne :
     have hsub : K ∩ strip (3 * δ) a ⊆ annulus x a.2.2 (6 * δ) ∩ K := by
       rintro y ⟨hyK, hy0, hy1⟩
       refine ⟨?_, hyK⟩
-      set z : Euclidean 2 := !₂[y 0, Auto.Zahl.Circles.arc a (y 0)] with hz
+      set z : Euclidean 2 := !₂[y 0, Auto.PYZIncidence.Circles.arc a (y 0)] with hz
       set xa : Euclidean 2 := !₂[a.1, a.2.1] with hxa
       have ht := (hbox a ha).2.2
       have hw : |y 0 - a.1| ≤ 1 := by
@@ -5633,13 +5634,13 @@ private lemma exists_bound_II {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2) (hEne :
         rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
         have e0 : (z - xa) 0 = y 0 - a.1 := by simp [hz, hxa]
         have e1 : (z - xa) 1 = Real.sqrt (a.2.2 ^ 2 - (y 0 - a.1) ^ 2) := by
-          simp [hz, hxa, Auto.Zahl.Circles.arc]
+          simp [hz, hxa, Auto.PYZIncidence.Circles.arc]
         rw [e0, e1, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs,
           Real.sq_sqrt (by linarith), add_sub_cancel, Real.sqrt_sq (by linarith [ht.1])]
       have hyz : ‖y - z‖ ≤ 3 * δ := by
         rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
         have e0 : (y - z) 0 = 0 := by simp [hz]
-        have e1 : (y - z) 1 = y 1 - Auto.Zahl.Circles.arc a (y 0) := by simp [hz]
+        have e1 : (y - z) 1 = y 1 - Auto.PYZIncidence.Circles.arc a (y 0) := by simp [hz]
         rw [e0, e1, norm_zero, zero_pow two_ne_zero, zero_add, Real.sqrt_sq (norm_nonneg _),
           Real.norm_eq_abs, abs_sub_comm]
         exact hy1
@@ -5972,8 +5973,8 @@ private lemma sum_card_cell_le (A : Finset (ℝ × ℝ × ℝ)) (K : Finset (ℤ
   refine le_trans (Finset.card_le_card hsub) (le_of_eq ?_)
   rw [Finset.card_product, Finset.card_product, hcard, hcard, hcard]
 
-private lemma dist_le_one_of_inBox {a b : ℝ × ℝ × ℝ} (ha : Auto.Zahl.Circles.InBox a)
-    (hb : Auto.Zahl.Circles.InBox b) : dist a b ≤ 1 := by
+private lemma dist_le_one_of_inBox {a b : ℝ × ℝ × ℝ} (ha : Auto.PYZIncidence.Circles.InBox a)
+    (hb : Auto.PYZIncidence.Circles.InBox b) : dist a b ≤ 1 := by
   obtain ⟨a1, a2, a3⟩ := ha
   obtain ⟨b1, b2, b3⟩ := hb
   have c1 := abs_le.mp a1
@@ -5993,7 +5994,7 @@ private lemma exists_level_bound_circles {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ)
     ∃ c1 : ℝ, 0 ≤ c1 ∧ ∀ e : ℝ, 0 < e → e < 1 / 40 →
     ∃ C : ℝ, 0 < C ∧ ∀ (δ μ : ℝ) (A : Finset (ℝ × ℝ × ℝ)),
       0 < δ → δ ≤ 1 / 20 → 1 ≤ μ →
-      (∀ a ∈ A, Auto.Zahl.Circles.InBox a) → (∀ a ∈ A, a.2.2 ∈ E) →
+      (∀ a ∈ A, Auto.PYZIncidence.Circles.InBox a) → (∀ a ∈ A, a.2.2 ∈ E) →
       (∀ a ∈ A, ∀ b ∈ A, a ≠ b → 3 * δ ≤ max |a.1 - b.1| |a.2.1 - b.2.1|) →
       volume {y : Euclidean 2 | |y 0| ≤ 1 / 2 ∧ μ ≤ ((through A δ y).card : ℝ) ∧
           ((through A δ y).card : ℝ) < 2 * μ} ≤
@@ -6412,7 +6413,7 @@ private lemma topAnnulus_subset_strip {x : Euclidean 2} {t δ : ℝ} (hx0 : |x 0
   have hsq : ‖y - x‖ = Real.sqrt ((y 0 - x 0) ^ 2 + (y 1 - x 1) ^ 2) := by
     rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
     simp
-  refine Auto.Zahl.Circles.abs_arc_sub_le (a := (x 0, x 1, t)) (y := (y 0, y 1))
+  refine Auto.PYZIncidence.Circles.abs_arc_sub_le (a := (x 0, x 1, t)) (y := (y 0, y 1))
     ⟨hx0, hx1, ht⟩ (hy0.trans (by norm_num)) h3 (by linarith) ?_
   show |Real.sqrt ((y 0 - x 0) ^ 2 + (y 1 - x 1) ^ 2) - t| ≤ δ
   rw [← hsq]
@@ -6681,7 +6682,7 @@ private lemma exists_restricted_weak {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2) 
   set R : ℝ := K0 * δ ^ (-ε) * f ^ u * δ ^ (1 - 2 * v) * m ^ (1 - v) with hR
   have hR0 : 0 ≤ R := by positivity
   have hkey : m * (lam * δ) ≤ R := by
-    have hbox : ∀ a ∈ A, Auto.Zahl.Circles.InBox a ∧ a.2.2 ∈ E := by
+    have hbox : ∀ a ∈ A, Auto.PYZIncidence.Circles.InBox a ∧ a.2.2 ∈ E := by
       intro a ha
       obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp ha
       have h := hPΩ x hx
@@ -8983,7 +8984,7 @@ private lemma nu_le_max {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2) (hEne : E.Non
     _ = 3 * (r : ℝ) ^ (-m) := by rw [e]; ring
 
 /-- The decaying estimate for the circular maximal operator, from
-`Auto.Lee.CircularMaximal.circular_maximal_single_scale`. -/
+`Auto.LeeCircular.CircularMaximal.circular_maximal_single_scale`. -/
 private lemma exists_decay_estimate {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2)
     (φ : SchwartzMap (Euclidean 2) ℂ) (h1 : ∀ ξ, ‖ξ‖ ≤ 1 → φ ξ = 1)
     (h0 : ∀ ξ, 2 ≤ ‖ξ‖ → φ ξ = 0) :
@@ -9021,7 +9022,8 @@ private lemma exists_decay_estimate {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2)
     rw [notMem_tsupport_iff_eventuallyEq]
     filter_upwards [Metric.ball_mem_nhds (0 : Euclidean 2) one_pos] with ξ hξ
     exact hnear ξ (mem_ball_zero_iff.mp hξ)
-  obtain ⟨C, hC0, hC⟩ := Auto.Lee.CircularMaximal.circular_maximal_single_scale hsmooth hc hz
+  obtain ⟨C, hC0, hC⟩ := Auto.LeeCircular.CircularMaximal.circular_maximal_single_scale
+    hsmooth hc hz
     (b := 24 / 5) (by norm_num)
   refine ⟨C + 1, by linarith, fun j f => ?_⟩
   have h := hC j f
@@ -9029,15 +9031,15 @@ private lemma exists_decay_estimate {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2)
   have e2 : (j : ℝ) * (1 - 5 / (24 / 5)) = (j : ℝ) * (-(1 / 24)) := by norm_num
   rw [e1, e2] at h
   -- the frequency projection is the annular projection
-  have hproj : Auto.Lee.CircularMaximal.freqProj ψ j f =
+  have hproj : Auto.LeeCircular.CircularMaximal.freqProj ψ j f =
       (dyadicBandpassProjection (absoluteDyadicBandpass φ h1 h0 j) f : Euclidean 2 → ℂ) := by
-    unfold Auto.Lee.CircularMaximal.freqProj dyadicBandpassProjection
+    unfold Auto.LeeCircular.CircularMaximal.freqProj dyadicBandpassProjection
     rw [SchwartzMap.fourierInv_coe]
     congr 1
     funext w
     rw [SchwartzMap.smulLeftCLM_apply_apply
       (absoluteDyadicBandpass φ h1 h0 j).hasTemperateGrowth, smul_eq_mul]
-    unfold Auto.Lee.CircularMaximal.lpsym
+    unfold Auto.LeeCircular.CircularMaximal.lpsym
     rw [absoluteDyadicBandpass_eq_levelZero_scaled φ h1 h0 j w]
     rfl
   set g := fractalDyadicBandpassMaximal 2 E (absoluteDyadicBandpass φ h1 h0 j) f with hg
@@ -9045,7 +9047,8 @@ private lemma exists_decay_estimate {E : Set ℝ} (hE : E ⊆ Icc (1 : ℝ) 2)
     (measurable_fractalSphericalMaximalReal E _).aestronglyMeasurable
   have hle : eLpNorm g (ENNReal.ofReal (24 / 5)) volume ≤
       (∫⁻ x, (⨆ t ∈ Icc (1 : ℝ) 2, ‖_root_.Spherical.sphericalAverage t
-        (Auto.Lee.CircularMaximal.freqProj ψ j f) x‖ₑ) ^ (24 / 5 : ℝ)) ^ (1 / (24 / 5 : ℝ)) := by
+        (Auto.LeeCircular.CircularMaximal.freqProj ψ j f) x‖ₑ) ^ (24 / 5 : ℝ)) ^
+          (1 / (24 / 5 : ℝ)) := by
     rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.2 (by norm_num)).ne'
       ENNReal.ofReal_ne_top hgm, ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 24 / 5)]
     refine ENNReal.rpow_le_rpow (lintegral_mono fun x => ?_) (by norm_num)

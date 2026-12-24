@@ -27,6 +27,6 @@ Numbering as in `sources/rs25.tex`. Last update 2026-12-24T01:02:39-05:00.
 
 | Theorem | Used in | Rests on | Lean |
 |---|---|---|---|
-| Lee, circular maximal function at a single scale | Remark 5.10 and Problem 4.3 (i), d = 2 | bilinear cone estimate in 2+1 dimensions with some exponent below 4, epsilon removal | complete: `Auto/Lee/CircularMaximal.lean`, all b > 14/3 |
-| Zahl, arXiv:2307.05894, Prop. 4.4 with k = 2 | 5.1/5.4, d = 2 | polynomial partitioning, components of real varieties, volume of neighbourhoods of varieties, effective cylindrical decomposition | not used; replaced by lens counting (`sources/planar_tangency_rs25.tex`), complete: `Auto/Zahl/Incidence.lean`, `Auto/Zahl/Circles.lean` |
+| Lee, circular maximal function at a single scale | Remark 5.10 and Problem 4.3 (i), d = 2 | bilinear cone estimate in 2+1 dimensions with some exponent below 4, epsilon removal | complete: `Auto/LeeCircular.lean`, all b > 14/3 |
+| Zahl, arXiv:2307.05894, Prop. 4.4 with k = 2 | 5.1/5.4, d = 2 | polynomial partitioning, components of real varieties, volume of neighbourhoods of varieties, effective cylindrical decomposition | not used; replaced by lens counting (`sources/planar_tangency_rs25.tex`), complete: `Auto/PYZIncidence.lean` |
 | Circular maximal theorem on the first Heisenberg group | 7.4; 7.7 for d = 2 | square function estimate for the cone (Guth–Wang–Zhang, arXiv:1909.10693), complete, by superorthogonality (arXiv:2609.13105), multilinear restriction in dimension 4 (Bennett–Carbery–Tao), complete in `Auto/HeisenbergCircular/MultilinearRestriction.lean` | complete: `Auto/HeisenbergCircular/CircleTheorem.lean`, `circular_maximal_heisenberg` |

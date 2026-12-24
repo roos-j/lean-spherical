@@ -90,3 +90,7 @@ The user asks to formalize everything that is still missing (raw prompt of the s
 2026-12-24T03:40:09-05:00: the missing parts of 7.1 and 7.7 are complete; full `lake build` succeeds.
 
 2026-12-24T03:44:20-05:00: by decision of the user the range 2d/(d-1) ≤ p < ∞ of 8.1 (p. 79) is not in scope. The scope of 8.1 is the counterexample for 2 < p < 2d/(d-1) and the case p = 2, both complete. Work on local smoothing continues on the separate branch `local-smoothing`. No step is open here.
+
+2026-12-24T04:07:33-05:00: on request of the user the folder `Auto/Lee/` is merged into the single file `LeanSpherical/Auto/LeeCircular.lean`, namespace `Auto.LeeCircular`; earlier references to `Auto/Lee/` mean this file. Statements unchanged, compared by script.
+
+2026-12-24T04:40:28-05:00: on request of the user the folder `Auto/Zahl/` is merged into the single file `LeanSpherical/Auto/PYZIncidence.lean`, namespace `Auto.PYZIncidence`; earlier references to `Auto/Zahl/` mean this file. Statements unchanged, compared by script.

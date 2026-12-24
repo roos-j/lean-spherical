@@ -39,10 +39,10 @@ public import LeanSpherical.Auto.Spherical.RSS2.GeneralSetsTheorem
 public import LeanSpherical.Auto.Spherical.RSS2.MainTheorem
 public import LeanSpherical.Auto.Spherical.RSS2.Necessary
 public import LeanSpherical.Auto.Spherical.RSS2.PropQ5
-public import LeanSpherical.Auto.Lee.CircularMaximal
+public import LeanSpherical.Auto.LeeCircular
 public import LeanSpherical.Auto.Problems.P7_4_HorizontalDimensionTwo
 public import LeanSpherical.Auto.HeisenbergCircular.CircleTheorem
-public import LeanSpherical.Auto.Zahl.Circles
+public import LeanSpherical.Auto.PYZIncidence
 
 /-!
 # LeanSpherical
