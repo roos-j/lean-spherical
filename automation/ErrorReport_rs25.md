@@ -42,3 +42,7 @@ Route, no change to the results: in (I) the loss is δ^(-Ce) with a fixed C inst
 ## rs25_solutions v3, pp. 53–59, 63–64 (2026-12-24T00:50:06-05:00)
 
 Route, no change to the results: the interval for q is enlarged to [1/12, 11/5] in the iteration and in the incidence argument, since each step widens it slightly; the bound in (H4.5) is δ^(3/20) instead of δ^(1/4), which suffices; (H3.2) is proved on the unit box and carried to bounded sets by finitely many translations, so that the exponent does not depend on the set. No error found.
+
+## rs25_solutions v3, p. 43 (2026-12-24T03:26:24-05:00)
+
+Statements for measurable inputs (7.1): for an arbitrary set V the maximal function of a measurable input need not be measurable. The bounds are stated for a measurable majorant, i.e. for the outer norm, as in the source. No error found.

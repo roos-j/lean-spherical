@@ -78,3 +78,15 @@ Implementation choice, not a user instruction: for 5.1/5.4, d = 2, estimate (I) 
 ## 5.1, 5.4, 7.4, 7.7 (2026-12-24)
 
 2026-12-24T00:53:25-05:00: the hypothesis `LocalFourthMoment` is removed; 5.1/5.4 and 7.7 are proved for all d ≥ 2, and 7.4 is complete. Statements compared with the source; axioms propext, Classical.choice, Quot.sound. 2026-12-24T01:02:39-05:00: full `lake build` succeeds (9173 jobs, no errors, no placeholders); all 5759 theorems in Auto/Problems, Auto/HeisenbergCircular, Auto/Zahl and Auto/Lee use only these axioms. No step is open. Not formalized: 7.7, remark on higher step (p. 75); 8.1 for p ≥ 2d/(d-1); in 7.1 the sharpness example with dyadic dilates and the off-diagonal and weighted bounds for measurable inputs.
+
+## Remaining parts (2026-12-24T03:10:51-05:00)
+
+The user asks to copy an existing formalization of the full local smoothing estimate into the repository, if possible, and to formalize everything that is still missing (raw prompt of the same time in `automation/raw.md`):
+
+- 8.1, 2d/(d-1) ≤ p < ∞ (p. 79), from the copied local smoothing theorem. The copy goes to `LeanSpherical/Auto/LocalSmoothing/`, namespace `Auto.LocalSmoothing`; the source is named only in the module docstring of its main file.
+- 7.7, higher step (p. 75): necessity of p > d/(d-1) on stratified groups.
+- 7.1: sharpness example with dyadic dilates (p. 46); L^r to L^q, weighted and sparse bounds for measurable inputs (p. 43).
+
+2026-12-24T03:17:04-05:00: the copied local smoothing development is to be consolidated into much fewer files, hard limit 100, all in `LeanSpherical/Auto/LocalSmoothing/`; main file `Main.lean` there.
+
+2026-12-24T03:40:09-05:00: the missing parts of 7.1 and 7.7 are complete; full `lake build` succeeds. Open: 8.1 for 2d/(d-1) ≤ p < ∞.

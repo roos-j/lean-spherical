@@ -31,6 +31,8 @@ normalized shell is covered by at most `CV h^(-β)` balls of radius `h`, `0 < h 
   (`L^p(|x|^α)` for `r < p < q`, `-d(1 - p/q) < α < d(p/r - 1)`).
 * `sharpness`: for `0 < β ≤ 1` there is a set with these properties such that `T` is unbounded on
   `L^p` for all `1 ≤ p < 1 + β/(d - 1)`. (For `β = 0` this range is empty.)
+  `sharpness_accumulating`: the set can moreover be chosen invariant under all dyadic dilations,
+  so that the radii accumulate at zero.
 * `aperture_necessary`: a sparse bound `Sp(r, s)` with `1/r + 1/s > 1` forces bounded aperture.
   `aperture_not_sufficient`: bounded aperture alone gives no `L^p` bound, `p < ∞`.
 * `sparse_test`: for arbitrary `V` and `1 ≤ r, s` with `1/r + 1/s > 1`, `T ∈ Sp(r, s)` if and only
@@ -42,9 +44,19 @@ normalized shell is covered by at most `CV h^(-β)` balls of radius `h`, `0 < h 
 
 The estimates for the sphere and the helix are derived from a common argument for a parametrised
 compact surface `Surf d` with a cap bound and Fourier decay of the surface measure. The bounds
-are stated for compactly supported continuous inputs, and `sup_bound` for bounded ones.
-`lp_bound_measurable` and `helix_lp_bound_measurable` give the `L^p` bounds for the positive
-averages of all nonnegative measurable functions.
+above are stated for compactly supported continuous inputs, and `sup_bound` for bounded ones.
+
+For the maximal function of the positive averages (`supAvg V`, and `helixSupAvg V` for the helix):
+since it need not be measurable for arbitrary `V`, each bound is stated for a measurable majorant
+`G` of it, so that it controls the outer norm (`lp_bound_outer` and `helix_lp_bound_outer` are the
+forms of the `L^p` bounds with majorant).
+
+* all nonnegative measurable inputs: `lp_bound_measurable`, `shell_bound_measurable`,
+  `weighted_bound_measurable`, `power_weight_bound_measurable`, and `helix_lp_bound_measurable`,
+  `helix_shell_bound_measurable`, `helix_weighted_bound_measurable`,
+  `helix_power_weight_bound_measurable`;
+* sparse bounds for bounded measurable `f`, `g` with compact support:
+  `sparse_bound_sphere_measurable` and `helix_sparse_bound_measurable`.
 
 For Lipschitz graphs see also Hexagon 2612.04617 (solved by AI on 20 December 2026). The label only records the
 date of first submission.
@@ -7793,20 +7805,17 @@ lemma cantor_lower (hd : 2 ≤ d) {ρ : ℝ} (hρ0 : 0 < ρ) (hρ2 : ρ ≤ 1 / 
   push_cast
   ring
 
-/-- **Sharpness of the diagonal threshold.** For `0 < β ≤ 1` there is `V` with zero aperture whose
-normalised shells satisfy the covering hypothesis with exponent `β`, and for which `T` is unbounded
-on `L^p` for all `1 ≤ p < 1 + β/(d-1)`. -/
-theorem sharpness (hd : 2 ≤ d) {β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1) :
-    ∃ V : Set ((ℝ^d) × ℝ), Aperture V 0 ∧ Covering V β 2 ∧
-      ∀ p : ℝ, 1 ≤ p → p < 1 + β / ((d : ℝ) - 1) → ¬ LpBounded (maximalOp V) p := by
+/-- The Cantor set of radii in `[1, 2)` with zero shifts gives an unbounded operator. -/
+lemma not_lpBounded_cantorV (hd : 2 ≤ d) {β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1) (p : ℝ) (hp1 : 1 ≤ p)
+    (hp : p < 1 + β / ((d : ℝ) - 1)) :
+    ¬ LpBounded (maximalOp (cantorV d ((2 : ℝ) ^ (-(1 / β))))) p := by
   set ρ : ℝ := (2 : ℝ) ^ (-(1 / β)) with hρ
   have hρ0 : 0 < ρ := Real.rpow_pos_of_pos two_pos _
   have hρ2 : ρ ≤ 1 / 2 := by
     have h1 : (1 : ℝ) ≤ 1 / β := by rw [le_div_iff₀ hβ]; linarith
     rw [hρ, one_div (2 : ℝ), ← Real.rpow_neg_one]
     exact Real.rpow_le_rpow_of_exponent_le one_le_two (by linarith)
-  refine ⟨cantorV d ρ, aperture_cantorV hρ0 (by linarith), covering_cantorV hβ hβ1,
-    fun p hp1 hp ⟨C, hC, hbd⟩ => ?_⟩
+  rintro ⟨C, hC, hbd⟩
   have hd0 : 0 < d := by lia
   have hp0 : 0 < p := by linarith
   have hd1 : (0 : ℝ) < (d : ℝ) - 1 := by
@@ -7857,6 +7866,18 @@ theorem sharpness (hd : 2 ≤ d) {β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1) :
   have h1 : 1 < ρ ^ γ := Real.one_lt_rpow_of_pos_of_lt_one_of_neg hρ0 (by linarith) hγ0
   obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt K h1
   exact absurd (hkey j) (not_le.2 hj)
+
+/-- **Sharpness of the diagonal threshold.** For `0 < β ≤ 1` there is `V` with zero aperture whose
+normalised shells satisfy the covering hypothesis with exponent `β`, and for which `T` is unbounded
+on `L^p` for all `1 ≤ p < 1 + β/(d-1)`. -/
+theorem sharpness (hd : 2 ≤ d) {β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1) :
+    ∃ V : Set ((ℝ^d) × ℝ), Aperture V 0 ∧ Covering V β 2 ∧
+      ∀ p : ℝ, 1 ≤ p → p < 1 + β / ((d : ℝ) - 1) → ¬ LpBounded (maximalOp V) p := by
+  have hρ : (0 : ℝ) < (2 : ℝ) ^ (-(1 / β)) := Real.rpow_pos_of_pos two_pos _
+  have hρ1 : (2 : ℝ) ^ (-(1 / β)) ≤ 1 :=
+    (Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (neg_neg_of_pos (one_div_pos.2 hβ))).le
+  exact ⟨_, aperture_cantorV hρ hρ1, covering_cantorV hβ hβ1,
+    not_lpBounded_cantorV hd hβ hβ1⟩
 
 /-! ## A bounded aperture alone is not sufficient -/
 
@@ -12476,22 +12497,136 @@ lemma supOp_ofReal (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {v : ℝ^d → ℝ≥
     ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun _ => NNReal.coe_nonneg _)]
   simp only [ENNReal.ofReal_coe_nnreal]
 
-/-- An `L^p` bound on continuous compactly supported inputs gives the integral inequality for
-the positive averages of every nonnegative lower semicontinuous function. -/
-lemma lintegral_supPos_lsc (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {p : ℝ} (hp : 0 < p) {C : ℝ≥0∞}
-    (hC : ∀ f : ℝ^d → ℂ, Continuous f → HasCompactSupport f →
-      eLpNorm (supOp S V f) (ENNReal.ofReal p) volume ≤ C * eLpNorm f (ENNReal.ofReal p) volume)
-    {u : ℝ^d → ℝ≥0∞} (hu : LowerSemicontinuous u) :
-    Measurable (supPos S V u) ∧ ∫⁻ x, supPos S V u x ^ p ≤ C ^ p * ∫⁻ x, u x ^ p := by
+end PartMeas
+
+section PartMoreMeas
+
+open MeasureTheory Set Metric Filter
+open Auto.Problems.EndpointSparseDomination (DCube shiftedCube Sp sparseForm maxSparseForm
+  sparseConstant avgP IsSparse)
+open Auto.Problems.WeightCharacterization (maximalOp supAvg exists_monotone_cc)
+open _root_.Spherical (unitSphere unitSphereMeasure)
+open scoped _root_.Spherical ENNReal NNReal Topology Classical
+
+variable {d : ℕ}
+
+/-! ## Exponent arithmetic -/
+
+lemma weight_s_pos {r q : ℝ} (h1r : 1 < r) (hrq : r < q) : 0 < q / (q - 1) :=
+  div_pos (by linarith) (by linarith)
+
+lemma weight_exp_le {p r q v : ℝ} (h1r : 1 < r) (hrq : r < q) (hrp : r < p)
+    (hsv : q / (q - 1) < v) (hvp : v < p / (p - 1)) :
+    p * (v - q / (q - 1)) ≤ q / (q - 1) * v := by
+  have hs : 1 < q / (q - 1) := by
+    rw [one_lt_div (by linarith)]; linarith
+  rw [lt_div_iff₀ (by linarith)] at hvp
+  have h1 : 0 ≤ (p + v) * (q / (q - 1) - 1) := mul_nonneg (by linarith) (by linarith)
+  nlinarith
+
+lemma power_exp_gt {D p q α : ℝ} (hD : 0 ≤ D) (hp : 0 < p) (hq : 0 < q)
+    (hα : -D * (1 - p / q) < α) : -D < α := by
+  have h : 0 ≤ D * (p / q) := mul_nonneg hD (div_pos hp hq).le
+  linarith
+
+lemma sparse_exp {r q : ℝ} (h1r : 1 < r) (hrq : r < q) :
+    1 < (r + q) / 2 ∧ r < (r + q) / 2 ∧
+      q / (q - 1) < (r + q) / 2 / ((r + q) / 2 - 1) := by
+  refine ⟨by linarith, by linarith, ?_⟩
+  rw [div_lt_div_iff₀ (by linarith) (by linarith)]
+  nlinarith
+
+/-! ## Sharpness with accumulation of radii at zero -/
+
+/-- **Sharpness of the diagonal threshold, invariant under dyadic dilations.** For `0 < β ≤ 1`
+there is `V` with zero aperture, invariant under `(u,t) ↦ (2^k u, 2^k t)` for all integers `k` (so
+that the radii accumulate at zero), whose normalised shells satisfy the covering hypothesis with
+exponent `β`, and for which `T` is unbounded on `L^p` for all `1 ≤ p < 1 + β/(d-1)`. -/
+theorem sharpness_accumulating (hd : 2 ≤ d) {β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1) :
+    ∃ V : Set ((ℝ^d) × ℝ),
+      (∀ k : ℤ, (fun z : (ℝ^d) × ℝ => (2 : ℝ) ^ k • z) '' V = V) ∧
+      Aperture V 0 ∧ Covering V β 2 ∧
+      ∀ p : ℝ, 1 ≤ p → p < 1 + β / ((d : ℝ) - 1) → ¬ LpBounded (maximalOp V) p := by
+  set ρ : ℝ := (2 : ℝ) ^ (-(1 / β)) with hρ
+  have hρ0 : 0 < ρ := Real.rpow_pos_of_pos two_pos _
+  have hρ1 : ρ ≤ 1 :=
+    (Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (neg_neg_of_pos (one_div_pos.2 hβ))).le
+  set E : Set ((ℝ^d) × ℝ) := cantorV d ρ with hE
+  set V : Set ((ℝ^d) × ℝ) := {z | ∃ j : ℤ, ∃ y ∈ E, z = (2 : ℝ) ^ j • y} with hV
+  have hrad : ∀ y ∈ E, 1 ≤ y.2 ∧ y.2 < 2 := by
+    rintro y ⟨l, rfl⟩
+    exact cantorV_radius hρ0 hρ1 l
+  have hsmul : ∀ (i j : ℤ) (y : (ℝ^d) × ℝ),
+      (2 : ℝ) ^ i • (2 : ℝ) ^ j • y = (2 : ℝ) ^ (i + j) • y := fun i j y => by
+    rw [smul_smul, zpow_add₀ (two_ne_zero' ℝ)]
+  refine ⟨V, fun k => ?_, ?_, ?_, fun p hp1 hp hb => ?_⟩
+  · refine Subset.antisymm ?_ ?_
+    · rintro _ ⟨z, ⟨j, y, hy, rfl⟩, rfl⟩
+      exact ⟨k + j, y, hy, hsmul k j y⟩
+    · rintro _ ⟨j, y, hy, rfl⟩
+      refine ⟨(2 : ℝ) ^ (j - k) • y, ⟨j - k, y, hy, rfl⟩, ?_⟩
+      change (2 : ℝ) ^ k • (2 : ℝ) ^ (j - k) • y = _
+      rw [hsmul, add_sub_cancel]
+  · rintro _ ⟨j, y, hy, rfl⟩
+    have h := aperture_cantorV (d := d) hρ0 hρ1 y hy
+    have h2 : (0 : ℝ) < 2 ^ j := zpow_pos two_pos _
+    refine ⟨?_, ?_⟩
+    · rw [Prod.smul_snd, smul_eq_mul]
+      exact mul_pos h2 h.1
+    · have h0 : y.1 = 0 := norm_le_zero_iff.1 (by simpa using h.2)
+      simp [h0]
+  · intro k h hh hh1
+    obtain ⟨F, hF, hcov⟩ := covering_cantorV (d := d) hβ hβ1 0 h hh hh1
+    refine ⟨F, hF, Subset.trans ?_ hcov⟩
+    rintro _ ⟨z, ⟨⟨j, y, hy, rfl⟩, hz1, hz2⟩, rfl⟩
+    have hy' := hrad y hy
+    rw [Prod.smul_snd, smul_eq_mul] at hz1 hz2
+    have h2 : (0 : ℝ) < 2 ^ j := zpow_pos two_pos _
+    have hjk : j = k := by
+      have a1 : (2 : ℝ) ^ k < 2 ^ (j + 1) := by
+        refine hz1.trans_lt ?_
+        rw [zpow_add_one₀ (two_ne_zero' ℝ)]
+        exact mul_lt_mul_of_pos_left hy'.2 h2
+      have a2 : (2 : ℝ) ^ j < 2 ^ (k + 1) :=
+        lt_of_le_of_lt (le_mul_of_one_le_right h2.le hy'.1) hz2
+      have b1 := (zpow_lt_zpow_iff_right₀ (one_lt_two (α := ℝ))).1 a1
+      have b2 := (zpow_lt_zpow_iff_right₀ (one_lt_two (α := ℝ))).1 a2
+      lia
+    have e : ((2 : ℝ) ^ k)⁻¹ • (2 : ℝ) ^ j • y = y := by
+      rw [hjk, inv_smul_smul₀ (zpow_ne_zero k (two_ne_zero' ℝ))]
+    refine ⟨y, ⟨hy, ?_, ?_⟩, ?_⟩
+    · rw [zpow_zero]; exact hy'.1
+    · simpa using hy'.2
+    · change ((2 : ℝ) ^ (0 : ℤ))⁻¹ • y = ((2 : ℝ) ^ k)⁻¹ • (2 : ℝ) ^ j • y
+      rw [e, zpow_zero, inv_one, one_smul]
+  · have hsub : E ⊆ V := fun y hy => ⟨0, y, hy, by rw [zpow_zero, one_smul]⟩
+    refine not_lpBounded_cantorV hd hβ hβ1 p hp1 hp ?_
+    obtain ⟨C, hC, h⟩ := hb
+    refine ⟨C, hC, fun f hfc hfs => le_trans (eLpNorm_mono_enorm ?_ fun x => ?_) (h f hfc hfs)⟩
+    · exact (measurable_supOp_cc (sph d (by omega)) E hfc hfs).aestronglyMeasurable
+    simp only [enorm_eq_self]
+    exact biSup_mono fun z hz => hsub hz
+
+/-! ## Weighted and two exponent bounds for all nonnegative measurable functions -/
+
+/-- The positive averages of a lower semicontinuous function are an increasing limit of the maximal
+operator applied to continuous compactly supported functions below it. -/
+lemma exists_cc_supPos (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {u : ℝ^d → ℝ≥0∞}
+    (hu : LowerSemicontinuous u) :
+    ∃ f : ℕ → ℝ^d → ℂ, (∀ k, Continuous (f k)) ∧ (∀ k, HasCompactSupport (f k)) ∧
+      (∀ k x, ‖f k x‖ₑ ≤ u x) ∧ (Monotone fun k x => supOp S V (f k) x) ∧
+      ∀ x, supPos S V u x = ⨆ k, supOp S V (f k) x := by
   obtain ⟨v, hvc, hvs, hvm, hvu⟩ := exists_monotone_cc hu
   set f : ℕ → ℝ^d → ℂ := fun k y => ((v k y : ℝ) : ℂ) with hf
-  have hfc : ∀ k, Continuous (f k) := fun k =>
-    Complex.continuous_ofReal.comp (NNReal.continuous_coe.comp (hvc k))
-  have hfs : ∀ k, HasCompactSupport (f k) := fun k =>
-    (hvs k).comp_left (g := fun a : ℝ≥0 => ((a : ℝ) : ℂ)) (by simp)
-  have hmax : ∀ x, supPos S V u x = ⨆ k, supOp S V (f k) x := by
-    intro x
-    have h1 : ∀ z : (ℝ^d) × ℝ, ∫⁻ ω, u (x + z.1 + z.2 • S.γ ω) ∂S.μ
+  refine ⟨f, fun k => Complex.continuous_ofReal.comp (NNReal.continuous_coe.comp (hvc k)),
+    fun k => (hvs k).comp_left (g := fun a : ℝ≥0 => ((a : ℝ) : ℂ)) (by simp),
+    fun k x => ?_, fun a b hab x => ?_, fun x => ?_⟩
+  · rw [← hvu x, ← ofReal_norm, hf]
+    simp only [Complex.norm_real, NNReal.norm_eq, ENNReal.ofReal_coe_nnreal]
+    exact le_iSup (fun k => (v k x : ℝ≥0∞)) k
+  · simp only [hf, supOp_ofReal S V (hvc _)]
+    exact supPos_mono S V (fun y => ENNReal.coe_le_coe.2 (hvm hab y)) x
+  · have h1 : ∀ z : (ℝ^d) × ℝ, ∫⁻ ω, u (x + z.1 + z.2 • S.γ ω) ∂S.μ
         = ⨆ k, ∫⁻ ω, (v k (x + z.1 + z.2 • S.γ ω) : ℝ≥0∞) ∂S.μ := by
       intro z
       have hc : Continuous fun ω => x + z.1 + z.2 • S.γ ω := by
@@ -12508,75 +12643,557 @@ lemma lintegral_supPos_lsc (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {p : ℝ} (hp
     simp_rw [h1]
     rw [iSup_comm]
     exact iSup_congr fun z => iSup_comm
-  have hm : ∀ k, Measurable (supOp S V (f k)) := fun k =>
-    measurable_supOp_cc S V (hfc k) (hfs k)
-  have hmono : Monotone fun k x => supOp S V (f k) x ^ p := by
-    intro a b hab x
-    refine ENNReal.rpow_le_rpow ?_ hp.le
-    simp only [hf, supOp_ofReal S V (hvc _)]
-    exact supPos_mono S V (fun y => ENNReal.coe_le_coe.2 (hvm hab y)) x
-  refine ⟨by rw [funext hmax]; exact Measurable.iSup hm, ?_⟩
-  have h2 : ∀ x, supPos S V u x ^ p = ⨆ k, supOp S V (f k) x ^ p := fun x => by
-    rw [hmax]
-    exact (ENNReal.orderIsoRpow p hp).map_iSup _
-  simp_rw [h2]
-  rw [lintegral_iSup (fun k => (hm k).pow_const p) hmono]
-  refine iSup_le fun k => ?_
-  have h := hC (f k) (hfc k) (hfs k)
-  rw [eLpNorm_eq_lintegral_rpow_enn (hm k) hp,
-    eLpNorm_eq_lintegral_rpow (hfc k).measurable hp] at h
-  have h1 := ENNReal.rpow_le_rpow h hp.le
-  rw [ENNReal.mul_rpow_of_nonneg _ _ hp.le, ← ENNReal.rpow_mul, ← ENNReal.rpow_mul,
-    one_div_mul_cancel hp.ne', ENNReal.rpow_one, ENNReal.rpow_one] at h1
-  refine h1.trans (mul_le_mul' le_rfl (lintegral_mono fun x => ENNReal.rpow_le_rpow ?_ hp.le))
-  rw [← hvu x, ← ofReal_norm, hf]
-  simp only [Complex.norm_real, NNReal.norm_eq, ENNReal.ofReal_coe_nnreal]
-  exact le_iSup (fun k => (v k x : ℝ≥0∞)) k
 
-/-- The same inequality for every nonnegative measurable function, by lower semicontinuous
-majorants. -/
-lemma lintegral_supPos_le (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {p : ℝ} (hp : 0 < p)
-    {C : ℝ≥0∞} (hCtop : C ≠ ∞)
+/-- The positive averages of a lower semicontinuous function have a measurable supremum. -/
+lemma measurable_supPos_lsc (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {u : ℝ^d → ℝ≥0∞}
+    (hu : LowerSemicontinuous u) : Measurable (supPos S V u) := by
+  obtain ⟨f, hfc, hfs, -, -, hmax⟩ := exists_cc_supPos S V hu
+  rw [funext hmax]
+  exact Measurable.iSup fun k => measurable_supOp_cc S V (hfc k) (hfs k)
+
+/-- A bound `∫ (T f)^q w₁ ≤ C (∫ |f|^r w₂)^(q/r)` on continuous compactly supported inputs holds
+for a measurable majorant of the positive averages of every nonnegative measurable function, if
+`w₂ dx` is locally finite. -/
+lemma lintegral_supPos_weight (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {q r : ℝ} (hq : 0 < q)
+    (hr : 0 < r) {w1 w2 : ℝ^d → ℝ≥0∞} (hw1 : Measurable w1) (hw2 : Measurable w2)
+    [IsLocallyFiniteMeasure (volume.withDensity w2)] {C : ℝ≥0∞} (hCtop : C ≠ ∞)
     (hC : ∀ f : ℝ^d → ℂ, Continuous f → HasCompactSupport f →
+      ∫⁻ x, supOp S V f x ^ q * w1 x ≤ C * (∫⁻ x, ‖f x‖ₑ ^ r * w2 x) ^ (q / r))
+    {g : ℝ^d → ℝ≥0∞} (hg : Measurable g) :
+    ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧ (∀ x, supPos S V g x ≤ G x) ∧
+      ∫⁻ x, G x ^ q * w1 x ≤ C * (∫⁻ x, g x ^ r * w2 x) ^ (q / r) := by
+  have hqr : 0 ≤ q / r := (div_pos hq hr).le
+  have hlsc : ∀ u : ℝ^d → ℝ≥0∞, LowerSemicontinuous u →
+      ∫⁻ x, supPos S V u x ^ q * w1 x ≤ C * (∫⁻ x, u x ^ r * w2 x) ^ (q / r) := by
+    intro u hu
+    obtain ⟨f, hfc, hfs, hfu, hmono, hmax⟩ := exists_cc_supPos S V hu
+    have hm : ∀ k, Measurable fun x => supOp S V (f k) x ^ q * w1 x := fun k =>
+      ((measurable_supOp_cc S V (hfc k) (hfs k)).pow_const q).mul hw1
+    have h2 : ∀ x, supPos S V u x ^ q * w1 x = ⨆ k, supOp S V (f k) x ^ q * w1 x := fun x => by
+      rw [hmax, ← ENNReal.iSup_mul]
+      exact congrArg (· * w1 x) ((ENNReal.orderIsoRpow q hq).map_iSup _)
+    simp_rw [h2]
+    rw [lintegral_iSup hm fun a b hab x =>
+      mul_le_mul' (ENNReal.rpow_le_rpow (hmono hab x) hq.le) le_rfl]
+    refine iSup_le fun k => (hC (f k) (hfc k) (hfs k)).trans ?_
+    exact mul_le_mul' le_rfl (ENNReal.rpow_le_rpow (lintegral_mono fun x =>
+      mul_le_mul' (ENNReal.rpow_le_rpow (hfu k x) hr.le) le_rfl) hqr)
+  set I : ℝ≥0∞ := ∫⁻ x, g x ^ r * w2 x with hI
+  have key : ∀ δ : ℝ≥0∞, δ ≠ 0 → ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧
+      (∀ x, supPos S V g x ≤ G x) ∧ ∫⁻ x, G x ^ q * w1 x ≤ C * (I + δ) ^ (q / r) := by
+    intro δ hδ
+    obtain ⟨v, hv1, hv2, hv3⟩ := exists_le_lowerSemicontinuous_lintegral_ge
+      (volume.withDensity w2) (fun x => g x ^ r) (hg.pow_const r) hδ
+    set u : ℝ^d → ℝ≥0∞ := fun x => v x ^ (1 / r) with hu
+    have hur : ∀ x, u x ^ r = v x := fun x => by
+      rw [hu, ← ENNReal.rpow_mul, one_div_mul_cancel hr.ne', ENNReal.rpow_one]
+    have hulsc : LowerSemicontinuous u :=
+      ENNReal.continuous_rpow_const.comp_lowerSemicontinuous hv2
+        (ENNReal.monotone_rpow_of_nonneg (by positivity))
+    have hgu : ∀ x, g x ≤ u x := by
+      intro x
+      have h1 := ENNReal.rpow_le_rpow (hv1 x) (show (0 : ℝ) ≤ 1 / r by positivity)
+      rwa [← ENNReal.rpow_mul, mul_one_div_cancel hr.ne', ENNReal.rpow_one] at h1
+    have e1 : ∫⁻ x, v x ∂volume.withDensity w2 = ∫⁻ x, v x * w2 x := by
+      rw [lintegral_withDensity_eq_lintegral_mul volume hw2 hv2.measurable]
+      exact lintegral_congr fun x => mul_comm _ _
+    have e2 : ∫⁻ x, g x ^ r ∂volume.withDensity w2 = I := by
+      rw [lintegral_withDensity_eq_lintegral_mul volume hw2 (hg.pow_const r)]
+      exact lintegral_congr fun x => mul_comm _ _
+    rw [e1, e2] at hv3
+    refine ⟨supPos S V u, measurable_supPos_lsc S V hulsc, supPos_mono S V hgu, ?_⟩
+    calc ∫⁻ x, supPos S V u x ^ q * w1 x
+        ≤ C * (∫⁻ x, u x ^ r * w2 x) ^ (q / r) := hlsc u hulsc
+      _ = C * (∫⁻ x, v x * w2 x) ^ (q / r) := by simp only [hur]
+      _ ≤ C * (I + δ) ^ (q / r) := mul_le_mul' le_rfl (ENNReal.rpow_le_rpow hv3 hqr)
+  have h1 : Tendsto (fun δ : ℝ≥0∞ => I + δ) (𝓝 0) (𝓝 I) := by
+    simpa using (tendsto_const_nhds (x := I)).add (tendsto_id (x := 𝓝 (0 : ℝ≥0∞)))
+  have h2 : Tendsto (fun δ : ℝ≥0∞ => C * (I + δ) ^ (q / r)) (𝓝[>] 0) (𝓝 (C * I ^ (q / r))) :=
+    (ENNReal.Tendsto.const_mul ((ENNReal.continuous_rpow_const.tendsto I).comp h1)
+      (Or.inr hCtop)).mono_left nhdsWithin_le_nhds
+  have h3 : Tendsto (fun n : ℕ => C * (I + (n : ℝ≥0∞)⁻¹) ^ (q / r)) atTop
+      (𝓝 (C * I ^ (q / r))) :=
+    h2.comp (tendsto_nhdsWithin_iff.2 ⟨ENNReal.tendsto_inv_nat_nhds_zero,
+      Eventually.of_forall fun n => ENNReal.inv_pos.2 (ENNReal.natCast_ne_top n)⟩)
+  choose G hGm hGle hGb using fun n : ℕ =>
+    key (n : ℝ≥0∞)⁻¹ (ENNReal.inv_ne_zero.2 (ENNReal.natCast_ne_top n))
+  refine ⟨fun x => ⨅ n, G n x, Measurable.iInf hGm, fun x => le_iInf fun n => hGle n x, ?_⟩
+  refine ge_of_tendsto h3 (Eventually.of_forall fun n => le_trans (lintegral_mono fun x => ?_)
+    (hGb n))
+  exact mul_le_mul' (ENNReal.rpow_le_rpow (iInf_le _ n) hq.le) le_rfl
+
+/-- Local finiteness of `w dx` from finiteness on the cubes of the shifted grids. -/
+lemma isLocallyFinite_of_cubes {w : ℝ^d → ℝ≥0∞}
+    (h : ∀ Q : DCube d, ∫⁻ x in shiftedCube Q, w x ≠ ∞) :
+    IsLocallyFiniteMeasure (volume.withDensity w) := by
+  refine ⟨fun x => ?_⟩
+  set a : ℝ^d := x - WithLp.toLp 2 (fun _ => (1 : ℝ)) with ha
+  obtain ⟨Q, hQ, -⟩ := exists_shifted_cube a (l := 2) two_pos
+  have hx : x ∈ openCube a 2 := by
+    intro i
+    have e : a i = x i - 1 := by simp [ha]
+    exact ⟨by rw [e]; linarith, by rw [e]; linarith⟩
+  refine ⟨openCube a 2, (isOpen_openCube a 2).mem_nhds hx, ?_⟩
+  rw [withDensity_apply _ (isOpen_openCube a 2).measurableSet]
+  exact (lintegral_mono_set hQ).trans_lt (h Q).lt_top
+
+/-- The weight condition forces `w` to be locally integrable. -/
+lemma isLocallyFinite_of_weightCondition {p r s u v : ℝ} (hr : 0 < r) (hru : r < u) (hp : 0 < p)
+    (hs : 0 < s) (hsv : s < v) (hc1 : p * (v - s) ≤ s * v) {w : ℝ^d → ℝ≥0∞} (hwm : Measurable w)
+    (hw : ∀ᵐ x : ℝ^d, w x ≠ 0 ∧ w x ≠ ∞) (hc : WeightCondition p r s u v w) :
+    IsLocallyFiniteMeasure (volume.withDensity w) := by
+  obtain ⟨K, hK, hc⟩ := hc
+  refine isLocallyFinite_of_cubes fun Q => ?_
+  have hv0 := volume_shiftedCube_ne_zero Q
+  have hvt := volume_shiftedCube_ne_top Q
+  set a : ℝ := r * u / (p * (u - r)) with ha
+  set c : ℝ := s * v / (p * (v - s)) with hcd
+  have ha0 : 0 < a := div_pos (mul_pos hr (hr.trans hru)) (mul_pos hp (sub_pos.2 hru))
+  have hc0 : 1 ≤ c := by
+    rw [hcd, one_le_div (mul_pos hp (sub_pos.2 hsv))]
+    exact hc1
+  have e1 : 0 < 1 / r - 1 / u := sub_pos.2 (one_div_lt_one_div_of_lt hr hru)
+  have e2 : 0 < 1 / s - 1 / v := sub_pos.2 (one_div_lt_one_div_of_lt hs hsv)
+  have h1 : ∫⁻ x in shiftedCube Q, w x ^ (-a) ≠ 0 := by
+    intro h0
+    rw [lintegral_eq_zero_iff (hwm.pow_const _)] at h0
+    have h2 : ∀ᵐ _ ∂volume.restrict (shiftedCube Q), False := by
+      filter_upwards [h0, ae_restrict_of_ae hw] with x hx hx'
+      rcases ENNReal.rpow_eq_zero_iff.1 hx with h | h
+      · exact absurd h.2 (by linarith)
+      · exact hx'.2 h.1
+    rw [Filter.eventually_false_iff_eq_bot, ae_eq_bot, Measure.restrict_eq_zero] at h2
+    exact hv0 h2
+  have h3 : ((∫⁻ x in shiftedCube Q, w x ^ (-a)) / volume (shiftedCube Q)) ^ (1 / r - 1 / u)
+      ≠ 0 := by
+    intro h0
+    rcases ENNReal.rpow_eq_zero_iff.1 h0 with h | h
+    · rcases ENNReal.div_eq_zero_iff.1 h.1 with h' | h'
+      exacts [h1 h', hvt h']
+    · exact absurd h.2 (by linarith)
+  have h4 : ∫⁻ x in shiftedCube Q, w x ^ c ≠ ∞ := by
+    intro h0
+    have h5 := hc Q
+    rw [h0, ENNReal.top_div_of_ne_top hvt, ENNReal.top_rpow_of_pos e2,
+      ENNReal.mul_top h3, top_le_iff] at h5
+    exact hK h5
+  have h6 : ∀ x, w x ≤ w x ^ c + 1 := by
+    intro x
+    rcases le_total (w x) 1 with h | h
+    · exact h.trans le_add_self
+    · refine le_trans ?_ le_self_add
+      simpa using ENNReal.rpow_le_rpow_of_exponent_le h hc0
+  refine ne_top_of_le_ne_top ?_ (lintegral_mono h6)
+  rw [lintegral_add_right _ measurable_const, setLIntegral_one]
+  exact ENNReal.add_ne_top.2 ⟨h4, hvt⟩
+
+/-- Power weights `|x|^b`, `b > -d`, are locally integrable. -/
+lemma isLocallyFinite_power (hd : 0 < d) {b : ℝ} (hb : -(d : ℝ) < b) :
+    IsLocallyFiniteMeasure (volume.withDensity fun x : ℝ^d => ‖x‖ₑ ^ b) := by
+  refine isLocallyFinite_of_cubes fun Q => ?_
+  obtain ⟨C, hC, h⟩ := avg_power hd hb
+  obtain ⟨x0, hx0⟩ := shiftedCube_nonempty Q
+  have h1 := h Q x0 hx0
+  intro h0
+  rw [h0, ENNReal.top_div_of_ne_top (volume_shiftedCube_ne_top Q), top_le_iff] at h1
+  exact ENNReal.mul_ne_top hC ENNReal.ofReal_ne_top h1
+
+/-- The two exponent estimate for the positive averages, from the one on continuous functions. -/
+lemma supPos_two_exponent (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {q r : ℝ} (hq : 0 < q) (hr : 0 < r)
+    {A : ℝ≥0∞} (hA : A ≠ ∞)
+    (h : ∀ f : ℝ^d → ℂ, Continuous f → HasCompactSupport f →
+      eLpNorm (supOp S V f) (ENNReal.ofReal q) volume ≤ A * eLpNorm f (ENNReal.ofReal r) volume)
+    {g : ℝ^d → ℝ≥0∞} (hg : Measurable g) :
+    ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧ (∀ x, supPos S V g x ≤ G x) ∧
+      (∫⁻ x, G x ^ q) ^ (1 / q) ≤ A * (∫⁻ x, g x ^ r) ^ (1 / r) := by
+  have : IsLocallyFiniteMeasure (volume.withDensity fun _ : ℝ^d => (1 : ℝ≥0∞)) := by
+    change IsLocallyFiniteMeasure (volume.withDensity (1 : ℝ^d → ℝ≥0∞))
+    rw [withDensity_one]
+    infer_instance
+  obtain ⟨G, hGm, hGle, h1⟩ := lintegral_supPos_weight S V hq hr (w1 := fun _ => 1) (w2 := fun _ => 1)
+    measurable_const measurable_const (C := A ^ q) (ENNReal.rpow_ne_top_of_nonneg hq.le hA)
+    (fun f hfc hfs => by
+      have h2 := h f hfc hfs
+      rw [eLpNorm_eq_lintegral_rpow_enn (measurable_supOp_cc S V hfc hfs) hq,
+        eLpNorm_eq_lintegral_rpow hfc.measurable hr] at h2
+      have h3 := ENNReal.rpow_le_rpow h2 hq.le
+      rw [ENNReal.mul_rpow_of_nonneg _ _ hq.le, ← ENNReal.rpow_mul, ← ENNReal.rpow_mul,
+        one_div_mul_cancel hq.ne', ENNReal.rpow_one, one_div_mul_eq_div] at h3
+      simpa only [mul_one] using h3) hg
+  simp only [mul_one] at h1
+  refine ⟨G, hGm, hGle, ?_⟩
+  have h4 := ENNReal.rpow_le_rpow h1 (show (0 : ℝ) ≤ 1 / q by positivity)
+  have e : q / r * (1 / q) = 1 / r := by field_simp
+  rwa [ENNReal.mul_rpow_of_nonneg _ _ (show (0 : ℝ) ≤ 1 / q by positivity), ← ENNReal.rpow_mul,
+    ← ENNReal.rpow_mul, mul_one_div_cancel hq.ne', ENNReal.rpow_one, e] at h4
+
+/-- The weighted estimate for the positive averages, from the one on continuous functions. -/
+lemma supPos_weighted (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {p : ℝ} (hp : 0 < p)
+    {w : ℝ^d → ℝ≥0∞} (hw : Measurable w) [IsLocallyFiniteMeasure (volume.withDensity w)]
+    {C : ℝ≥0∞} (hC : C ≠ ∞)
+    (h : ∀ f : ℝ^d → ℂ, Continuous f → HasCompactSupport f →
+      ∫⁻ x, supOp S V f x ^ p * w x ≤ C * ∫⁻ x, ‖f x‖ₑ ^ p * w x)
+    {g : ℝ^d → ℝ≥0∞} (hg : Measurable g) :
+    ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧ (∀ x, supPos S V g x ≤ G x) ∧
+      ∫⁻ x, G x ^ p * w x ≤ C * ∫⁻ x, g x ^ p * w x := by
+  have h1 := lintegral_supPos_weight S V hp hp hw hw hC
+    (fun f hfc hfs => by rw [div_self hp.ne', ENNReal.rpow_one]; exact h f hfc hfs) hg
+  rwa [div_self hp.ne', ENNReal.rpow_one] at h1
+
+/-- The `L^p` case: a majorant of the positive averages from a norm bound on continuous inputs. -/
+lemma supPos_two_exponent_pow (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {p : ℝ} (hp : 0 < p) {C : ℝ≥0∞}
+    (hC : C ≠ ∞)
+    (h : ∀ f : ℝ^d → ℂ, Continuous f → HasCompactSupport f →
       eLpNorm (supOp S V f) (ENNReal.ofReal p) volume ≤ C * eLpNorm f (ENNReal.ofReal p) volume)
     {g : ℝ^d → ℝ≥0∞} (hg : Measurable g) :
-    ∫⁻ x, supPos S V g x ^ p ≤ C ^ p * ∫⁻ x, g x ^ p := by
-  have hCp : C ^ p ≠ ∞ := ENNReal.rpow_ne_top_of_nonneg hp.le hCtop
-  refine ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_
-  set δ : ℝ≥0∞ := (ε : ℝ≥0∞) / (C ^ p + 1) with hδ
-  have hδ0 : δ ≠ 0 := ENNReal.div_ne_zero.2
-    ⟨by exact_mod_cast hε.ne', ENNReal.add_ne_top.2 ⟨hCp, ENNReal.one_ne_top⟩⟩
-  obtain ⟨v, hv1, hv2, hv3⟩ := exists_le_lowerSemicontinuous_lintegral_ge
-    (volume : Measure (ℝ^d)) (fun x => g x ^ p) (hg.pow_const p) hδ0
-  set u : ℝ^d → ℝ≥0∞ := fun x => v x ^ (1 / p) with hu
-  have hup : ∀ x, u x ^ p = v x := fun x => by
-    rw [hu, ← ENNReal.rpow_mul, one_div_mul_cancel hp.ne', ENNReal.rpow_one]
-  have hulsc : LowerSemicontinuous u :=
-    ENNReal.continuous_rpow_const.comp_lowerSemicontinuous hv2
-      (ENNReal.monotone_rpow_of_nonneg (by positivity))
-  have hgu : ∀ x, g x ≤ u x := by
-    intro x
-    have h1 := ENNReal.rpow_le_rpow (hv1 x) (show (0 : ℝ) ≤ 1 / p by positivity)
-    rwa [← ENNReal.rpow_mul, mul_one_div_cancel hp.ne', ENNReal.rpow_one] at h1
-  calc ∫⁻ x, supPos S V g x ^ p ≤ ∫⁻ x, supPos S V u x ^ p :=
-        lintegral_mono fun x => ENNReal.rpow_le_rpow (supPos_mono S V hgu x) hp.le
-    _ ≤ C ^ p * ∫⁻ x, u x ^ p := (lintegral_supPos_lsc S V hp hC hulsc).2
-    _ = C ^ p * ∫⁻ x, v x := by simp only [hup]
-    _ ≤ C ^ p * ((∫⁻ x, g x ^ p) + δ) := mul_le_mul' le_rfl hv3
-    _ = (C ^ p * ∫⁻ x, g x ^ p) + C ^ p * δ := mul_add _ _ _
-    _ ≤ (C ^ p * ∫⁻ x, g x ^ p) + ε := by
-        refine add_le_add le_rfl ?_
-        refine (mul_le_mul' (show C ^ p ≤ C ^ p + 1 from le_self_add) le_rfl).trans ?_
-        rw [hδ]
-        exact ENNReal.mul_div_le
+    ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧ (∀ x, supPos S V g x ≤ G x) ∧
+      ∫⁻ x, G x ^ p ≤ C ^ p * ∫⁻ x, g x ^ p := by
+  obtain ⟨G, hGm, hGle, h1⟩ := supPos_two_exponent S V hp hp hC h hg
+  refine ⟨G, hGm, hGle, ?_⟩
+  have h2 := ENNReal.rpow_le_rpow h1 hp.le
+  rwa [ENNReal.mul_rpow_of_nonneg _ _ hp.le, ← ENNReal.rpow_mul, ← ENNReal.rpow_mul,
+    one_div_mul_cancel hp.ne', ENNReal.rpow_one, ENNReal.rpow_one] at h2
 
-/-- **`L^p` boundedness for all nonnegative measurable functions**, `p > 1 + β/(d-1)`: the
-supremum over `(u,t) ∈ V` of the spherical averages `∫ g (x + u + t y) dσ(y)`. -/
-theorem lp_bound_measurable (hd : 2 ≤ d) {β CV A : ℝ} {V : Set ((ℝ^d) × ℝ)} (hβ : 0 ≤ β)
-    (hβd : β < (d : ℝ) - 1) (hCV : 0 ≤ CV) (hA : 0 ≤ A) (hcov : Covering V β CV)
-    (hap : Aperture V A) {p : ℝ} (hp : 1 + β / ((d : ℝ) - 1) < p) :
+/-! ## Sparse bounds for bounded measurable inputs -/
+
+/-- A sparse bound on continuous inputs gives the sparse bound for a measurable majorant, depending
+only on `f`, of the positive averages of a bounded measurable compactly supported `f`. -/
+lemma sp_supPos (hd : 0 < d) (S : Surf d) (V : Set ((ℝ^d) × ℝ)) {r s p p' : ℝ} (hr : 1 ≤ r)
+    (hrp : r < p) (hs : 0 < s) (hsp : s < p') (hpp : p.HolderConjugate p')
+    (h : Sp (fun f x => supOp S V f x) r s) :
+    ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ^d → ℂ,
+      Measurable f → (∃ B : ℝ, ∀ x, ‖f x‖ ≤ B) → HasCompactSupport f →
+      ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧ (∀ x, supPos S V (fun y => ‖f y‖ₑ) x ≤ G x) ∧
+        ∀ g : ℝ^d → ℂ, Measurable g → (∃ B : ℝ, ∀ x, ‖g x‖ ≤ B) → HasCompactSupport g →
+          ∫⁻ x, G x * ‖g x‖ₑ ≤
+            ENNReal.ofReal C * maxSparseForm (sparseConstant d) r s f g := by
+  obtain ⟨C, hC0, h⟩ := h
+  refine ⟨C, hC0, fun f hfm ⟨B, hB⟩ hfs => ?_⟩
+  have hr0 : 0 < r := by linarith
+  have hp1 : 1 ≤ p := by linarith
+  have hp0 : 0 < p := by linarith
+  have hp'0 : 0 < p' := hs.trans hsp
+  obtain ⟨A, hA, hsb⟩ := sparse_bound (d := d) hd hr0 hrp hs hsp hpp
+  set F : ℝ^d → ℝ≥0∞ := fun y => ‖f y‖ₑ with hF
+  have hFm : Measurable F := hfm.enorm
+  obtain ⟨R, hR⟩ := hfs.isCompact.isBounded.subset_closedBall (0 : ℝ^d)
+  set b : ℝ≥0∞ := ENNReal.ofReal B with hb
+  have hFb : ∀ x, F x ≤ (ball (0 : ℝ^d) (R + 1)).indicator (fun _ => b) x := by
+    intro x
+    by_cases hx : f x = 0
+    · simp [hF, hx]
+    have hxR := hR (subset_tsupport f hx)
+    rw [indicator_of_mem (closedBall_subset_ball (lt_add_one R) hxR), hF, hb]
+    dsimp only
+    rw [← ofReal_norm]
+    exact ENNReal.ofReal_le_ofReal (hB x)
+  have hFint : ∫⁻ x, F x ≠ ∞ := by
+    refine ne_top_of_le_ne_top ?_ (lintegral_mono hFb)
+    rw [lintegral_indicator_const measurableSet_ball]
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top measure_ball_lt_top.ne
+  have key : ∀ ε : ℝ≥0∞, ε ≠ 0 → ∃ u : ℝ^d → ℝ≥0∞, LowerSemicontinuous u ∧
+      (∀ x, F x ≤ u x) ∧ (∀ x, F x + (u x - F x) = u x) ∧
+      (∫⁻ x, (u x - F x) ^ p) ^ (1 / p) ≤ (b ^ (p - 1) * ε) ^ (1 / p) := by
+    intro ε hε
+    obtain ⟨v, hv1, hv2, hv3⟩ :=
+      exists_le_lowerSemicontinuous_lintegral_ge (volume : Measure (ℝ^d)) F hFm hε
+    set u : ℝ^d → ℝ≥0∞ :=
+      fun x => min (v x) ((ball (0 : ℝ^d) (R + 1)).indicator (fun _ => b) x) with hu
+    have hulsc : LowerSemicontinuous u :=
+      hv2.inf (isOpen_ball.lowerSemicontinuous_indicator zero_le)
+    have hFu : ∀ x, F x ≤ u x := fun x => le_min (hv1 x) (hFb x)
+    set H : ℝ^d → ℝ≥0∞ := fun x => u x - F x with hH
+    have hHm : Measurable H := hulsc.measurable.sub hFm
+    have hFH : ∀ x, F x + H x = u x := fun x => add_tsub_cancel_of_le (hFu x)
+    have hHb : ∀ x, H x ≤ b := fun x => by
+      refine tsub_le_self.trans ((min_le_right _ _).trans ?_)
+      exact indicator_le_self' (fun _ _ => zero_le) x
+    have hHint : ∫⁻ x, H x ≤ ε := by
+      have h1 : ∫⁻ x, H x ≤ ∫⁻ x, (v x - F x) :=
+        lintegral_mono fun x => tsub_le_tsub_right (min_le_left _ _) _
+      rw [lintegral_sub hFm hFint (ae_of_all _ hv1)] at h1
+      exact h1.trans (tsub_le_iff_left.2 hv3)
+    have hHp : (∫⁻ x, H x ^ p) ^ (1 / p) ≤ (b ^ (p - 1) * ε) ^ (1 / p) := by
+      refine ENNReal.rpow_le_rpow ?_ (by positivity)
+      have h1 : ∀ x, H x ^ p ≤ b ^ (p - 1) * H x := fun x => by
+        have e : H x ^ p = H x ^ (p - 1) * H x := by
+          conv_lhs => rw [show p = (p - 1) + 1 by ring]
+          rw [ENNReal.rpow_add_of_nonneg _ _ (by linarith) zero_le_one, ENNReal.rpow_one]
+        rw [e]
+        exact mul_le_mul' (ENNReal.rpow_le_rpow (hHb x) (by linarith)) le_rfl
+      refine (lintegral_mono h1).trans ?_
+      rw [lintegral_const_mul _ hHm]
+      exact mul_le_mul' le_rfl hHint
+    exact ⟨u, hulsc, hFu, hFH, hHp⟩
+  choose u hulsc hFu hFH hHp using fun n : ℕ =>
+    key (n : ℝ≥0∞)⁻¹ (ENNReal.inv_ne_zero.2 (ENNReal.natCast_ne_top n))
+  refine ⟨fun x => ⨅ n, supPos S V (u n) x,
+    Measurable.iInf fun n => measurable_supPos_lsc S V (hulsc n),
+    fun x => le_iInf fun n => supPos_mono S V (hFu n) x, fun g hgm hgb hgs => ?_⟩
+  set K : ℝ^d → ℝ≥0∞ := fun y => ‖g y‖ₑ with hK
+  have hKm : Measurable K := hgm.enorm
+  set N : ℝ≥0∞ := (∫⁻ x, K x ^ p') ^ (1 / p') with hN
+  have hNt : N ≠ ∞ := by
+    obtain ⟨B', hB'⟩ := hgb
+    have h1 : ∀ x, K x ^ p' ≤ (tsupport g).indicator (fun _ => ENNReal.ofReal B' ^ p') x := by
+      intro x
+      by_cases hx : x ∈ tsupport g
+      · rw [indicator_of_mem hx]
+        refine ENNReal.rpow_le_rpow ?_ hp'0.le
+        rw [hK]; dsimp only; rw [← ofReal_norm]
+        exact ENNReal.ofReal_le_ofReal (hB' x)
+      · simp [hK, image_eq_zero_of_notMem_tsupport hx, ENNReal.zero_rpow_of_pos hp'0]
+    refine ENNReal.rpow_ne_top_of_nonneg (by positivity)
+      (ne_top_of_le_ne_top ?_ (lintegral_mono h1))
+    rw [lintegral_indicator_const (isClosed_tsupport g).measurableSet]
+    exact ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg hp'0.le ENNReal.ofReal_ne_top)
+      hgs.measure_lt_top.ne
+  set Λ : ℝ≥0∞ := maxSparseForm (sparseConstant d) r s f g with hΛ
+  have est : ∀ n : ℕ, ∫⁻ x, supPos S V (u n) x * K x ≤
+      ENNReal.ofReal C * (Λ + A * ((b ^ (p - 1) * (n : ℝ≥0∞)⁻¹) ^ (1 / p) * N)) := by
+    intro n
+    set H : ℝ^d → ℝ≥0∞ := fun x => u n x - F x with hH
+    have hHm : Measurable H := (hulsc n).measurable.sub hFm
+    obtain ⟨fk, hfc, hfks, hfu, hmono, hmax⟩ := exists_cc_supPos S V (hulsc n)
+    have hm : ∀ k, Measurable fun x => supOp S V (fk k) x * K x := fun k =>
+      (measurable_supOp_cc S V (hfc k) (hfks k)).mul hKm
+    have hforms : ∀ k, maxSparseForm (sparseConstant d) r s (fk k) g
+        ≤ Λ + A * ((b ^ (p - 1) * (n : ℝ≥0∞)⁻¹) ^ (1 / p) * N) := by
+      intro k
+      refine iSup₂_le fun T hT => ?_
+      have h1 : sparseForm T r s (fk k) g ≤ sparseForm T r s f g +
+          ∑' Q : T, volume (shiftedCube (Q : DCube d)) * avE r H (shiftedCube (Q : DCube d))
+            * avE s K (shiftedCube (Q : DCube d)) := by
+        unfold sparseForm
+        rw [← ENNReal.tsum_add]
+        refine ENNReal.tsum_le_tsum fun Q => ?_
+        rw [avgP_eq, avgP_eq, avgP_eq, ← add_mul, ← mul_add]
+        refine mul_le_mul' (mul_le_mul' le_rfl ?_) le_rfl
+        refine (avE_mono hr0.le fun x => ?_).trans (avE_add_le hr hFm hHm _)
+        rw [hH]
+        dsimp only
+        rw [hFH n]
+        exact hfu k x
+      refine h1.trans (add_le_add ?_ ?_)
+      · exact le_iSup₂ (f := fun (T : Set (DCube d)) (_ : IsSparse (sparseConstant d) T) =>
+          sparseForm T r s f g) T hT
+      · exact (hsb H K hHm hKm T hT).trans (mul_le_mul' le_rfl (mul_le_mul' (hHp n) le_rfl))
+    calc ∫⁻ x, supPos S V (u n) x * K x
+        = ⨆ k, ∫⁻ x, supOp S V (fk k) x * K x := by
+          rw [← lintegral_iSup hm fun a c hac x => mul_le_mul' (hmono hac x) le_rfl]
+          exact lintegral_congr fun x => by rw [hmax, ENNReal.iSup_mul]
+      _ ≤ ENNReal.ofReal C * (Λ + A * ((b ^ (p - 1) * (n : ℝ≥0∞)⁻¹) ^ (1 / p) * N)) :=
+          iSup_le fun k => (h (fk k) g (hfc k) (hfks k) hgm hgb hgs).trans
+            (mul_le_mul' le_rfl (hforms k))
+  have hbt : b ^ (p - 1) ≠ ∞ :=
+    ENNReal.rpow_ne_top_of_nonneg (by linarith) ENNReal.ofReal_ne_top
+  have h1 : Tendsto (fun ε : ℝ≥0∞ => (b ^ (p - 1) * ε) ^ (1 / p)) (𝓝 0) (𝓝 0) := by
+    have h2 : Tendsto (fun ε : ℝ≥0∞ => b ^ (p - 1) * ε) (𝓝 0) (𝓝 (b ^ (p - 1) * 0)) :=
+      ENNReal.Tendsto.const_mul tendsto_id (Or.inr hbt)
+    rw [mul_zero] at h2
+    have h3 := (ENNReal.continuous_rpow_const (y := 1 / p)).tendsto 0
+    rw [ENNReal.zero_rpow_of_pos (by positivity)] at h3
+    exact h3.comp h2
+  have h2 : Tendsto (fun ε : ℝ≥0∞ =>
+      ENNReal.ofReal C * (Λ + A * ((b ^ (p - 1) * ε) ^ (1 / p) * N))) (𝓝[>] 0)
+      (𝓝 (ENNReal.ofReal C * (Λ + A * (0 * N)))) :=
+    (ENNReal.Tendsto.const_mul (tendsto_const_nhds.add (ENNReal.Tendsto.const_mul
+      (ENNReal.Tendsto.mul_const h1 (Or.inr hNt)) (Or.inr hA)))
+      (Or.inr ENNReal.ofReal_ne_top)).mono_left nhdsWithin_le_nhds
+  rw [zero_mul, mul_zero, add_zero] at h2
+  have h3 := h2.comp (tendsto_nhdsWithin_iff.2 ⟨ENNReal.tendsto_inv_nat_nhds_zero,
+    Eventually.of_forall fun n : ℕ => ENNReal.inv_pos.2 (ENNReal.natCast_ne_top n)⟩)
+  refine ge_of_tendsto h3 (Eventually.of_forall fun n => le_trans (lintegral_mono fun x => ?_)
+    (est n))
+  exact mul_le_mul' (iInf_le _ n) le_rfl
+
+/-! ## The measurable versions for spheres -/
+
+variable {β CV A : ℝ} {V : Set ((ℝ^d) × ℝ)}
+
+/-- **Single scale estimate for all nonnegative measurable functions.** -/
+theorem shell_bound_measurable (hd : 2 ≤ d) (hβ : 0 ≤ β) (hCV : 0 ≤ CV) (hA : 0 ≤ A)
+    (hcov : Covering V β CV) (hap : Aperture V A) {lam mu nu r q : ℝ} (hlam : 0 ≤ lam)
+    (hmu : 0 ≤ mu) (hnu : 0 ≤ nu) (hsum : lam + mu + nu = 1) (hr : 1 / r = lam + mu + nu / 2)
+    (hq : 1 / q = lam + nu / 2) (hgain : β * lam + mu < ((d : ℝ) - 1 - β) / 2 * nu)
+    (h1r : 1 < r) (hrq : r < q) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℤ) (g : ℝ^d → ℝ≥0∞), Measurable g →
+      ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧ (∀ x, supAvg (shell V k) g x ≤ G x) ∧
+        (∫⁻ x, G x ^ q) ^ (1 / q) ≤
+          ENNReal.ofReal (C * (2 : ℝ) ^ ((k : ℝ) * d * (1 / q - 1 / r))) *
+            (∫⁻ x, g x ^ r) ^ (1 / r) := by
+  obtain ⟨C, hC, h⟩ := shell_bound hd hβ hCV hA hcov hap hlam hmu hnu hsum hr hq hgain h1r hrq
+  refine ⟨C, hC, fun k g hg => ?_⟩
+  have hr0 : 0 < r := by linarith
+  exact supPos_two_exponent (sph d (by omega)) (shell V k) (hr0.trans hrq) hr0
+    ENNReal.ofReal_ne_top
+    (fun f hfc hfs => by simpa only [supOp_sph] using h k f hfc hfs) hg
+
+/-- **Weighted estimates for all nonnegative measurable functions**, under the general weight
+condition. -/
+theorem weighted_bound_measurable (hd : 2 ≤ d) (hβ : 0 ≤ β) (hCV : 0 ≤ CV) (hA : 0 ≤ A)
+    (hcov : Covering V β CV) (hap : Aperture V A) {lam mu nu r q : ℝ} (hlam : 0 ≤ lam)
+    (hmu : 0 ≤ mu) (hnu : 0 ≤ nu) (hsum : lam + mu + nu = 1) (hr : 1 / r = lam + mu + nu / 2)
+    (hq : 1 / q = lam + nu / 2) (hgain : β * lam + mu < ((d : ℝ) - 1 - β) / 2 * nu)
+    (h1r : 1 < r) (hrq : r < q) {p u v : ℝ} (hru : r < u) (hup : u < p) (hpq : p < q)
+    (hsv : q / (q - 1) < v) (hvp : v < p / (p - 1)) (w : ℝ^d → ℝ≥0∞) (hwm : Measurable w)
+    (hw : ∀ᵐ x : ℝ^d, w x ≠ 0 ∧ w x ≠ ∞) (hc : WeightCondition p r (q / (q - 1)) u v w) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : ℝ^d → ℝ≥0∞, Measurable g →
-      ∫⁻ x, supAvg V g x ^ p ≤ C * ∫⁻ x, g x ^ p := by
+      ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧ (∀ x, supAvg V g x ≤ G x) ∧
+        ∫⁻ x, G x ^ p * w x ≤ C * ∫⁻ x, g x ^ p * w x := by
+  obtain ⟨C, hC, h⟩ := weighted_bound hd hβ hCV hA hcov hap hlam hmu hnu hsum hr hq hgain h1r hrq
+    hru hup hpq hsv hvp w hwm hw hc
+  have hr0 : 0 < r := by linarith
+  have hp0 : 0 < p := hr0.trans (hru.trans hup)
+  have := isLocallyFinite_of_weightCondition hr0 hru hp0 (weight_s_pos h1r hrq) hsv
+    (weight_exp_le h1r hrq (hru.trans hup) hsv hvp) hwm hw hc
+  exact ⟨C, hC, fun g hg => supPos_weighted (sph d (by omega)) V hp0 hwm hC
+    (fun f hfc hfs => by simpa only [supOp_sph] using h f hfc hfs) hg⟩
+
+/-- **Power weights for all nonnegative measurable functions.** -/
+theorem power_weight_bound_measurable (hd : 2 ≤ d) (hβ : 0 ≤ β) (hCV : 0 ≤ CV) (hA : 0 ≤ A)
+    (hcov : Covering V β CV) (hap : Aperture V A) {lam mu nu r q : ℝ} (hlam : 0 ≤ lam)
+    (hmu : 0 ≤ mu) (hnu : 0 ≤ nu) (hsum : lam + mu + nu = 1) (hr : 1 / r = lam + mu + nu / 2)
+    (hq : 1 / q = lam + nu / 2) (hgain : β * lam + mu < ((d : ℝ) - 1 - β) / 2 * nu)
+    (h1r : 1 < r) (hrq : r < q) {p α : ℝ} (hrp : r < p) (hpq : p < q)
+    (hα1 : -(d : ℝ) * (1 - p / q) < α) (hα2 : α < d * (p / r - 1)) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : ℝ^d → ℝ≥0∞, Measurable g →
+      ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧ (∀ x, supAvg V g x ≤ G x) ∧
+        ∫⁻ x, G x ^ p * ‖x‖ₑ ^ α ≤ C * ∫⁻ x, g x ^ p * ‖x‖ₑ ^ α := by
+  obtain ⟨C, hC, h⟩ := power_weight_bound hd hβ hCV hA hcov hap hlam hmu hnu hsum hr hq hgain
+    h1r hrq hrp hpq hα1 hα2
+  have hr0 : 0 < r := by linarith
+  have hp0 : 0 < p := hr0.trans hrp
+  have := isLocallyFinite_power (d := d) (by omega) (power_exp_gt (Nat.cast_nonneg d) hp0
+    (hr0.trans hrq) hα1)
+  exact ⟨C, hC, fun g hg => supPos_weighted (sph d (by omega)) V hp0 (by fun_prop) hC
+    (fun f hfc hfs => by simpa only [supOp_sph] using h f hfc hfs) hg⟩
+
+/-- **Sparse domination for bounded measurable inputs** with compact support, for the maximal
+function of the positive averages. -/
+theorem sparse_bound_sphere_measurable (hd : 2 ≤ d) (hβ : 0 ≤ β) (hCV : 0 ≤ CV) (hA : 0 ≤ A)
+    (hcov : Covering V β CV) (hap : Aperture V A) {lam mu nu r q : ℝ} (hlam : 0 ≤ lam)
+    (hmu : 0 ≤ mu) (hnu : 0 ≤ nu) (hsum : lam + mu + nu = 1) (hr : 1 / r = lam + mu + nu / 2)
+    (hq : 1 / q = lam + nu / 2) (hgain : β * lam + mu < ((d : ℝ) - 1 - β) / 2 * nu)
+    (h1r : 1 < r) (hrq : r < q) :
+    ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ^d → ℂ,
+      Measurable f → (∃ B : ℝ, ∀ x, ‖f x‖ ≤ B) → HasCompactSupport f →
+      ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧ (∀ x, supAvg V (fun y => ‖f y‖ₑ) x ≤ G x) ∧
+        ∀ g : ℝ^d → ℂ, Measurable g → (∃ B : ℝ, ∀ x, ‖g x‖ ≤ B) → HasCompactSupport g →
+          ∫⁻ x, G x * ‖g x‖ₑ ≤
+            ENNReal.ofReal C * maxSparseForm (sparseConstant d) r (q / (q - 1)) f g := by
+  have h := sparse_bound_sphere hd hβ hCV hA hcov hap hlam hmu hnu hsum hr hq hgain h1r hrq
+  obtain ⟨hp1, hrp, hsp⟩ := sparse_exp h1r hrq
+  exact sp_supPos (by omega) (sph d (by omega)) V h1r.le hrp (weight_s_pos h1r hrq) hsp
+    (Real.HolderConjugate.conjExponent hp1) h
+
+/-! ## The measurable versions for the helix -/
+
+/-- `sup_{(u,t) ∈ V} (2π)⁻¹ ∫_0^{2π} g (x + u + t c(θ)) dθ` for a nonnegative function `g`. -/
+def helixSupAvg (V : Set ((ℝ^3) × ℝ)) (g : ℝ^3 → ℝ≥0∞) (x : ℝ^3) : ℝ≥0∞ :=
+  ⨆ z ∈ V, ∫⁻ θ, g (x + z.1 + z.2 • helix θ) ∂helixMeasure
+
+lemma supPos_helix (V : Set ((ℝ^3) × ℝ)) (g : ℝ^3 → ℝ≥0∞) :
+    supPos helixSurf V g = helixSupAvg V g := by
+  funext x
+  refine iSup_congr fun z => iSup_congr fun _ => ?_
+  change ∫⁻ θ, g (x + z.1 + z.2 • helix (clampAngle θ)) ∂helixMeasure = _
+  refine lintegral_congr_ae ?_
+  filter_upwards [ae_helix_mem] with θ hθ
+  rw [clampAngle_eq hθ]
+
+/-- Single scale estimate for the helix, all nonnegative measurable functions. -/
+theorem helix_shell_bound_measurable {V : Set ((ℝ^3) × ℝ)} (hβ : 0 ≤ β) (hCV : 0 ≤ CV)
+    (hA : 0 ≤ A) (hcov : Covering V β CV) (hap : Aperture V A) {lam mu nu r q : ℝ}
+    (hlam : 0 ≤ lam) (hmu : 0 ≤ mu) (hnu : 0 ≤ nu) (hsum : lam + mu + nu = 1)
+    (hr : 1 / r = lam + mu + nu / 2) (hq : 1 / q = lam + nu / 2)
+    (hgain : β * lam + 2 * mu < (1 / 3 - β / 2) * nu) (h1r : 1 < r) (hrq : r < q) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℤ) (g : ℝ^3 → ℝ≥0∞), Measurable g →
+      ∃ G : ℝ^3 → ℝ≥0∞, Measurable G ∧ (∀ x, helixSupAvg (shell V k) g x ≤ G x) ∧
+        (∫⁻ x, G x ^ q) ^ (1 / q) ≤
+          ENNReal.ofReal (C * (2 : ℝ) ^ ((k : ℝ) * (3 : ℕ) * (1 / q - 1 / r))) *
+            (∫⁻ x, g x ^ r) ^ (1 / r) := by
+  obtain ⟨C, hC, h⟩ := helix_shell_bound hβ hCV hA hcov hap hlam hmu hnu hsum hr hq hgain h1r hrq
+  refine ⟨C, hC, fun k g hg => ?_⟩
+  have hr0 : 0 < r := by linarith
+  simp only [← supPos_helix]
+  exact supPos_two_exponent helixSurf (shell V k) (hr0.trans hrq) hr0 ENNReal.ofReal_ne_top
+    (fun f hfc hfs => by simpa only [supOp_helix] using h k f hfc hfs) hg
+
+/-- Weighted estimates for the helix, all nonnegative measurable functions. -/
+theorem helix_weighted_bound_measurable {V : Set ((ℝ^3) × ℝ)} (hβ : 0 ≤ β) (hCV : 0 ≤ CV)
+    (hA : 0 ≤ A) (hcov : Covering V β CV) (hap : Aperture V A) {lam mu nu r q : ℝ}
+    (hlam : 0 ≤ lam) (hmu : 0 ≤ mu) (hnu : 0 ≤ nu) (hsum : lam + mu + nu = 1)
+    (hr : 1 / r = lam + mu + nu / 2) (hq : 1 / q = lam + nu / 2)
+    (hgain : β * lam + 2 * mu < (1 / 3 - β / 2) * nu) (h1r : 1 < r) (hrq : r < q)
+    {p u v : ℝ} (hru : r < u) (hup : u < p) (hpq : p < q) (hsv : q / (q - 1) < v)
+    (hvp : v < p / (p - 1)) (w : ℝ^3 → ℝ≥0∞) (hwm : Measurable w)
+    (hw : ∀ᵐ x : ℝ^3, w x ≠ 0 ∧ w x ≠ ∞) (hc : WeightCondition p r (q / (q - 1)) u v w) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : ℝ^3 → ℝ≥0∞, Measurable g →
+      ∃ G : ℝ^3 → ℝ≥0∞, Measurable G ∧ (∀ x, helixSupAvg V g x ≤ G x) ∧
+        ∫⁻ x, G x ^ p * w x ≤ C * ∫⁻ x, g x ^ p * w x := by
+  obtain ⟨C, hC, h⟩ := helix_weighted_bound hβ hCV hA hcov hap hlam hmu hnu hsum hr hq hgain
+    h1r hrq hru hup hpq hsv hvp w hwm hw hc
+  have hr0 : 0 < r := by linarith
+  have hp0 : 0 < p := hr0.trans (hru.trans hup)
+  have := isLocallyFinite_of_weightCondition hr0 hru hp0 (weight_s_pos h1r hrq) hsv
+    (weight_exp_le h1r hrq (hru.trans hup) hsv hvp) hwm hw hc
+  refine ⟨C, hC, fun g hg => ?_⟩
+  simp only [← supPos_helix]
+  exact supPos_weighted helixSurf V hp0 hwm hC
+    (fun f hfc hfs => by simpa only [supOp_helix] using h f hfc hfs) hg
+
+/-- Power weights for the helix, all nonnegative measurable functions. -/
+theorem helix_power_weight_bound_measurable {V : Set ((ℝ^3) × ℝ)} (hβ : 0 ≤ β) (hCV : 0 ≤ CV)
+    (hA : 0 ≤ A) (hcov : Covering V β CV) (hap : Aperture V A) {lam mu nu r q : ℝ}
+    (hlam : 0 ≤ lam) (hmu : 0 ≤ mu) (hnu : 0 ≤ nu) (hsum : lam + mu + nu = 1)
+    (hr : 1 / r = lam + mu + nu / 2) (hq : 1 / q = lam + nu / 2)
+    (hgain : β * lam + 2 * mu < (1 / 3 - β / 2) * nu) (h1r : 1 < r) (hrq : r < q)
+    {p α : ℝ} (hrp : r < p) (hpq : p < q) (hα1 : -((3 : ℕ) : ℝ) * (1 - p / q) < α)
+    (hα2 : α < (3 : ℕ) * (p / r - 1)) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : ℝ^3 → ℝ≥0∞, Measurable g →
+      ∃ G : ℝ^3 → ℝ≥0∞, Measurable G ∧ (∀ x, helixSupAvg V g x ≤ G x) ∧
+        ∫⁻ x, G x ^ p * ‖x‖ₑ ^ α ≤ C * ∫⁻ x, g x ^ p * ‖x‖ₑ ^ α := by
+  obtain ⟨C, hC, h⟩ := helix_power_weight_bound hβ hCV hA hcov hap hlam hmu hnu hsum hr hq hgain
+    h1r hrq hrp hpq hα1 hα2
+  have hr0 : 0 < r := by linarith
+  have hp0 : 0 < p := hr0.trans hrp
+  have := isLocallyFinite_power (d := 3) (by norm_num) (power_exp_gt (Nat.cast_nonneg 3) hp0
+    (hr0.trans hrq) hα1)
+  refine ⟨C, hC, fun g hg => ?_⟩
+  simp only [← supPos_helix]
+  exact supPos_weighted helixSurf V hp0 (by fun_prop) hC
+    (fun f hfc hfs => by simpa only [supOp_helix] using h f hfc hfs) hg
+
+/-- **Sparse domination for the helix, bounded measurable inputs** with compact support. -/
+theorem helix_sparse_bound_measurable {V : Set ((ℝ^3) × ℝ)} (hβ : 0 ≤ β) (hCV : 0 ≤ CV)
+    (hA : 0 ≤ A) (hcov : Covering V β CV) (hap : Aperture V A) {lam mu nu r q : ℝ}
+    (hlam : 0 ≤ lam) (hmu : 0 ≤ mu) (hnu : 0 ≤ nu) (hsum : lam + mu + nu = 1)
+    (hr : 1 / r = lam + mu + nu / 2) (hq : 1 / q = lam + nu / 2)
+    (hgain : β * lam + 2 * mu < (1 / 3 - β / 2) * nu) (h1r : 1 < r) (hrq : r < q) :
+    ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ^3 → ℂ,
+      Measurable f → (∃ B : ℝ, ∀ x, ‖f x‖ ≤ B) → HasCompactSupport f →
+      ∃ G : ℝ^3 → ℝ≥0∞, Measurable G ∧ (∀ x, helixSupAvg V (fun y => ‖f y‖ₑ) x ≤ G x) ∧
+        ∀ g : ℝ^3 → ℂ, Measurable g → (∃ B : ℝ, ∀ x, ‖g x‖ ≤ B) → HasCompactSupport g →
+          ∫⁻ x, G x * ‖g x‖ₑ ≤
+            ENNReal.ofReal C * maxSparseForm (sparseConstant 3) r (q / (q - 1)) f g := by
+  have h := helix_sparse_bound hβ hCV hA hcov hap hlam hmu hnu hsum hr hq hgain h1r hrq
+  have e : helixMaximal V = fun f x => supOp helixSurf V f x := by
+    funext f; rw [supOp_helix]
+  rw [e] at h
+  obtain ⟨hp1, hrp, hsp⟩ := sparse_exp h1r hrq
+  simp only [← supPos_helix]
+  exact sp_supPos (by norm_num) helixSurf V h1r.le hrp (weight_s_pos h1r hrq) hsp
+    (Real.HolderConjugate.conjExponent hp1) h
+
+/-- **`L^p` boundedness in outer norm**, `p > 1 + β/(d-1)`: a measurable majorant of the maximal
+function of the positive spherical averages is bounded on `L^p`. -/
+theorem lp_bound_outer (hd : 2 ≤ d) (hβ : 0 ≤ β) (hβd : β < (d : ℝ) - 1) (hCV : 0 ≤ CV)
+    (hA : 0 ≤ A) (hcov : Covering V β CV) (hap : Aperture V A) {p : ℝ}
+    (hp : 1 + β / ((d : ℝ) - 1) < p) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : ℝ^d → ℝ≥0∞, Measurable g →
+      ∃ G : ℝ^d → ℝ≥0∞, Measurable G ∧ (∀ x, supAvg V g x ≤ G x) ∧
+        ∫⁻ x, G x ^ p ≤ C * ∫⁻ x, g x ^ p := by
   obtain ⟨C, hC, h⟩ := lp_bound hd hβ hβd hCV hA hcov hap hp
   have hd1 : (0 : ℝ) < (d : ℝ) - 1 := by
     have : (2 : ℝ) ≤ d := by exact_mod_cast hd
@@ -12585,8 +13202,40 @@ theorem lp_bound_measurable (hd : 2 ≤ d) {β CV A : ℝ} {V : Set ((ℝ^d) × 
     have : 0 ≤ β / ((d : ℝ) - 1) := by positivity
     linarith
   refine ⟨C ^ p, ENNReal.rpow_ne_top_of_nonneg hp0.le hC, fun g hg => ?_⟩
-  exact lintegral_supPos_le (sph d (by omega)) V hp0 hC
+  exact supPos_two_exponent_pow (sph d (by omega)) V hp0 hC
     (fun f hfc hfs => by simpa only [supOp_sph] using h f hfc hfs) hg
+
+/-- **The restricted helix, `L^p` bound in outer norm**, `p > 1 + 3β/2`. -/
+theorem helix_lp_bound_outer {V : Set ((ℝ^3) × ℝ)} (hβ : 0 ≤ β)
+    (hβ' : β < 2 / 3) (hCV : 0 ≤ CV) (hA : 0 ≤ A) (hcov : Covering V β CV) (hap : Aperture V A)
+    {p : ℝ} (hp : 1 + 3 * β / 2 < p) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : ℝ^3 → ℝ≥0∞, Measurable g →
+      ∃ G : ℝ^3 → ℝ≥0∞, Measurable G ∧ (∀ x, helixSupAvg V g x ≤ G x) ∧
+        ∫⁻ x, G x ^ p ≤ C * ∫⁻ x, g x ^ p := by
+  obtain ⟨C, hC, h⟩ := helix_lp_bound hβ hβ' hCV hA hcov hap hp
+  have hp0 : 0 < p := by linarith
+  refine ⟨C ^ p, ENNReal.rpow_ne_top_of_nonneg hp0.le hC, fun g hg => ?_⟩
+  simp only [← supPos_helix]
+  exact supPos_two_exponent_pow helixSurf V hp0 hC
+    (fun f hfc hfs => by simpa only [supOp_helix] using h f hfc hfs) hg
+
+/-- **`L^p` boundedness for all nonnegative measurable functions**, `p > 1 + β/(d-1)`: the
+supremum over `(u,t) ∈ V` of the spherical averages `∫ g (x + u + t y) dσ(y)`. -/
+theorem lp_bound_measurable (hd : 2 ≤ d) {β CV A : ℝ} {V : Set ((ℝ^d) × ℝ)} (hβ : 0 ≤ β)
+    (hβd : β < (d : ℝ) - 1) (hCV : 0 ≤ CV) (hA : 0 ≤ A) (hcov : Covering V β CV)
+    (hap : Aperture V A) {p : ℝ} (hp : 1 + β / ((d : ℝ) - 1) < p) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : ℝ^d → ℝ≥0∞, Measurable g →
+      ∫⁻ x, supAvg V g x ^ p ≤ C * ∫⁻ x, g x ^ p := by
+  obtain ⟨C, hC, h⟩ := lp_bound_outer hd hβ hβd hCV hA hcov hap hp
+  refine ⟨C, hC, fun g hg => ?_⟩
+  obtain ⟨G, -, hle, hG⟩ := h g hg
+  have hp0 : 0 ≤ p := by
+    have h1 : (0 : ℝ) < (d : ℝ) - 1 := by
+      have : (2 : ℝ) ≤ d := by exact_mod_cast hd
+      linarith
+    have : 0 ≤ β / ((d : ℝ) - 1) := by positivity
+    linarith
+  exact le_trans (lintegral_mono fun x => ENNReal.rpow_le_rpow (hle x) hp0) hG
 
 /-- **The restricted helix for all nonnegative measurable functions**, `p > 1 + 3β/2`: the
 supremum over `(u,t) ∈ V` of the averages of `g (x + u + t (cos θ, sin θ, θ))` over
@@ -12597,22 +13246,13 @@ theorem helix_lp_bound_measurable {β CV A : ℝ} {V : Set ((ℝ^3) × ℝ)} (h�
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : ℝ^3 → ℝ≥0∞, Measurable g →
       ∫⁻ x, (⨆ z ∈ V, ∫⁻ θ, g (x + z.1 + z.2 • helix θ) ∂helixMeasure) ^ p
         ≤ C * ∫⁻ x, g x ^ p := by
-  obtain ⟨C, hC, h⟩ := helix_lp_bound hβ hβ' hCV hA hcov hap hp
-  have hp0 : 0 < p := by linarith
-  refine ⟨C ^ p, ENNReal.rpow_ne_top_of_nonneg hp0.le hC, fun g hg => ?_⟩
-  have e : ∀ x, supPos helixSurf V g x
-      = ⨆ z ∈ V, ∫⁻ θ, g (x + z.1 + z.2 • helix θ) ∂helixMeasure := by
-    intro x
-    refine iSup_congr fun z => iSup_congr fun _ => ?_
-    change ∫⁻ θ, g (x + z.1 + z.2 • helix (clampAngle θ)) ∂helixMeasure = _
-    refine lintegral_congr_ae ?_
-    filter_upwards [ae_helix_mem] with θ hθ
-    rw [clampAngle_eq hθ]
-  simp only [← e]
-  exact lintegral_supPos_le helixSurf V hp0 hC
-    (fun f hfc hfs => by simpa only [supOp_helix] using h f hfc hfs) hg
+  obtain ⟨C, hC, h⟩ := helix_lp_bound_outer hβ hβ' hCV hA hcov hap hp
+  refine ⟨C, hC, fun g hg => ?_⟩
+  obtain ⟨G, -, hle, hG⟩ := h g hg
+  have hp0 : 0 ≤ p := by linarith
+  exact le_trans (lintegral_mono fun x => ENNReal.rpow_le_rpow (hle x) hp0) hG
 
-end PartMeas
+end PartMoreMeas
 
 end
 
